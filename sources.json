@@ -64,6 +64,14 @@
       "sha256": "bd94f41e98cbba24ccd0aa4349fa785a908e0a00dafdca878b14ba3d14f2b0ef",
       "url": "https://raw.githubusercontent.com/github-linguist/linguist/ebda35ed17a8c60935e25f0a9845507b1417e479/lib/linguist/languages.yml"
     },
+    "live_8105": {
+      "sha256": "1f9a42b91dea6982baee2551981780271aeffd78876662b9c9f324e56b37b120",
+      "url": "https://raw.githubusercontent.com/iDvel/rime-ice/1b6b7d8f02889df9a7fb17e6597bcb4b3835c8f9/cn_dicts/8105.dict.yaml"
+    },
+    "live_base": {
+      "sha256": "1de30492140ebe050d221f29af612f8ec3c1e8045487c8777c89c131c8e715cb",
+      "url": "https://raw.githubusercontent.com/iDvel/rime-ice/1b6b7d8f02889df9a7fb17e6597bcb4b3835c8f9/cn_dicts/base.dict.yaml"
+    },
     "live_cn": {
       "sha256": "028f95be1ebfbbcb7984d5bd8db593e47b754623a35371172e46e36f2d12da27",
       "url": "https://raw.githubusercontent.com/iDvel/rime-ice/1b6b7d8f02889df9a7fb17e6597bcb4b3835c8f9/cn_dicts/ext.dict.yaml"
@@ -75,6 +83,14 @@
     "live_mix": {
       "sha256": "e52ffc88598eb3d4db476a10064df3e8bbb6c23bc4c3969723f3dfab45ad4089",
       "url": "https://raw.githubusercontent.com/iDvel/rime-ice/1b6b7d8f02889df9a7fb17e6597bcb4b3835c8f9/en_dicts/cn_en.txt"
+    },
+    "live_others": {
+      "sha256": "c7475d773e619f61b88d47fa8ec789aba02aa0d1c98edaed309e53487b048b32",
+      "url": "https://raw.githubusercontent.com/iDvel/rime-ice/1b6b7d8f02889df9a7fb17e6597bcb4b3835c8f9/cn_dicts/others.dict.yaml"
+    },
+    "live_tencent": {
+      "sha256": "28d9f7ec470a2c0a8c6aa727b3f42eb52a2df06339631982ecabf64142bc40dc",
+      "url": "https://raw.githubusercontent.com/iDvel/rime-ice/1b6b7d8f02889df9a7fb17e6597bcb4b3835c8f9/cn_dicts/tencent.dict.yaml"
     },
     "mixed": {
       "sha256": "1d8a9770bbd231317af7aeb175e5c3527d3238601a88eae65b4e9f8b72f42ed2",
@@ -104,7 +120,7 @@
   "refs": {
     "aime": "6dc3b90e9936c6d87ea9c9297565f42c6b98f7c1",
     "base": "31ab2d1b4d0b12e94ec7346d9994998c4b02ff25",
-    "builder": "dd4a62fec9b2e538e6c625ef01a88675b5320612",
+    "builder": "86c42caa9d9b8815c8ca9d049043a97f10e788c5",
     "dict": "dict-17be16fc",
     "essay": "231c194e114d0cdd33cb8efb436d31faac55b8bc",
     "frost": "cc4e98a43832c7ad69986d74b311767ea21211f4",

@@ -58,6 +58,7 @@ engine:
     - fallback_segmentor
   translators:
     - punct_translator
+    - table_translator@jy_full
     - script_translator
     - lua_translator@*date_translator    # 时间、日期、星期
     - lua_translator@*lunar              # 农历
@@ -421,3 +422,11 @@ speller:
     - derive/(.+)ong$/$1on/ # lon → long
     - derive/([tl])eng$/$1en/ # ten → teng
     - derive/([qwrtypsdfghjklzxcbnm])([aeio])ng$/$1ng/ # lng → lang、leng、ling、long
+
+jy_full:
+  dictionary: ""
+  user_dict: jy_full
+  db_class: stabledb
+  enable_completion: false
+  enable_sentence: false
+  initial_quality: 9

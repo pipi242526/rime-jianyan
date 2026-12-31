@@ -1009,6 +1009,28 @@ VIP中P	vipzhongp
 city不city	citybucity
 打call	dacall
 hold住	holdzhu
+栓Q	shuanq
+iOS 26	ioserliu
+iOS 26	iosershiliu
+iOS 26	iostwosix
+macOS 26	macoserliu
+macOS 26	macosershiliu
+macOS 26	macostwosix
+Windows 11	windowsyiyi
+Windows 11	windowsshiyi
+Windows 11	windowsoneone
+Python 3.12	pythonsanyier
+Python 3.12	pythonsandianyier
+Python 3.12	pythonthreepointonetwo
+Python 3.13	pythonsanyisan
+Python 3.13	pythonsandianyisan
+Python 3.13	pythonthreepointonethree
+iPhone 17	iphoneyiqi
+iPhone 17	iphoneshiqi
+iPhone 17	iphoneoneseven
+华为Mate 90	huaweimate90
+华为Mate 90	huaweimatejiuling
+华为Mate 90	huaweimatejiushi
 AI助手	aizhushou
 AI绘画	aihuihua
 AI模型	aimoxing
@@ -1063,14 +1085,176 @@ ChatGPT账号	chatgptzhanghao
 ChatGPT会员	chatgpthuiyuan
 Codex插件	codexchajian
 OpenAI接口	openaijiekou
+DeepSeek-R1	deepseekryi
+DeepSeek-R1	deepseekrone
+GPT-4o	gptsio
+GPT-4o	gptfouro
+GPT-4.1	gptsiyi
+GPT-4.1	gptsidianyi
+GPT-4.1	gptfourpointone
+GPT-5	gptwu
+GPT-5	gptfive
+o1	oone
+o3	osan
+o3	othree
+o4-mini	osimini
+o4-mini	ofourmini
+Llama 3	llamasan
+Llama 3	llamathree
+Llama 4	llamasi
+Llama 4	llamafour
+Grok 3	groksan
+Grok 3	grokthree
+Grok 4	groksi
+Grok 4	grokfour
+v0	vling
+v0	vzero
+FLUX.1	fluxyi
+FLUX.1	fluxone
+Kimi K3	kimiksan
+Kimi K3	kimikthree
+Qwen3	qwensan
+Qwen3	qwenthree
+Qwen2.5	qwenerwu
+Qwen2.5	qwenerdianwu
+Qwen2.5	qwentwopointfive
+Kimi K2	kimiker
+Kimi K2	kimiktwo
+GLM-4	glmsi
+GLM-4	glmfour
+DeepSeek-V3	deepseekvsan
+DeepSeek-V3	deepseekvthree
+GPT-6	gptliu
+GPT-6	gptsix
+GPT-6 Astra	gptliuastra
+GPT-6 Astra	gptsixastra
+GPT-6.1 Sol	gptliuyisol
+GPT-6.1 Sol	gptliudianyisol
+GPT-6.1 Sol	gptsixpointonesol
+GPT-6.1 Terra	gptliuyiterra
+GPT-6.1 Terra	gptliudianyiterra
+GPT-6.1 Terra	gptsixpointoneterra
+GPT-6.2 Astra	gptliuerastra
+GPT-6.2 Astra	gptliudianerastra
+GPT-6.2 Astra	gptsixpointtwoastra
+GPT-6.2 Sol	gptliuersol
+GPT-6.2 Sol	gptliudianersol
+GPT-6.2 Sol	gptsixpointtwosol
+GPT Image 2.6	gptimageerliu
+GPT Image 2.6	gptimageerdianliu
+GPT Image 2.6	gptimagetwopointsix
+Claude Fable 5.1	claudefablewuyi
+Claude Fable 5.1	claudefablewudianyi
+Claude Fable 5.1	claudefablefivepointone
+Claude Fable 5.2	claudefablewuer
+Claude Fable 5.2	claudefablewudianer
+Claude Fable 5.2	claudefablefivepointtwo
+Claude Mythos 5.2	claudemythoswuer
+Claude Mythos 5.2	claudemythoswudianer
+Claude Mythos 5.2	claudemythosfivepointtwo
+Claude Opus 5.5	claudeopuswuwu
+Claude Opus 5.5	claudeopuswudianwu
+Claude Opus 5.5	claudeopusfivepointfive
+Claude Sonnet 5.5	claudesonnetwuwu
+Claude Sonnet 5.5	claudesonnetwudianwu
+Claude Sonnet 5.5	claudesonnetfivepointfive
+Claude Haiku 5.5	claudehaikuwuwu
+Claude Haiku 5.5	claudehaikuwudianwu
+Claude Haiku 5.5	claudehaikufivepointfive
+Gemini 3.8 Flash	geminisanbaflash
+Gemini 3.8 Flash	geminisandianbaflash
+Gemini 3.8 Flash	geminithreepointeightflash
+Gemini 4	geminisi
+Gemini 4	geminifour
+Gemini 4 Argon	geminisiargon
+Gemini 4 Argon	geminifourargon
+Gemini 4 Carbon	geminisicarbon
+Gemini 4 Carbon	geminifourcarbon
+Gemini 4 Hydrogen	geminisihydrogen
+Gemini 4 Hydrogen	geminifourhydrogen
+Gemini 4 Neon	geminisineon
+Gemini 4 Neon	geminifourneon
+Nano Banana 2.1	nanobananaeryi
+Nano Banana 2.1	nanobananaerdianyi
+Nano Banana 2.1	nanobananatwopointone
+Grok 4.7	groksiqi
+Grok 4.7	groksidianqi
+Grok 4.7	grokfourpointseven
+Kimi K3.1 Pro	kimiksanyipro
+Kimi K3.1 Pro	kimiksandianyipro
+Kimi K3.1 Pro	kimikthreepointonepro
+GLM-5.4	glmwusi
+GLM-5.4	glmwudiansi
+GLM-5.4	glmfivepointfour
+Qwen4	qwensi
+Qwen4	qwenfour
+Qwen4-Max	qwensimax
+Qwen4-Max	qwenfourmax
+Hy4	hysi
+Hy4	hyfour
+DeepSeek-V4	deepseekvsi
+DeepSeek-V4	deepseekvfour
+DeepSeek-V4.1-Flash	deepseekvsiyiflash
+DeepSeek-V4.1-Flash	deepseekvsidianyiflash
+DeepSeek-V4.1-Flash	deepseekvfourpointoneflash
+MiniMax M3.1 Flash	minimaxmsanyiflash
+MiniMax M3.1 Flash	minimaxmsandianyiflash
+MiniMax M3.1 Flash	minimaxmthreepointoneflash
+Step 5 Preview	stepwupreview
+Step 5 Preview	stepfivepreview
+Kling 4.0	klingsiling
+Kling 4.0	klingsidianling
+Kling 4.0	klingfourpointzero
+可灵4.0	kelingsiling
+可灵4.0	kelingsidianling
+Seedream 5.5	seedreamwuwu
+Seedream 5.5	seedreamwudianwu
+Seedream 5.5	seedreamfivepointfive
+Seedance 2.5	seedanceerwu
+Seedance 2.5	seedanceerdianwu
+Seedance 2.5	seedancetwopointfive
+A2A	aera
+A2A	atwoa
 早C晚A	zaocwana
 i人	iren
 e人	eren
+小米SU7	xiaomisuqi
 小米SU7	xiaomisu7
+华为Mate70	huaweimateqiling
+华为Mate70	huaweimateqishi
 华为Mate70	huaweimate70
-华为Mate 90	huaweimate90
+Pura70	puraqiling
+Pura70	puraqishi
+Pura70	purasevenzero
+iPhone 18 Pro	iphoneyibapro
+iPhone 18 Pro	iphoneshibapro
+iPhone 18 Pro	iphoneoneeightpro
+iPhone 18 Pro Max	iphoneyibapromax
+iPhone 18 Pro Max	iphoneshibapromax
+iPhone 18 Pro Max	iphoneoneeightpromax
+A20 Pro	aerlingpro
+A20 Pro	aershipro
+A20 Pro	atwozeropro
+Mate 90	matejiuling
+Mate 90	matejiushi
+Mate 90	mateninezero
+Mate 90 Pro	matejiulingpro
+Mate 90 Pro	matejiushipro
+Mate 90 Pro	mateninezeropro
+Mate 90 RS	matejiulingrs
+Mate 90 RS	matejiushirs
+Mate 90 RS	mateninezerors
+麒麟9050 Pro	qilinjiulingwulingpro
 麒麟9050 Pro	qilin9050pro
+麒麟9035	qilinjiulingsanwu
+小米18 Pro	xiaomiyibapro
+小米18 Pro	xiaomishibapro
 小米18 Pro	xiaomi18pro
+OPPO Find X10	oppofindxyiling
+OPPO Find X10	oppofindxshi
+OPPO Find X10	oppofindxonezero
+vivo X500	vivoxwulingling
+vivo X500	vivoxfivezerozero
 GitHub配置	githubpeizhi
 GitHub安装	githubanzhuang
 GitHub教程	githubjiaocheng
@@ -2388,7 +2572,6 @@ iOS开发	ioskaifa
 4K显示器	sikxianshiqi
 统信UOS	tongxinuos
 小case	xiaocase
-小米SU7	xiaomisuqi
 小米YU7	xiaomiyuqi
 修复bug	xiufubug
 影子API	yingziapi

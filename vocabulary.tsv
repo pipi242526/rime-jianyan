@@ -10,7 +10,12 @@
 4K电视	sikdianshi
 5G手机	wugshouji
 A20 Pro	a20pro
+A20 Pro	aerlingpro
+A20 Pro	aershipro
+A20 Pro	atwozeropro
 A2A	a2a
+A2A	aera
+A2A	atwoa
 ABCD	abcd
 ABC卫生巾	abcweishengjin
 ABS刹车	absshache
@@ -40,18 +45,25 @@ AI分析	aifenxi
 AI创业	aichuangye
 AI办公	aibangong
 AI功能	aigongneng
+AI助手	aizhush
+AI助手	aizhusho
 AI助手	aizhushou
 AI助理	aizhuli
+AI咨询	aizixu
 AI咨询	aizixun
 AI图片	aitupian
 AI垃圾	ailaji
+AI大模型	aidamoxi
 AI大模型	aidamoxing
 AI实习	aishixi
 AI对话	aiduihua
 AI岗位	aigangwei
 AI工作流	aigongzuoliu
+AI工具	aigong
+AI工具	aigongj
 AI工具	aigongju
 AI平台	aipingtai
+AI应用	aiyingyo
 AI应用	aiyingyong
 AI开发	aikaifa
 AI总结	aizongjie
@@ -65,23 +77,33 @@ AI推理	aituili
 AI提效	aitixiao
 AI提示词	aitishici
 AI插件	aichajian
+AI搜索	aisous
+AI搜索	aisousu
 AI搜索	aisousuo
 AI教程	aijiaocheng
 AI方案	aifangan
 AI时代	aishidai
+AI智能体	aizhineng
 AI智能体	aizhinengti
 AI服务	aifuwu
 AI服务器	aifuwuqi
+AI模型	aimoxi
+AI模型	aimoxin
 AI模型	aimoxing
 AI版本	aibanben
+AI生成	aishengche
 AI生成	aishengcheng
 AI画图	aihuatu
 AI短剧	aiduanju
 AI研究	aiyanjiu
 AI算力	aisuanli
 AI绘图	aihuitu
+AI绘画	aihuih
+AI绘画	aihuihu
 AI绘画	aihuihua
+AI编程	aibianche
 AI编程	aibiancheng
+AI翻译	aifany
 AI翻译	aifanyi
 AI能力	ainengli
 AI视频	aishipin
@@ -89,6 +111,8 @@ AI训练	aixunlian
 AI课程	aikecheng
 AI软件	airuanjian
 AI部署	aibushu
+AI面试	aimians
+AI面试	aimiansh
 AI面试	aimianshi
 AI音频	aiyinpin
 AI顾问	aiguwen
@@ -102,13 +126,18 @@ AOSP	aosp
 APFS	apfs
 API	api
 API协议	apixieyi
+API密钥	apimiy
+API密钥	apimiya
 API密钥	apimiyao
+API接口	apijiek
+API接口	apijieko
 API接口	apijiekou
 API故障	apiguzhang
 API服务	apifuwu
 API测试	apiceshi
 API设置	apishezhi
 API请求	apiqingqiu
+API调用	apidiaoyo
 API调用	apidiaoyong
 API连接	apilianjie
 API配置	apipeizhi
@@ -123,6 +152,7 @@ ASAP	asap
 ASCII	ascii
 ASIC	asic
 ASMR	asmr
+ASR	asr
 ASUS	asus
 ATM取款	atmqukuan
 AURIX	aurix
@@ -270,6 +300,7 @@ Apple服务	applefuwu
 Apple注册	applezhuce
 Apple登录	appledenglu
 Apple订阅	appledingyue
+Apple账号	applezhangh
 Apple账号	applezhanghao
 Applied AI	appliedai
 April	april
@@ -395,6 +426,7 @@ CCTV	cctv
 CD Projekt	cdpr
 CD Projekt	cdprojekt
 CD Projekt RED	cdprojektred
+CDN	cdn
 CDN协议	cdnxieyi
 CDN故障	cdnguzhang
 CDN服务	cdnfuwu
@@ -430,6 +462,7 @@ COO运营总监	cooyunyingzongjian
 COVID	covid
 CO气体	coqiti
 CP2K	cp2k
+CPU	cpu
 CPU散热器	cpusanreqi
 CPU核数	cpuheshu
 CPU温度	cpuwendu
@@ -439,6 +472,7 @@ CRM系统	crmxitong
 CRM软件	crmruanjian
 CRUD	crud
 CSDN	csdn
+CSS	css
 CSS样式	cssyangshi
 CTO技术总监	ctojishuzongjian
 CT室	ctshi
@@ -501,6 +535,7 @@ ChatBox	chatbox
 ChatGLM	chatglm
 ChatGPT	chatgpt
 ChatGPT中文	chatgptzhongwen
+ChatGPT会员	chatgpthuiyu
 ChatGPT会员	chatgpthuiyuan
 ChatGPT功能	chatgptgongneng
 ChatGPT助手	chatgptzhushou
@@ -521,6 +556,7 @@ ChatGPT注册	chatgptzhuce
 ChatGPT版本	chatgptbanben
 ChatGPT登录	chatgptdenglu
 ChatGPT订阅	chatgptdingyue
+ChatGPT账号	chatgptzhangh
 ChatGPT账号	chatgptzhanghao
 CheatSheet	cheatsheet
 ChemBioDraw	chembiodraw
@@ -561,18 +597,36 @@ Claude Code	claudecode
 Claude Fable	claudefable
 Claude Fable 5	claudefable5
 Claude Fable 5.1	claudefable51
+Claude Fable 5.1	claudefablefivepointone
+Claude Fable 5.1	claudefablewudianyi
+Claude Fable 5.1	claudefablewuyi
 Claude Fable 5.2	claudefable52
+Claude Fable 5.2	claudefablefivepointtwo
+Claude Fable 5.2	claudefablewudianer
+Claude Fable 5.2	claudefablewuer
 Claude Haiku	claudehaiku
 Claude Haiku 5.5	claudehaiku55
+Claude Haiku 5.5	claudehaikufivepointfive
+Claude Haiku 5.5	claudehaikuwudianwu
+Claude Haiku 5.5	claudehaikuwuwu
 Claude Mythos	claudemythos
 Claude Mythos 5.2	claudemythos52
+Claude Mythos 5.2	claudemythosfivepointtwo
+Claude Mythos 5.2	claudemythoswudianer
+Claude Mythos 5.2	claudemythoswuer
 Claude Opus	claudeopus
 Claude Opus 5	claudeopus5
 Claude Opus 5.5	claudeopus55
+Claude Opus 5.5	claudeopusfivepointfive
+Claude Opus 5.5	claudeopuswudianwu
+Claude Opus 5.5	claudeopuswuwu
 Claude Sonnet	claudesonnet
 Claude Sonnet 4	claudesonnet4
 Claude Sonnet 5	claudesonnet5
 Claude Sonnet 5.5	claudesonnet55
+Claude Sonnet 5.5	claudesonnetfivepointfive
+Claude Sonnet 5.5	claudesonnetwudianwu
+Claude Sonnet 5.5	claudesonnetwuwu
 Claude中文	claudezhongwen
 Claude会员	claudehuiyuan
 Claude功能	claudegongneng
@@ -653,6 +707,7 @@ Codex应用	codexyingyong
 Codex接口	codexjiekou
 Codex推理	codextuili
 Codex提示词	codextishici
+Codex插件	codexchaji
 Codex插件	codexchajian
 Codex教程	codexjiaocheng
 Codex智能体	codexzhinengti
@@ -740,6 +795,7 @@ DNA序列	dnaxulie
 DNA比对	dnabidui
 DNA测序	dnacexu
 DNA鉴定	dnajianding
+DNS	dns
 DNS over HTTPS	dnsoverhttps
 DNS over QUIC	dnsoverquic
 DNS64	dns64
@@ -748,6 +804,8 @@ DNS协议	dnsxieyi
 DNS故障	dnsguzhang
 DNS服务	dnsfuwu
 DNS测试	dnsceshi
+DNS解析	dnsjie
+DNS解析	dnsjiex
 DNS解析	dnsjiexi
 DNS设置	dnsshezhi
 DNS请求	dnsqingqiu
@@ -777,12 +835,21 @@ DeepL	deepl
 DeepMind	deepmind
 DeepSeek	deepseek
 DeepSeek-R1	deepseekr1
+DeepSeek-R1	deepseekrone
+DeepSeek-R1	deepseekryi
 DeepSeek-V3	deepseekv3
+DeepSeek-V3	deepseekvsan
+DeepSeek-V3	deepseekvthree
 DeepSeek-V4	deepseekv4
+DeepSeek-V4	deepseekvfour
+DeepSeek-V4	deepseekvsi
 DeepSeek-V4-Flash	deepseekv4flash
 DeepSeek-V4-Pro	deepseekv4pro
 DeepSeek-V4-Pro-0813	deepseekv4pro0813
 DeepSeek-V4.1-Flash	deepseekv41flash
+DeepSeek-V4.1-Flash	deepseekvfourpointoneflash
+DeepSeek-V4.1-Flash	deepseekvsidianyiflash
+DeepSeek-V4.1-Flash	deepseekvsiyiflash
 DeepSeek中文	deepseekzhongwen
 DeepSeek会员	deepseekhuiyuan
 DeepSeek功能	deepseekgongneng
@@ -838,6 +905,7 @@ Docker	docker
 Docker Hub	dockerhub
 Dockerfile	dockerfile
 Docker安装	dockeranzhuang
+Docker容器	dockerrong
 Docker容器	dockerrongqi
 Docker插件	dockerchajian
 Docker教程	dockerjiaocheng
@@ -845,6 +913,7 @@ Docker文档	dockerwendang
 Docker更新	dockergengxin
 Docker版本	dockerbanben
 Docker设置	dockershezhi
+Docker部署	dockerbu
 Docker部署	dockerbushu
 Docker配置	dockerpeizhi
 Docker镜像	dockerjingxiang
@@ -940,6 +1009,7 @@ Excel更新	excelgengxin
 Excel格式	excelgeshi
 Excel模板	excelmuban
 Excel版本	excelbanben
+Excel表格	excelbiao
 Excel表格	excelbiaoge
 Excel设置	excelshezhi
 Excel转换	excelzhuanhuan
@@ -965,6 +1035,8 @@ FIRRTL	firrtl
 FK切换	fkqiehuan
 FK骨骼	fkguge
 FLUX.1	flux1
+FLUX.1	fluxone
+FLUX.1	fluxyi
 FOMO	fomo
 FOSS	foss
 FPGA	fpga
@@ -1062,7 +1134,12 @@ GIF动图	gifdongtu
 GIPHY	giphy
 GLM	glm
 GLM-4	glm4
+GLM-4	glmfour
+GLM-4	glmsi
 GLM-5.4	glm54
+GLM-5.4	glmfivepointfour
+GLM-5.4	glmwudiansi
+GLM-5.4	glmwusi
 GNU Compiler Collection	gnucompilercollection
 GNU General Public License	gnugeneralpubliclicense
 GNU Lesser General Public License	gnulessergeneralpubliclicense
@@ -1074,15 +1151,41 @@ GPS定位	gpsdingwei
 GPS导航	gpsdaohang
 GPT	gpt
 GPT Image 2.6	gptimage26
+GPT Image 2.6	gptimageerdianliu
+GPT Image 2.6	gptimageerliu
+GPT Image 2.6	gptimagetwopointsix
 GPT-4.1	gpt41
+GPT-4.1	gptfourpointone
+GPT-4.1	gptsidianyi
+GPT-4.1	gptsiyi
 GPT-4o	gpt4o
+GPT-4o	gptfouro
+GPT-4o	gptsio
 GPT-5	gpt5
+GPT-5	gptfive
+GPT-5	gptwu
 GPT-6	gpt6
+GPT-6	gptliu
+GPT-6	gptsix
 GPT-6 Astra	gpt6astra
+GPT-6 Astra	gptliuastra
+GPT-6 Astra	gptsixastra
 GPT-6.1 Sol	gpt61sol
+GPT-6.1 Sol	gptliudianyisol
+GPT-6.1 Sol	gptliuyisol
+GPT-6.1 Sol	gptsixpointonesol
 GPT-6.1 Terra	gpt61terra
+GPT-6.1 Terra	gptliudianyiterra
+GPT-6.1 Terra	gptliuyiterra
+GPT-6.1 Terra	gptsixpointoneterra
 GPT-6.2 Astra	gpt62astra
+GPT-6.2 Astra	gptliudianerastra
+GPT-6.2 Astra	gptliuerastra
+GPT-6.2 Astra	gptsixpointtwoastra
 GPT-6.2 Sol	gpt62sol
+GPT-6.2 Sol	gptliudianersol
+GPT-6.2 Sol	gptliuersol
+GPT-6.2 Sol	gptsixpointtwosol
 GPTs	gpts
 GPT中文	gptzhongwen
 GPT功能	gptgongneng
@@ -1119,11 +1222,24 @@ GeekNote	geeknote
 Geekbench	geekbench
 Gemini	gemini
 Gemini 3.8 Flash	gemini38flash
+Gemini 3.8 Flash	geminisanbaflash
+Gemini 3.8 Flash	geminisandianbaflash
+Gemini 3.8 Flash	geminithreepointeightflash
 Gemini 4	gemini4
+Gemini 4	geminifour
+Gemini 4	geminisi
 Gemini 4 Argon	gemini4argon
+Gemini 4 Argon	geminifourargon
+Gemini 4 Argon	geminisiargon
 Gemini 4 Carbon	gemini4carbon
+Gemini 4 Carbon	geminifourcarbon
+Gemini 4 Carbon	geminisicarbon
 Gemini 4 Hydrogen	gemini4hydrogen
+Gemini 4 Hydrogen	geminifourhydrogen
+Gemini 4 Hydrogen	geminisihydrogen
 Gemini 4 Neon	gemini4neon
+Gemini 4 Neon	geminifourneon
+Gemini 4 Neon	geminisineon
 Gemini Omni	geminiomni
 Gemini Pro	geminipro
 Gemini中文	geminizhongwen
@@ -1175,11 +1291,13 @@ GitHub Copilot chat	githubcopilotchat
 GitHub Flavored Markdown	githubflavoredmarkdown
 GitHub Pages	githubpages
 GitHub主页	githubzhuye
+GitHub仓库	githubcang
 GitHub仓库	githubcangku
 GitHub令牌	githublingpai
 GitHub会员	githubhuiyuan
 GitHub分支	githubfenzhi
 GitHub发布	githubfabu
+GitHub地址	githubdiz
 GitHub地址	githubdizhi
 GitHub安装	githubanzhuang
 GitHub官网	githubguanwang
@@ -1202,6 +1320,7 @@ GitHub设置	githubshezhi
 GitHub账号	githubzhanghao
 GitHub配置	githubpeizhi
 GitHub链接	githublianjie
+GitHub项目	githubxiang
 GitHub项目	githubxiangmu
 GitLab	gitlab
 GitLab Runner	gitlabrunner
@@ -1325,8 +1444,15 @@ Greenwich Mean Time	greenwichmeantime
 GreptimeDB	greptimedb
 Grok	grok
 Grok 3	grok3
+Grok 3	groksan
+Grok 3	grokthree
 Grok 4	grok4
+Grok 4	grokfour
+Grok 4	groksi
 Grok 4.7	grok47
+Grok 4.7	grokfourpointseven
+Grok 4.7	groksidianqi
+Grok 4.7	groksiqi
 Grok中文	grokzhongwen
 Grok功能	grokgongneng
 Grok助手	grokzhushou
@@ -1346,6 +1472,7 @@ Gross Domestic Product	grossdomesticproduct
 Gross Domestic Product per capita	grossdomesticproductpercapita
 Gzip	gzip
 HBase	hbase
+HDD	hdd
 HDMI	hdmi
 HDMI接口	hdmijiekou
 HDMI线	hdmixian
@@ -1374,6 +1501,7 @@ HTTP故障	httpguzhang
 HTTP服务	httpfuwu
 HTTP测试	httpceshi
 HTTP设置	httpshezhi
+HTTP请求	httpqingq
 HTTP请求	httpqingqiu
 HTTP连接	httplianjie
 HTTP配置	httppeizhi
@@ -1436,6 +1564,8 @@ Hugo	hugo
 Hunyuan	hunyuan
 Huobi	huobi
 Hy4	hy4
+Hy4	hyfour
+Hy4	hysi
 Hy4 Flash	hy4flash
 HyPhy	hyphy
 Hybrid drive	hybriddrive
@@ -1455,6 +1585,7 @@ ICMP	icmp
 ICMPv6	icmpv6
 ICPC	icpc
 IC卡	icka
+IDE	ide
 IDEA Community	ideacommunity
 IDEA Ultimate	ideaultimate
 IDE环境	idehuanjing
@@ -1503,6 +1634,7 @@ IPv6请求	ipv6qingqiu
 IPv6连接	ipv6lianjie
 IPv6配置	ipv6peizhi
 IPv6错误	ipv6cuowu
+IP地址	ipdizh
 IP属地	ipshudi
 IQIYI	iqiyi
 IQOS	iqos
@@ -1512,7 +1644,10 @@ ISSN	issn
 IS曲线	isquxian
 IT之家	itzhijia
 IT企业	itqiye
+IT咨询	itzixu
 IT咨询	itzixun
+IT行业	ithang
+IT行业	ithangy
 IU酒店	iujiudian
 IdeaVim	ideavim
 Identifier	identifier
@@ -1580,10 +1715,14 @@ JMeter	jmeter
 JPEG	jpeg
 JPEG图片	jpegtupian
 JRPG	jrpg
+JR京都站	jrjingduzh
 JR京都站	jrjingduzhan
+JR大阪站	jrdabanzh
 JR大阪站	jrdabanzhan
 JSON	json
 JSON数据	jsonshuju
+JSON格式	jsonges
+JSON格式	jsongesh
 JSON格式	jsongeshi
 JTAG	jtag
 Janet	janet
@@ -1596,6 +1735,7 @@ Java EE	javaee
 Java Runtime Environment	javaruntimeenvironment
 Java Virtual Machine	javavirtualmachine
 JavaScript	javascript
+JavaScript代码	javascriptdai
 JavaScript代码	javascriptdaima
 JavaScript函数	javascripthanshu
 JavaScript开发	javascriptkaifa
@@ -1668,13 +1808,23 @@ Keynote	keynote
 Keypirinha	keypirinha
 Kimi	kimi
 Kimi K2	kimik2
+Kimi K2	kimiker
+Kimi K2	kimiktwo
 Kimi K3	kimik3
+Kimi K3	kimiksan
+Kimi K3	kimikthree
 Kimi K3.1 Pro	kimik31pro
+Kimi K3.1 Pro	kimiksandianyipro
+Kimi K3.1 Pro	kimiksanyipro
+Kimi K3.1 Pro	kimikthreepointonepro
 Kindle阅读器	kindleyueduqi
 Kinect	kinect
 Klei	klei
 Kling	kling
 Kling 4.0	kling40
+Kling 4.0	klingfourpointzero
+Kling 4.0	klingsidianling
+Kling 4.0	klingsiling
 KoaJS	koajs
 Kong	kong
 Koofr	koofr
@@ -1802,7 +1952,11 @@ LiveReload	livereload
 LiveScript	livescript
 Llama	llama
 Llama 3	llama3
+Llama 3	llamasan
+Llama 3	llamathree
 Llama 4	llama4
+Llama 4	llamafour
+Llama 4	llamasi
 LoRA	lora
 LobeHub	lobehub
 Lobster	lobster
@@ -1909,6 +2063,7 @@ Mac屏幕	macpingmu
 Mac序列号	macxuliehao
 Mac电池	macdianchi
 Mac电源	macdianyuan
+Mac电脑	macdiann
 Mac电脑	macdiannao
 Mac空间	mackongjian
 Mac系统	macxitong
@@ -1941,8 +2096,17 @@ Marvell	marvell
 Massachusetts Institute of Technology	massachusettsinstituteoftechnology
 Mastercard	mastercard
 Mate 90	mate90
+Mate 90	matejiuling
+Mate 90	matejiushi
+Mate 90	mateninezero
 Mate 90 Pro	mate90pro
+Mate 90 Pro	matejiulingpro
+Mate 90 Pro	matejiushipro
+Mate 90 Pro	mateninezeropro
 Mate 90 RS	mate90rs
+Mate 90 RS	matejiulingrs
+Mate 90 RS	matejiushirs
+Mate 90 RS	mateninezerors
 MathJax	mathjax
 Mathtype	mathtype
 Matlab	matlab
@@ -2007,6 +2171,9 @@ MiniMax	minimax
 MiniMax Code	minimaxcode
 MiniMax H3-Image	minimaxh3image
 MiniMax M3.1 Flash	minimaxm31flash
+MiniMax M3.1 Flash	minimaxmsandianyiflash
+MiniMax M3.1 Flash	minimaxmsanyiflash
+MiniMax M3.1 Flash	minimaxmthreepointoneflash
 MiniMax-M3	minimaxm3
 MiniMax-M4	minimaxm4
 MiniScript	miniscript
@@ -2075,10 +2242,14 @@ MySQL版本	mysqlbanben
 MySQL设置	mysqlshezhi
 MySQL配置	mysqlpeizhi
 Myghty	myghty
+N1考试	nyikaos
+N1考试	nyikaosh
 N1考试	nyikaoshi
 NAS	nas
 NASA	nasa
 NASA宇航局	nasayuhangju
+NAS服务器	nasfuwu
+NAS服务器	nasfuwuq
 NAS服务器	nasfuwuqi
 NAT64	nat64
 NATO	nato
@@ -2108,6 +2279,9 @@ NameSilo	namesilo
 Nano Banana	nanobanana
 Nano Banana 2	nanobanana2
 Nano Banana 2.1	nanobanana21
+Nano Banana 2.1	nanobananaerdianyi
+Nano Banana 2.1	nanobananaeryi
+Nano Banana 2.1	nanobananatwopointone
 Nano Banana 3	nanobanana3
 Narrow AI	narrowai
 Nasal	nasal
@@ -2218,6 +2392,7 @@ Nvim	nvim
 OAuth	oauth
 OAuth2	oauth2
 OBD接口	obdjiekou
+OCR	ocr
 OCSP	ocsp
 OCaml	ocaml
 OKR目标	okrmubiao
@@ -2229,6 +2404,9 @@ OLED面板	oledmianban
 ONNX	onnx
 OPPO	oppo
 OPPO Find X10	oppofindx10
+OPPO Find X10	oppofindxonezero
+OPPO Find X10	oppofindxshi
+OPPO Find X10	oppofindxyiling
 OS X El Capitan	osxelcapitan
 OS X Lion	osxlion
 OS X Mavericks	osxmavericks
@@ -2281,6 +2459,7 @@ OpenAI会员	openaihuiyuan
 OpenAI官网	openaiguanwang
 OpenAI客服	openaikefu
 OpenAI密码	openaimima
+OpenAI接口	openaijiek
 OpenAI接口	openaijiekou
 OpenAI服务	openaifuwu
 OpenAI注册	openaizhuce
@@ -2335,11 +2514,13 @@ PCI Express	pciexpress
 PCIe	pcie
 PCR实验	pcrshiyan
 PDD拼多多	pddpinduoduo
+PDF	pdf
 PDF Expert	pdfexpert
 PDFs	pdfs
 PDF合并	pdfhebing
 PDF导出	pdfdaochu
 PDF打印	pdfdayin
+PDF文件	pdfwenji
 PDF文件	pdfwenjian
 PDF文档	pdfwendang
 PDF格式	pdfgeshi
@@ -2376,6 +2557,8 @@ PPPoE	pppoe
 PPR球阀	pprqiufa
 PPR管	pprguan
 PPT幻灯片	ppthuandengpian
+PPT演示	pptyans
+PPT演示	pptyansh
 PPT演示	pptyanshi
 PP法兰	ppfalan
 PP袋	ppdai
@@ -2521,6 +2704,9 @@ Pulumi	pulumi
 Puppet	puppet
 Puppeteer	puppeteer
 Pura70	pura70
+Pura70	puraqiling
+Pura70	puraqishi
+Pura70	purasevenzero
 PureBasic	purebasic
 PureScript	purescript
 PyCharm	pycharm
@@ -2529,6 +2715,14 @@ PyTorch	pytorch
 PyWebIO	pywebio
 Pyret	pyret
 Python	python
+Python 3.12	python312
+Python 3.12	pythonsandianyier
+Python 3.12	pythonsanyier
+Python 3.12	pythonthreepointonetwo
+Python 3.13	python313
+Python 3.13	pythonsandianyisan
+Python 3.13	pythonsanyisan
+Python 3.13	pythonthreepointonethree
 Python代码	pythondaima
 Python函数	pythonhanshu
 Python安装	pythonanzhuang
@@ -2541,6 +2735,7 @@ Python版本	pythonbanben
 Python环境	pythonhuanjing
 Python程序	pythonchengxu
 Python编译器	pythonbianyiqi
+Python脚本	pythonjiaob
 Python脚本	pythonjiaoben
 Python设置	pythonshezhi
 Python语法	pythonyufa
@@ -2595,9 +2790,18 @@ Quora	quora
 QwQ	qwq
 Qwen	qwen
 Qwen2.5	qwen25
+Qwen2.5	qwenerdianwu
+Qwen2.5	qwenerwu
+Qwen2.5	qwentwopointfive
 Qwen3	qwen3
+Qwen3	qwensan
+Qwen3	qwenthree
 Qwen4	qwen4
+Qwen4	qwenfour
+Qwen4	qwensi
 Qwen4-Max	qwen4max
+Qwen4-Max	qwenfourmax
+Qwen4-Max	qwensimax
 Qwen中文	qwenzhongwen
 Qwen功能	qwengongneng
 Qwen助手	qwenzhushou
@@ -2619,6 +2823,7 @@ RAID 1	raid1
 RAID 10	raid10
 RAID 5	raid5
 RAID 6	raid6
+RAM	ram
 RAM容量	ramrongliang
 RAScript	rascript
 REALbasic	realbasic
@@ -2642,6 +2847,7 @@ RNA提取	rnatiqu
 RNA病毒	rnabingdu
 RNA聚合酶	rnajuhemei
 ROM空间	romkongjian
+RPC	rpc
 RPGLE	rpgle
 RSSHub	rsshub
 RabbitMQ	rabbitmq
@@ -2744,6 +2950,7 @@ SOCKS	socks
 SOCKS5	socks5
 SOCKS5 proxy	socks5proxy
 SOS紧急求助	sosjinjiqiuzhu
+SQL	sql
 SQL Server	sqlserver
 SQLAlchemy	sqlalchemy
 SQLPL	sqlpl
@@ -2759,6 +2966,7 @@ SQLite配置	sqlitepeizhi
 SQL数据库	sqlshujuku
 SQL语句	sqlyuju
 SRWare Iron	srwareiron
+SSD	ssd
 SSD硬盘	ssdyingpan
 SSH	ssh
 SSH File Transfer Protocol	sftp
@@ -2771,15 +2979,18 @@ SSH测试	sshceshi
 SSH私钥	sshsiyao
 SSH设置	sshshezhi
 SSH请求	sshqingqiu
+SSH连接	sshlianj
 SSH连接	sshlianjie
 SSH配置	sshpeizhi
 SSH错误	sshcuowu
 SSID	ssid
+SSL	ssl
 SSL协议	sslxieyi
 SSL故障	sslguzhang
 SSL服务	sslfuwu
 SSL测试	sslceshi
 SSL设置	sslshezhi
+SSL证书	sslzhengs
 SSL证书	sslzhengshu
 SSL请求	sslqingqiu
 SSL连接	ssllianjie
@@ -2820,7 +3031,13 @@ Search Engine Optimization	searchengineoptimization
 Secure Shell	secureshell
 Seedance	seedance
 Seedance 2.5	seedance25
+Seedance 2.5	seedanceerdianwu
+Seedance 2.5	seedanceerwu
+Seedance 2.5	seedancetwopointfive
 Seedream 5.5	seedream55
+Seedream 5.5	seedreamfivepointfive
+Seedream 5.5	seedreamwudianwu
+Seedream 5.5	seedreamwuwu
 SegmentFault	segmentfault
 Semantic UI	semanticui
 SenseNova V6	sensenovav6
@@ -2927,6 +3144,8 @@ Steam订阅	steamdingyue
 Steam账号	steamzhanghao
 Step 5	step5
 Step 5 Preview	step5preview
+Step 5 Preview	stepfivepreview
+Step 5 Preview	stepwupreview
 StepFun	stepfun
 Storj	storj
 Strapi	strapi
@@ -2971,6 +3190,7 @@ Symfony	symfony
 Syncthing	syncthing
 SysML	sysml
 SystemVerilog	systemverilog
+TCP	tcp
 TCP协议	tcpxieyi
 TCP故障	tcpguzhang
 TCP服务	tcpfuwu
@@ -2988,6 +3208,7 @@ TOEFL成绩	toeflchengji
 TOML	toml
 TOTP	totp
 TPU	tpu
+TTS	tts
 Table of Contents	tableofcontents
 TablePlus	tableplus
 Tabnine	tabnine
@@ -3115,6 +3336,7 @@ UCC咖啡	ucckafei
 UC小编	ucxiaobian
 UC浏览器	ucliulanqi
 UC震惊部	uczhenjingbu
+UDP	udp
 UDP协议	udpxieyi
 UDP故障	udpguzhang
 UDP服务	udpfuwu
@@ -3136,7 +3358,10 @@ UPnP	upnp
 UP主	upzhu
 URLs	urls
 URL链接	urllianjie
+USB	usb
 USB充电器	usbchongdianqi
+USB接口	usbjiek
+USB接口	usbjieko
 USDC	usdc
 USDS	usds
 USDT	usdt
@@ -3196,6 +3421,7 @@ VMware	vmware
 VMware Fusion	vmwarefusion
 VMware Fusion Player	vmwarefusionplayer
 VMware Fusion Pro	vmwarefusionpro
+VPN	vpn
 VPN协议	vpnxieyi
 VPN故障	vpnguzhang
 VPN服务	vpnfuwu
@@ -3206,6 +3432,8 @@ VPN连接	vpnlianjie
 VPN配置	vpnpeizhi
 VPN错误	vpncuowu
 VPS	vps
+VPS服务器	vpsfuwu
+VPS服务器	vpsfuwuq
 VPS服务器	vpsfuwuqi
 VR虚拟现实	vrxunixianshi
 VS Code	vscode
@@ -3307,8 +3535,11 @@ What You See Is What You Get	wysiwyg
 WhatsApp	whatsapp
 Whiley	whiley
 Wi-Fi	wifi
+Wi-Fi密码	wifimi
+Wi-Fi密码	wifimim
 Wi-Fi密码	wijianfimima
 Wi-Fi文件传输	wifiwenjianchuanshu
+Wi-Fi网络	wifiwangl
 Wi-Fi网络	wifiwangluo
 WiFi Explorer	wifiexplorer
 WiFi Scanner	wifiscanner
@@ -3328,6 +3559,9 @@ Windows 10	windows
 Windows 10	windows10
 Windows 11	windows
 Windows 11	windows11
+Windows 11	windowsoneone
+Windows 11	windowsshiyi
+Windows 11	windowsyiyi
 Windows 12	windows12
 Windows 2000	windows
 Windows 2000	windows2000
@@ -3383,6 +3617,7 @@ Word打印	worddayin
 Word插件	wordchajian
 Word教程	wordjiaocheng
 Word文件	wordwenjian
+Word文档	wordwenda
 Word文档	wordwendang
 Word更新	wordgengxin
 Word格式	wordgeshi
@@ -3405,6 +3640,7 @@ Wunderlist	wunderlist
 XF调	xfdiao
 XHTML	xhtml
 XH调	xhdiao
+XML	xml
 XML格式	xmlgeshi
 XProc	xproc
 XQuery	xquery
@@ -3561,7 +3797,9 @@ iBus	ibus
 iCloud	icloud
 iCloud Drive	iclouddrive
 iCloud Mail	icloudmail
+iCloud同步	icloudtong
 iCloud同步	icloudtongbu
+iCloud备份	icloudbeif
 iCloud备份	icloudbeifen
 iExplorer	iexplorer
 iFFmpeg	iffmpeg
@@ -3572,6 +3810,10 @@ iMazing	imazing
 iMessage	imessage
 iMore	imore
 iOS	ios
+iOS 26	ios26
+iOS 26	ioserliu
+iOS 26	iosershiliu
+iOS 26	iostwosix
 iOS兼容性	iosjianrongxing
 iOS升级	iosshengji
 iOS安装	iosanzhuang
@@ -3583,6 +3825,8 @@ iOS教程	iosjiaocheng
 iOS文档	ioswendang
 iOS日志	iosrizhi
 iOS更新	iosgengxin
+iOS系统	iosxito
+iOS系统	iosxiton
 iOS系统	iosxitong
 iOS设备	iosshebei
 iOS设置	iosshezhi
@@ -3643,14 +3887,23 @@ iPhone 16 Pro	iphone16pro
 iPhone 16 Pro Max	iphone16promax
 iPhone 16e	iphone16e
 iPhone 17	iphone17
+iPhone 17	iphoneoneseven
+iPhone 17	iphoneshiqi
+iPhone 17	iphoneyiqi
 iPhone 17 Pro	iphone17pro
 iPhone 17 Pro Max	iphone
 iPhone 17 Pro Max	iphone17promax
 iPhone 17e	iphone17e
 iPhone 18 Pro	iphone
 iPhone 18 Pro	iphone18pro
+iPhone 18 Pro	iphoneoneeightpro
+iPhone 18 Pro	iphoneshibapro
+iPhone 18 Pro	iphoneyibapro
 iPhone 18 Pro Max	iphone
 iPhone 18 Pro Max	iphone18promax
+iPhone 18 Pro Max	iphoneoneeightpromax
+iPhone 18 Pro Max	iphoneshibapromax
+iPhone 18 Pro Max	iphoneyibapromax
 iPhone 3G	iphone3g
 iPhone 3GS	iphone3gs
 iPhone 4	iphone4
@@ -3681,6 +3934,7 @@ iPhone壁纸	iphonebizhi
 iPhone容量	iphonerongliang
 iPhone屏幕	iphonepingmu
 iPhone序列号	iphonexuliehao
+iPhone手机	iphoneshou
 iPhone手机	iphoneshouji
 iPhone电池	iphonedianchi
 iPhone电源	iphonedianyuan
@@ -3735,6 +3989,10 @@ mL	haosheng
 mRNA	mrna
 mSATA	msata
 macOS	macos
+macOS 26	macos26
+macOS 26	macoserliu
+macOS 26	macosershiliu
+macOS 26	macostwosix
 macOS Big Sur	macos
 macOS Big Sur	macosbigsur
 macOS Catalina	macos
@@ -3767,7 +4025,9 @@ macOS故障	macosguzhang
 macOS教程	macosjiaocheng
 macOS文档	macoswendang
 macOS日志	macosrizhi
+macOS更新	macosgengx
 macOS更新	macosgengxin
+macOS系统	macosxi
 macOS系统	macosxitong
 macOS设备	macosshebei
 macOS设置	macosshezhi
@@ -3791,8 +4051,13 @@ noop	noop
 npm	npm
 nvALT	nvalt
 o1	o1
+o1	oone
 o3	o3
+o3	osan
+o3	othree
 o4-mini	o4mini
+o4-mini	ofourmini
+o4-mini	osimini
 openSUSE	opensuse
 option	option
 outta	outta
@@ -3871,12 +4136,16 @@ unhuman	unhuman
 unhumanize	unhumanize
 unhumified	unhumified
 v0	v0
+v0	vling
+v0	vzero
 v2rayA	v2raya
 v2rayN	v2rayn
 v8 engine	v8engine
 version control system	versioncontrolsystem
 vivo	vivo
 vivo X500	vivox500
+vivo X500	vivoxfivezerozero
+vivo X500	vivoxwulingling
 vlog制作	vlogzhizuo
 vlog剪辑	vlogjianji
 watchOS	watchos
@@ -4993,6 +5262,7 @@ z逆变换	znibianhuan
 下沙	xia sha
 下没下雨	xia mei xia yu
 下点面条	xia dian mian tiao
+下牌桌	xia pai zhuo
 下班了呀	xia ban le ya
 下班了呢	xia ban le ne
 下班了哦	xia ban le o
@@ -5417,6 +5687,7 @@ z逆变换	znibianhuan
 不想来了	bu xiang lai le
 不想游泳	bu xiang you yong
 不想等	bu xiang deng
+不想等了	bu xiang deng le
 不想考研	bu xiang kao yan
 不想考虑	bu xiang kao lv
 不想要了	bu xiang yao le
@@ -11410,6 +11681,8 @@ z逆变换	znibianhuan
 你愿意帮我吗	ni yuan yi bang wo ma
 你愿意解释吗	ni yuan yi jie shi ma
 你愿意让我送你回家吗	ni yuan yi rang wo song ni hui jia ma
+你慌什么	ni huang shen me
+你慌啥	ni huang sha
 你懂得用这台相机吗	ni dong de yong zhe tai xiang ji ma
 你懂我吗	ni dong wo ma
 你成功完成任务了吗	ni cheng gong wan cheng ren wu le ma
@@ -16452,7 +16725,11 @@ z逆变换	znibianhuan
 华严	hua yan
 华丰	hua feng
 华为Mate 90	huaweimate90
+华为Mate 90	huaweimatejiuling
+华为Mate 90	huaweimatejiushi
 华为Mate70	huaweimate70
+华为Mate70	huaweimateqiling
+华为Mate70	huaweimateqishi
 华丽人生	hua li ren sheng
 华住	hua zhu
 华兴	hua xing
@@ -18477,6 +18754,8 @@ z逆变换	znibianhuan
 可比公司	ke bi gong si
 可没意思	ke mei yi si
 可灵	ke ling
+可灵4.0	kelingsidianling
+可灵4.0	kelingsiling
 可爱了	ke ai le
 可爱死我了	ke ai si wo le
 可爱鼠了	ke ai shu le
@@ -21786,6 +22065,7 @@ z逆变换	znibianhuan
 大概多久配送	da gai duo jiu pei song
 大概就是	da gai jiu shi
 大概需要	da gai xu yao
+大模型API	damoxinga
 大模型API	damoxingapi
 大正区	da zheng qu
 大水理论	da shui li lun
@@ -23479,6 +23759,8 @@ z逆变换	znibianhuan
 小票号	xiao piao hao
 小票找不到了	xiao piao zhao bu dao le
 小米18 Pro	xiaomi18pro
+小米18 Pro	xiaomishibapro
+小米18 Pro	xiaomiyibapro
 小米SU7	xiaomisu7
 小米SU7	xiaomisuqi
 小米YU7	xiaomiyuqi
@@ -26055,6 +26337,7 @@ z逆变换	znibianhuan
 影子API	yingziapi
 影视服务器	ying shi fu wu qi
 影视资源库	ying shi zi yuan ku
+往下写	wang xia xie
 往后一点	wang hou yi dian
 往哪个出口走	wang na ge chu kou zou
 往往可以	wang wang ke yi
@@ -26416,6 +26699,7 @@ z逆变换	znibianhuan
 快回复	kuai hui fu
 快开学了	kuai kai xue le
 快弄完了	kuai nong wan le
+快得飞起	kuai de fei qi
 快忙完了	kuai mang wan le
 快拆	kuai chai
 快放学了	kuai fang xue le
@@ -35180,6 +35464,7 @@ z逆变换	znibianhuan
 打发一下	da fa yi xia
 打听好了	da ting hao le
 打啥游戏	da sha you xi
+打在公屏上	da zai gong ping shang
 打好包	da hao bao
 打孔文件夹	da kong wen jian jia
 打字了	da zi le
@@ -37152,6 +37437,7 @@ z逆变换	znibianhuan
 放完假	fang wan jia
 放弃吗	fang qi ma
 放弃索赔	fang qi suo pei
+放心上	fang xin shang
 放心了吧	fang xin le ba
 放心呢	fang xin ne
 放心哦	fang xin o
@@ -40549,6 +40835,7 @@ z逆变换	znibianhuan
 树脂拉链	shu zhi la lian
 树莓红茶	shu mei hong cha
 树菠萝	shu bo luo
+栓Q	shuanq
 栗东市	li dong shi
 栗原市	li yuan shi
 栗山	li shan
@@ -41823,6 +42110,7 @@ z逆变换	znibianhuan
 没转	mei zhuan
 没输没赢	mei shu mei ying
 没过完	mei guo wan
+没这么快	mei zhe me kuai
 没这么高	mei zhe me gao
 没这事	mei zhe shi
 没这样	mei zhe yang
@@ -43360,6 +43648,7 @@ z逆变换	znibianhuan
 玩的开心吗	wan de kai xin ma
 玩起来了	wan qi lai le
 玩这么久	wan zhe me jiu
+玩这么大	wan zhe me da
 玫瑰仙子	mei gui xian zi
 玫瑰膏	mei gui gao
 玫红	mei hong
@@ -44622,6 +44911,7 @@ z逆变换	znibianhuan
 真不适合	zhen bu shi he
 真冈市	zhen gang shi
 真嘟假嘟	zhen du jia du
+真好起来了	zhen hao qi lai le
 真如堂	zhen ru tang
 真庭市	zhen ting shi
 真心提问	zhen xin ti wen
@@ -56873,7 +57163,9 @@ z逆变换	znibianhuan
 鹿泉	lu quan
 鹿王院	lu wang yuan
 鹿角市	lu jiao shi
+麒麟9035	qilinjiulingsanwu
 麒麟9050 Pro	qilin9050pro
+麒麟9050 Pro	qilinjiulingwulingpro
 麓谷	lu gu
 麟游	lin you
 麦克风在哪里设置	mai ke feng zai na li she zhi

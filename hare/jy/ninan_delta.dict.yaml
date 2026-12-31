@@ -3,7 +3,7 @@
 # Jianyan • GPL-3.0. See SOURCES.md and licenses/ for credits and changes.
 ---
 name: ninan_delta
-version: "1.76ce98c264a0"
+version: "1.afceb7baaf9b"
 sort: by_weight
 use_preset_vocabulary: false
 ...
@@ -5770,7 +5770,7 @@ use_preset_vocabulary: false
 孕反	yun fan	22
 在售	zai shou	12
 早哇	zao wa	22
-早呀	zao ya	22
+早呀	zao ya	400
 至本	zhi ben	12
 职测	zhi ce	12
 直客	zhi ke	22
@@ -6865,7 +6865,7 @@ use_preset_vocabulary: false
 好几下	hao ji xia	71
 分钟前	fen zhong qian	192
 分钟后	fen zhong hou	192
-小时前	xiao shi qian	22
+小时前	xiao shi qian	160
 小时后	xiao shi hou	22
 三四十个	san si shi ge	35
 四十多个	si shi duo ge	42
@@ -13927,7 +13927,7 @@ use_preset_vocabulary: false
 他喜欢中国吗	ta xi huan zhong guo ma	12
 他喜欢橙子吗	ta xi huan cheng zi ma	12
 他喝咖啡	ta he ka fei	12
-他回复了	ta hui fu le	12
+他回复了	ta hui fu le	360
 他回家的时候	ta hui jia de shi hou	12
 他回来之后	ta hui lai zhi hou	12
 他回来吧	ta hui lai ba	12
@@ -19059,7 +19059,7 @@ use_preset_vocabulary: false
 等到他回来吧	deng dao ta hui lai ba	12
 等待一下	deng dai yi xia	12
 等待一会	deng dai yi hui	12
-等我吗	deng wo ma	12
+等我吗	deng wo ma	80
 等我嘛	deng wo ma	12
 等我回复	deng wo hui fu	12
 等我安排	deng wo an pai	12
@@ -22619,7 +22619,7 @@ use_preset_vocabulary: false
 白电	bai dian	12
 盘管	pan guan	12
 眼底镜	yan di jing	12
-睡饱	shui bao	22
+睡饱	shui bao	75
 睡鼠	shui shu	12
 短债	duan zhai	12
 砂砾	sha li	12
@@ -22919,7 +22919,7 @@ use_preset_vocabulary: false
 早点回去休息吧	zao dian hui qu xiu xi ba	12
 是几点	shi ji dian	24
 最近没有	zui jin mei you	16
-有事的话	you shi de hua	12
+有事的话	you shi de hua	110
 有忌口吗	you ji kou ma	12
 泡一下	pao yi xia	12
 洗涤标	xi di biao	12

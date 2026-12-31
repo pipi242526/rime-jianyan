@@ -3,7 +3,7 @@
 # Jianyan • GPL-3.0. See SOURCES.md and licenses/ for credits and changes.
 ---
 name: jy_cn
-version: "1.08fa990fb204"
+version: "1.4c2467cfcdc2"
 sort: by_weight
 use_preset_vocabulary: false
 ...
@@ -100,6 +100,17 @@ use_preset_vocabulary: false
 蓝色星原	lan se xing yuan	84
 趣拍机	qu pai ji	80
 四卡三待	si ka san dai	80
+不想等了	bu xiang deng le	90
+你慌什么	ni huang shen me	90
+你慌啥	ni huang sha	90
+快得飞起	kuai de fei qi	90
+没这么快	mei zhe me kuai	90
+往下写	wang xia xie	90
+放心上	fang xin shang	90
+玩这么大	wan zhe me da	90
+打在公屏上	da zai gong ping shang	90
+下牌桌	xia pai zhuo	90
+真好起来了	zhen hao qi lai le	90
 这个我不懂	zhe ge wo bu dong	550
 我没注意	wo mei zhu yi	145
 我看到啦	wo kan dao la	550
@@ -14428,7 +14439,7 @@ use_preset_vocabulary: false
 孕反	yun fan	22
 在售	zai shou	12
 早哇	zao wa	22
-早呀	zao ya	22
+早呀	zao ya	400
 至本	zhi ben	12
 职测	zhi ce	12
 直客	zhi ke	22
@@ -15523,7 +15534,7 @@ use_preset_vocabulary: false
 好几下	hao ji xia	71
 分钟前	fen zhong qian	192
 分钟后	fen zhong hou	192
-小时前	xiao shi qian	22
+小时前	xiao shi qian	160
 小时后	xiao shi hou	22
 三四十个	san si shi ge	35
 四十多个	si shi duo ge	42
@@ -22585,7 +22596,7 @@ use_preset_vocabulary: false
 他喜欢中国吗	ta xi huan zhong guo ma	12
 他喜欢橙子吗	ta xi huan cheng zi ma	12
 他喝咖啡	ta he ka fei	12
-他回复了	ta hui fu le	12
+他回复了	ta hui fu le	360
 他回家的时候	ta hui jia de shi hou	12
 他回来之后	ta hui lai zhi hou	12
 他回来吧	ta hui lai ba	12
@@ -27717,7 +27728,7 @@ use_preset_vocabulary: false
 等到他回来吧	deng dao ta hui lai ba	12
 等待一下	deng dai yi xia	12
 等待一会	deng dai yi hui	12
-等我吗	deng wo ma	12
+等我吗	deng wo ma	80
 等我嘛	deng wo ma	12
 等我回复	deng wo hui fu	12
 等我安排	deng wo an pai	12
@@ -31277,7 +31288,7 @@ use_preset_vocabulary: false
 白电	bai dian	12
 盘管	pan guan	12
 眼底镜	yan di jing	12
-睡饱	shui bao	22
+睡饱	shui bao	75
 睡鼠	shui shu	12
 短债	duan zhai	12
 砂砾	sha li	12
@@ -31577,7 +31588,7 @@ use_preset_vocabulary: false
 早点回去休息吧	zao dian hui qu xiu xi ba	12
 是几点	shi ji dian	24
 最近没有	zui jin mei you	16
-有事的话	you shi de hua	12
+有事的话	you shi de hua	110
 有忌口吗	you ji kou ma	12
 泡一下	pao yi xia	12
 洗涤标	xi di biao	12

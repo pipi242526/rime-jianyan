@@ -3,10 +3,16 @@
 # Jianyan • GPL-3.0. See SOURCES.md and licenses/ for credits and changes.
 ---
 name: jy_en
-version: "1.3ce5fdb91867"
+version: "1.e964d98c00e4"
 sort: by_weight
 use_preset_vocabulary: false
 ...
+iOS 26	ios26	75
+macOS 26	macos26	75
+Windows 11	windows11	75
+Python 3.12	python312	75
+Python 3.13	python313	75
+iPhone 17	iphone17	75
 GitHub	github	120
 OpenAI	openai	120
 ChatGPT	chatgpt	120
@@ -291,7 +297,6 @@ v8 engine	v8engine	50
 V8 JavaScript engine	v8javascriptengine	50
 V8 JS engine	v8jsengine	50
 Windows 10	windows10	50
-Windows 11	windows11	50
 Windows 12	windows12	50
 Windows 2000	windows2000	50
 Windows 7	windows7	50
@@ -379,7 +384,6 @@ iPhone 13	iphone13	50
 iPhone 14	iphone14	50
 iPhone 15	iphone15	50
 iPhone 16	iphone16	50
-iPhone 17	iphone17	50
 iPhone 3G	iphone3g	50
 iPhone 4S	iphone4s	50
 iPhone 5C	iphone5c	50

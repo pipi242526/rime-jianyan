@@ -8,3 +8,24 @@ patch:
   # The grammar model, once the app has downloaded it: hare_grammar.yaml is
   # written beside it then, and while it is absent this include does nothing.
   __include: hare_grammar:/patch?
+
+  # 简言全拼纠错
+  "speller/algebra/+":
+    - abbrev/^([qtpdjlxbnm])ian$/$1ain/
+    - abbrev/^([qtpdjlxbnm])ian$/$1iam/
+    - abbrev/^([qtpdjlxbnm])ian$/$1isn/
+    - abbrev/^([qtpdjlxbnm])ian$/$1iwn/
+    - abbrev/^([qtpdjlxbnm])ian$/$1iab/
+    - abbrev/^([a-z]+[aeio])ng$/$1mg/
+    - abbrev/^([a-z]+[aeio])ng$/$1nh/
+    - abbrev/^([a-z]+[aeio])ng$/$1bg/
+    - fuzz/^yin$/yon/
+    - abbrev/^([jqx])iang$/$1iag/
+    - abbrev/^([wrtpsdfgklzcbnm]|sh|ch|zh)eng$/$1wng/
+    - abbrev/^([jqx])ue$/$1uw/
+    - abbrev/^([zcs]h|[wrtpsdfgklzcbnm])en$/$1wn/
+    - abbrev/^hang$/hwng/
+    - abbrev/^([jqx])iong$/$1iog/
+    - abbrev/^([jqx])iong$/$1og/
+    - abbrev/^(g|k|h|zh|ch|sh)uang$/$1uag/
+    - abbrev/^(g|k|h|ch|sh)uang$/$1ung/
