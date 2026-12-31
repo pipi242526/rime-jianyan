@@ -1,3 +1,5 @@
+from enhance import versions, letters
+from mac import correction_patch
 import collections as co
 import csv
 import hashlib
@@ -197,6 +199,20 @@ def build():
                 top[num(r[1])] += int(r[2])
     assert len(known) > 1600000
 
+    live = {
+        r[0]
+        for name in ("8105", "base", "cn", "others", "tencent")
+        for r in lines(C / ("live_" + name))
+    }
+    comparison = dict(
+        ice=len(live),
+        hare=len(known),
+        ice_only=len(live - known),
+        hare_only=len(known - live),
+    )
+    print("base comparison", comparison)
+    write(O / "comparison.json", json.dumps(comparison, indent=2))
+
     def add(w, p, n, m):
         if (
             w in known
@@ -218,6 +234,10 @@ def build():
             n = 2
         data[w] = (p, int(n), m)
 
+    for w, p in lines("data/bridge.tsv"):
+        if w in live:
+            add(w, p, 90, "bridge")
+    del live
     for w in Path("data/themes.txt").read_text().split():
         add(w, py(w), 135, "themes")
     for w in post():
@@ -292,6 +312,10 @@ def build():
     for w, p, v in sorted(extra, key=lambda r: -r[2])[:3500]:
         add(w, p, 28, "wan_live")
     essay = {w: int(n) for w, n, *_ in lines(C / "essay") if n.isdigit() and w in data}
+    protected = {w: (p, int(n)) for w, p, n in lines("data/protected.tsv")}
+    for w, (p, n) in protected.items():
+        if w not in data:
+            add(w, p, n, "protected")
     for w, (p, n, m) in list(data.items()):
         if w in taboo:
             del data[w]
@@ -303,6 +327,9 @@ def build():
             and not top[num(p)]
         ):
             n = min(200, n + 12)
+        if w in protected:
+            assert p == protected[w][0], w
+            n = max(n, protected[w][1])
         mods.setdefault(m, []).append((w, p, n))
     print(
         "base",
@@ -353,6 +380,19 @@ def build():
         ):
             mixed.setdefault((w, k.lower()), None)
 
+    mixed["栓Q", "shuanq"] = None
+    for w, k in lines("data/versions.tsv"):
+        en(w, k)
+        mix(w, k)
+        for code in versions(w, k):
+            mixed[w, code] = None
+    for w, zh in [
+        ("可灵4.0", "可灵四点零"),
+        ("小米18 Pro", "小米十八专业版"),
+        ("iOS 26", "苹果系统二十六"),
+        ("小米SU7", "小米苏七"),
+    ]:
+        alias[w] = [zh, num(py(zh))]
     for w in Path("data/english.txt").read_text().split():
         en(w, re.sub("[^a-zA-Z]", "", w), 120)
     for w, k, *z in lines("data/mixed.tsv"):
@@ -368,6 +408,8 @@ def build():
     ):
         for w, p, n, *_ in lines(C / f):
             k = p.replace(" ", "")
+            for code in versions(w, k):
+                mixed[w, code] = None
             en(w, k, n)
             mix(w, k)
     for line in Path("data/products.txt").read_text().splitlines():
@@ -442,6 +484,11 @@ cn_en:
         + "".join(
             zh + "\t" + k + "\t100\n" + w.split("#")[0] + "\t" + k + "\t10\n"
             for w, (zh, k) in alias.items()
+        )
+        + "".join(
+            w + "\t" + num(p) + "\t50\n"
+            for w, (p, n) in protected.items()
+            if w in {"早呀", "睡饱", "小时前"}
         ),
     )
     mac = O / "mac"
@@ -450,12 +497,47 @@ cn_en:
         table("jy_cn", [r for m in sorted(mods) for r in mods[m]]),
     )
     write(mac / "jy_en.dict.yaml", table("jy_en", enrows))
-    write(mac / "jy_mix.tsv", mtxt)
+    exact, prefixes = letters(lines, list(mixed) + list(orig))
+    full = "".join(
+        w + "\t" + k + "\n" for w, k in exact + prefixes if (w, k) not in mixed
+    )
+    write(mac / "jy_mix.tsv", mtxt + full)
+    write(
+        B / "full.json",
+        json.dumps(dict(exact=exact, prefixes=prefixes), ensure_ascii=False),
+    )
+    write(
+        H / "jy_full.txt",
+        "# Rime table\n#@/db_name\tjy_full.txt\n#@/db_type\ttabledb\n" + full,
+    )
+    schema = H / "rime_ice.schema.yaml"
+    alter(
+        schema,
+        "    - script_translator",
+        "    - table_translator@jy_full\n    - script_translator",
+    )
+    write(
+        schema,
+        schema.read_text()
+        + """
+jy_full:
+  dictionary: ""
+  user_dict: jy_full
+  db_class: stabledb
+  enable_completion: false
+  enable_sentence: false
+  initial_quality: 9
+""",
+    )
+    patch = H / "rime_ice.custom.yaml"
+    write(patch, correction_patch(patch.read_text()))
     stats = {m: len(rs) for m, rs in mods.items()}
     stats.update(
         chat_short=len(short),
         english=len(enrows),
-        mixed=len(mixrows),
+        mixed=len(mixrows) + len(full.splitlines()),
+        prefixes=len(prefixes),
+        technical=len(exact),
         aliases=len(alias),
     )
     print(stats, flush=True)

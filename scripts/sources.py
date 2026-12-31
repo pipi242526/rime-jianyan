@@ -102,6 +102,8 @@ def fetch(refs):
     raw("w-license", "wan", "LICENSE")
     raw("e-license", "essay", "LICENSE")
     raw("live_cn", "ice", "cn_dicts/ext.dict.yaml")
+    for name in ("8105", "base", "others", "tencent"):
+        raw("live_" + name, "ice", "cn_dicts/" + name + ".dict.yaml")
     raw("live_mix", "ice", "en_dicts/cn_en.txt")
     raw("live_en", "ice", "en_dicts/en_ext.dict.yaml")
     jobs["post.zip"] = (

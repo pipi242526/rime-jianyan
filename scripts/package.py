@@ -62,6 +62,8 @@ def package():
     write(O / "VERSION", version + "\n")
     tags = dict(
         chat_short="快捷码",
+        bridge="跨端常用词",
+        protected="聊天保护词",
         chat_daily="常用口语",
         ninan_chat="Ninan 聊天基础",
         ninan_more="Ninan 聊天扩展",
@@ -95,8 +97,23 @@ def package():
     others = [
         [w.split("#")[0], k, "中文触发", "trigger", z] for w, (z, k) in alias.items()
     ]
+    full = json.loads((B / "full.json").read_text())
+    labels = {
+        k: label
+        for group, label in [("exact", "技术缩写"), ("prefixes", "前缀补全")]
+        for w, k in full[group]
+    }
     others.extend(
-        [[w, k, "混合输入", "mixed", "字母输入"] for w, k in mixed]
+        [
+            [
+                w,
+                k,
+                labels.get(k, "混合输入"),
+                "mixed",
+                "Mac / 26 键" if k in labels else "字母输入",
+            ]
+            for w, k in mixed
+        ]
         + [[w, k, "英文输入", "en", "英文拼写"] for w, k, n in en]
     )
 
@@ -139,6 +156,9 @@ def package():
  for(let q of ['我不知道','wbzd','929326'])assert.equal(find(q,'')[0].word,'我不知道');
  assert.ok(find('749697','trigger').some(r=>r.word==='AI助手'));
  assert.ok(find('githubcangku','mixed').some(r=>r.word==='GitHub仓库'));
+ assert.ok(find('dockerbu','mixed').some(r=>r.word==='Docker部署'&&r.title==='前缀补全'));
+ assert.ok(find('mcp','mixed').some(r=>r.word==='MCP'&&r.title==='技术缩写'));
+ assert.ok(find('gptsidianyi','mixed').some(r=>r.word==='GPT-4.1'));
  assert.ok(find('docker','en').some(r=>r.word==='Docker'));
  (async()=>{for(let [n,f] of [['all',files],['nos',files.slice(1)],['only',files.slice(0,1)]])fs.writeFileSync(n+'.zip',Buffer.from(await archive(f).arrayBuffer()))})();
  """,
@@ -204,7 +224,9 @@ def package():
     )
     log = f"""# 简言拼音 {version}
 
-中文扩展 {len(cn):,} 条，快捷码 446 条，英文扩展 {len(en):,} 条，中英混输 {len(mixed):,} 条。九键中文触发 {len(alias)} 组。
+中文扩展 {len(cn):,} 条，快捷码 446 条，英文扩展 {len(en):,} 条，中英混输 {len(mixed):,} 条。九键中文触发 {len(alias)} 组。混输编码包含全键盘专用的 {stats["technical"]} 个技术缩写和 {stats["prefixes"]} 个前缀。
+
+本版支持型号读法、全拼纠错和聊天首选保护。试打 `xiaomisuqi`、`gptsidianyi` 和 `githubcang`。从最初版本升级的 Mac 用户请运行一次新版 Mac 安装器，启用本地冲突过滤与技术缩写。
 
 {detail} 结果来自 Rime 引擎回归测试，未模拟 iPhone 界面或个人学习记录。
 

@@ -9,7 +9,7 @@ from pathlib import Path
 
 from mac_test import mac_lab
 from probe import stage
-from runtime import B, H, O, base, deploy, query, runtime, write
+from runtime import B, C, H, O, base, deploy, query, runtime, write
 
 from build import extend, lines, num, py
 
@@ -144,6 +144,73 @@ def v2(d):
     return d
 
 
+def safeguards(phone, desktop, t9, current):
+    tests = json.loads((B / "full.json").read_text())
+    tests["protected"] = [
+        (w, p.replace(" ", "")) for w, p, _ in lines("data/protected.tsv")
+    ]
+    tests["typos"] = [
+        ("今天", "jintain"),
+        ("明天", "mingtiam"),
+        ("学习", "xuwxi"),
+        ("中国", "zhomgguo"),
+        ("方向", "fangxiag"),
+        ("朋友", "pwngyou"),
+        ("问题", "wwnti"),
+    ]
+    tests["models"] = list(lines("tests/models.tsv"))
+    tests["bridge"] = [(w, p.replace(" ", "")) for w, p in lines("data/bridge.tsv")]
+    assert len(tests["exact"]) >= 44 and len(tests["prefixes"]) >= 60
+    assert all(len(k) >= 6 for w, k in tests["prefixes"])
+    assert (
+        "table_translator@jy_full" not in (phone / "build/t9.schema.yaml").read_text()
+    )
+    result = {}
+    for name, d in [("mac", desktop), ("full", phone), ("t9", phone)]:
+        g = tests.copy()
+        if name == "t9":
+            g = {
+                "models": tests["models"],
+                "protected": [(w, num(p)) for w, p in tests["protected"]],
+            }
+        r = query(
+            d,
+            "t9" if name == "t9" else "rime_ice",
+            [k for x in g.values() for w, k in x],
+            True,
+        )
+        result[name] = stats(g, r)
+        for group, cases in g.items():
+            limit = 1 if group in ("exact", "protected") else 8
+            miss = [(w, k, r[k][:2]) for w, k in cases if w not in r[k][:limit]]
+            print(name, group, result[name][group], miss[:4], flush=True)
+            assert not miss, group
+    prev = C / "previous/hare"
+    if prev.is_dir():
+        old = B / "previous"
+        if old.exists():
+            shutil.rmtree(old)
+        shutil.copytree(prev, old)
+        deploy(old)
+        compare = {n: t9[n] for n in ("short", "common", "frequent", "chat")}
+        prior = query(old, "t9", [k for x in compare.values() for w, k in x])
+        result["previous"] = stats(compare, prior)
+        for name, group in compare.items():
+            lost = [
+                (w, k)
+                for w, k in group
+                if w in prior[k][:1] and w not in current[k][:1]
+            ]
+            print("previous top losses", name, len(lost), lost[:6], flush=True)
+            assert len(lost) <= {"frequent": 5, "chat": 3}.get(name, 0)
+            assert all(
+                w in current[k]
+                for w, k in group
+                if w in prior[k] and name in ("short", "common")
+            )
+    return result
+
+
 def run(reuse=False):
     runtime()
     phone, desktop, old = B / "phone", B / "desktop", B / "v2"
@@ -231,6 +298,7 @@ def run(reuse=False):
         assert result["phone"][m][1] >= result["v2"][m][1] - (
             {"frequent": 5, "chat": 3, "holdout": 2, "stress": 3, "common": 0}.get(m, 1)
         ), m
+    result["checks"] = safeguards(phone, desktop, t9, b)
     write(B / "report.json", json.dumps(result, ensure_ascii=False, indent=1))
     return result
 

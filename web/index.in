@@ -25,7 +25,7 @@ a{color:#106257;font-weight:550;text-decoration-thickness:1px;text-underline-off
 <div class="row"><button id="save">下载所选词库</button><button id="all">全部选中</button><button id="none">全部取消</button><small id="status"></small></div>
 </details>
 <details><summary>本版测试与数据来源</summary><p>__QA__</p><p>在 macOS 隔离环境中用真实 Rime 引擎试打。设备学习记录、模型版本可能改变候选顺序。</p><div class="links"><a href="https://github.com/pipi242526/rime-jianyan/blob/stable/tests.json">完整报告</a><a href="https://github.com/pipi242526/rime-jianyan/blob/stable/sources.json">上游版本</a><a href="https://github.com/pipi242526/rime-jianyan/blob/main/SOURCES.md">来源与许可</a></div></details>
-<p>仅查询简言扩展，不含雾凇底库。中文触发词优先显示中文。搜索与分包在浏览器本地完成。</p>
+<p>仅查询简言扩展，不含雾凇底库。中文触发词优先显示中文。技术缩写和前缀补全适用于 Mac 和 26 键。搜索与分包在浏览器本地完成。</p>
 </main>
 <script>
 const files=__DATA__, readings=__READINGS__;

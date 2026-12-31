@@ -28,6 +28,7 @@ CHANGES = [
     "melt_eng_local.dict.yaml",
     "rime_ice.custom.yaml",
     "melt_eng.custom.yaml",
+    "en_dicts/jy_tech.txt",
 ]
 
 
@@ -71,8 +72,102 @@ def verify(files):
             raise ValueError(n + " truncated")
 
 
+# Typos in the full keyboard only. Existing local spelling policies take priority.
+CORRECTIONS = (
+    [
+        "abbrev/^([qtpdjlxbnm])ian$/$1" + x + "/"
+        for x in ("ain", "iam", "isn", "iwn", "iab")
+    ]
+    + ["abbrev/^([a-z]+[aeio])ng$/$1" + x + "/" for x in ("mg", "nh", "bg")]
+    + [
+        "fuzz/^yin$/yon/",
+        "abbrev/^([jqx])iang$/$1iag/",
+        "abbrev/^([wrtpsdfgklzcbnm]|sh|ch|zh)eng$/$1wng/",
+        "abbrev/^([jqx])ue$/$1uw/",
+        "abbrev/^([zcs]h|[wrtpsdfgklzcbnm])en$/$1wn/",
+        "abbrev/^hang$/hwng/",
+        "abbrev/^([jqx])iong$/$1iog/",
+        "abbrev/^([jqx])iong$/$1og/",
+        "abbrev/^(g|k|h|zh|ch|sh)uang$/$1uag/",
+        "abbrev/^(g|k|h|ch|sh)uang$/$1ung/",
+    ]
+)
+
+
+def correction_patch(s):
+    if "speller/algebra" in s or re.search(r"^\s*speller:", s, re.M):
+        return s
+    return (
+        s
+        + '\n  # 简言全拼纠错\n  "speller/algebra/+":\n'
+        + "".join("    - " + r + "\n" for r in CORRECTIONS)
+    )
+
+
+def personal(d, files):
+    def read(name):
+        p = d / name
+        return p.read_text(encoding="utf-8-sig") if p.is_file() else ""
+
+    def rows(name):
+        for row in read(name).splitlines():
+            if "\t" in row and not row.startswith("#"):
+                yield row.split("\t")
+
+    words = {w for w, *_ in rows("cn_dicts/user_local.dict.yaml")}
+    codes = {
+        k.lower().strip()
+        for name in ("custom_phrase.txt", "en_dicts/cn_en_local.txt")
+        for w, k, *_ in rows(name)
+    }
+    # A user's explicit phrase or mixed code wins. Pinned candidates still need a source.
+    result = files.copy()
+    for n in FILES:
+        head, sep, body = (
+            files[n].partition("\n...\n") if n.endswith("yaml") else ("", "", files[n])
+        )
+
+        def keep(row):
+            w, k, *_ = row.split("\t")
+            return k.replace(" ", "") not in codes and (
+                n != "jy_cn.dict.yaml" or w not in words
+            )
+
+        filtered = "".join(row + "\n" for row in body.splitlines() if keep(row))
+        if filtered != body:
+            head = re.sub(
+                r'version: "[a-z0-9.]+"',
+                'version: "1.'
+                + hashlib.sha256(filtered.encode()).hexdigest()[:12]
+                + '"',
+                head,
+            )
+            result[n] = head + sep + filtered
+    return result
+
+
 def integrate(d, files):
     verify(files)
+    files = personal(d, files)
+    tech = [
+        r
+        for r in files["jy_mix.tsv"].splitlines()
+        if r.split("\t")[0].lower() == r.split("\t")[1]
+    ]
+    if len(tech) > 100:
+        raise ValueError("Unexpected technical shorthand count")
+    if tech:
+        put(
+            d / CHANGES[7],
+            "# Rime table\n#@/db_name\tjy_tech.txt\n#@/db_type\ttabledb\n"
+            + "\n".join(tech)
+            + "\n",
+        )
+    elif (d / CHANGES[7]).exists():
+        put(
+            d / CHANGES[7],
+            "# Rime table\n#@/db_name\tjy_tech.txt\n#@/db_type\ttabledb\n",
+        )
     for name, file in zip(CHANGES[:3], FILES):
         body = files[file]
         if file.endswith("tsv"):
@@ -148,6 +243,22 @@ def integrate(d, files):
     enable_completion: false
     enable_sentence: false
     initial_quality: 1.15
+"""
+        if name == CHANGES[5]:
+            s = correction_patch(s)
+            if tech and "table_translator@jy_tech" not in s:
+                if "engine/translators/@before 1" in s:
+                    raise ValueError("Conflicting translator order")
+                s += """
+  # 简言拼音 · 仅完整技术缩写
+  "engine/translators/@before 1": table_translator@jy_tech
+  jy_tech:
+    dictionary: ""
+    user_dict: en_dicts/jy_tech
+    db_class: stabledb
+    enable_completion: false
+    enable_sentence: false
+    initial_quality: 9
 """
         if not f.exists() or f.read_text() != s:
             put(f, s)
