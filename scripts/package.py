@@ -1,0 +1,222 @@
+import datetime as dt
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import zipfile
+from pathlib import Path
+
+import mac
+from runtime import B, C, H, O, write
+
+from build import lines, num, py
+
+
+def package():
+    report = json.loads((B / "report.json").read_text())
+    assert report["step"]["short"] == [446, 446, 446]
+    version = os.environ.get(
+        "VERSION", "v" + dt.datetime.now(dt.timezone.utc).strftime("%Y.%m.%d") + ".1"
+    )
+    assert re.fullmatch(r"v[0-9.]+", version)
+    stats = json.loads((O / "state.json").read_text())["stats"]
+    cn = list(lines(O / "mac/jy_cn.dict.yaml"))
+    mixed = list(lines(O / "mac/jy_mix.tsv"))
+    en = list(lines(O / "mac/jy_en.dict.yaml"))
+    assert len(cn) == len({w for w, p, n in cn}) and len(mixed) == len(
+        set(map(tuple, mixed))
+    )
+    shorts = list(lines(H / "jy/chat_short.dict.yaml"))
+    abbrev = {k for w, k, n in shorts}
+    assert len(abbrev) == 446 and not abbrev.intersection(num(p) for w, p, n in cn)
+    assert not any(
+        p.is_symlink()
+        or p.name.endswith((".gram", ".bin", ".userdb", ".log"))
+        or p.name.startswith(".")
+        or p.name in ["user.yaml", "installation.yaml", "custom_phrase.txt"]
+        for p in O.rglob("*")
+    )
+    if (C / "prior.json").exists():
+        last = json.loads((C / "prior.json").read_text())["stats"]
+        for k in ["ninan_delta", "mixed", "english"]:
+            if not 0.8 <= stats[k] / last[k] <= 1.20:
+                raise RuntimeError("Unusual change " + k)
+    mac.verify(mac.local(O / "mac"))
+    write(
+        O / "mac/checksums.json",
+        json.dumps(
+            {
+                n: hashlib.sha256((O / "mac" / n).read_bytes()).hexdigest()
+                for n in mac.FILES
+            },
+            indent=1,
+        ),
+    )
+    write(O / "tests.json", json.dumps(report, ensure_ascii=False, indent=1))
+    shutil.copytree("licenses", O / "licenses", dirs_exist_ok=True)
+    shutil.copyfile(C / "notice", O / "licenses/Ninan-current-NOTICE.md")
+    for f in ["SOURCES.md", "LICENSE", "README.md"]:
+        shutil.copyfile(f, O / f)
+    write(O / "VERSION", version + "\n")
+    tags = dict(
+        chat_short="快捷码",
+        chat_daily="常用口语",
+        ninan_chat="Ninan 聊天基础",
+        ninan_more="Ninan 聊天扩展",
+        aime_cn="AIME 智能与开发",
+        tech_cn="技术与服务器",
+        frost_select="白霜精选",
+        kyoto_study="京都校园",
+        jp_life="日本生活",
+        jp_travel="关西出行",
+        jp_study="大学与求职",
+        jp_cities="日本地名",
+        post="日本邮便增量",
+        themes="观光、求职与技术",
+        ninan_live="Ninan 口语更新",
+        ninan_delta="Ninan 综合增量",
+        wan_live="万象精选",
+        hot_live="白霜动态热词",
+        ice_live="雾凇增量",
+        aime_live="AIME 增量",
+    )
+    files = [
+        dict(id=m, title=label, raw=(H / ("jy/" + m + ".dict.yaml")).read_text())
+        for m, label in tags.items()
+        if (H / ("jy/" + m + ".dict.yaml")).exists()
+    ]
+    assert len(files) == len(list((H / "jy").glob("*.yaml"))) - 1
+    readings = json.loads(Path("data/readings.json").read_text())
+    readings.update({w: p for w, p, n in cn})
+    readings = {w: readings.get(w, py(w)) for w, k, n in shorts}
+    alias = json.loads((B / "alias.json").read_text())
+    others = [
+        [w.split("#")[0], k, "中文触发", "trigger", z] for w, (z, k) in alias.items()
+    ]
+    others.extend(
+        [[w, k, "混合输入", "mixed", "字母输入"] for w, k in mixed]
+        + [[w, k, "英文输入", "en", "英文拼写"] for w, k, n in en]
+    )
+
+    def js(obj):
+        return json.dumps(obj, ensure_ascii=False, separators=(",", ":")).replace(
+            "<", r"\u003c"
+        )
+
+    site = Path("web/index.in").read_text()
+    detail = (
+        "九键快捷码首选 446 / 446，常用话首选 %d / 464。中英混输前八命中，Mac %d / 1,000，全键盘 %d / 1,000。"
+        % (
+            report["step"]["common"][1],
+            report["mac"]["mixed"][2],
+            report["full"]["mixed"][2],
+        )
+    )
+    for k, v in dict(
+        VERSION=version,
+        COUNT=f"{len(cn):,}",
+        MIX=f"{len(mixed):,}",
+        EN=f"{len(en):,}",
+        QA=detail,
+        OTHER=js(others),
+        DATA=js(files),
+        READINGS=js(readings),
+    ).items():
+        site = site.replace("__" + k + "__", v)
+    web = B / "web"
+    write(web / "index.html", site)
+    code = site.split("<script>")[1].split("</script>")[0]
+    write(B / "site.js", code)
+    subprocess.run(["node", "--check", B / "site.js"], check=True)
+    write(
+        B / "browser.cjs",
+        code.split("const $=")[0]
+        + """
+ const assert=require('node:assert/strict'),fs=require('node:fs');
+ assert.equal(find('','chat_short').length,446);
+ for(let q of ['我不知道','wbzd','929326'])assert.equal(find(q,'')[0].word,'我不知道');
+ assert.ok(find('749697','trigger').some(r=>r.word==='AI助手'));
+ assert.ok(find('githubcangku','mixed').some(r=>r.word==='GitHub仓库'));
+ assert.ok(find('docker','en').some(r=>r.word==='Docker'));
+ (async()=>{for(let [n,f] of [['all',files],['nos',files.slice(1)],['only',files.slice(0,1)]])fs.writeFileSync(n+'.zip',Buffer.from(await archive(f).arrayBuffer()))})();
+ """,
+    )
+    subprocess.run(["node", "browser.cjs"], cwd=B, check=True)
+    for name, chosen in [("all", files), ("nos", files[1:]), ("only", files[:1])]:
+        with zipfile.ZipFile(B / (name + ".zip")) as z:
+            assert len(z.namelist()) == len(chosen) and not z.testzip()
+            for f in chosen:
+                assert z.read(f["id"] + ".dict.yaml").decode() == f["raw"]
+    dist = B / "release"
+    dist.mkdir(exist_ok=True)
+
+    def archive(name, entries):
+        with zipfile.ZipFile(
+            dist / name, "w", zipfile.ZIP_DEFLATED, compresslevel=6
+        ) as z:
+            for n, p in sorted(entries.items()):
+                z.write(p, n)
+        with zipfile.ZipFile(dist / name) as z:
+            assert set(z.namelist()) == set(entries) and z.testzip() is None
+            for n, p in entries.items():
+                assert z.read(n) == p.read_bytes()
+
+    docs = {str(p.relative_to(O)): p for p in (O / "licenses").glob("*")}
+    docs.update(
+        {
+            n: O / n
+            for n in ["LICENSE", "SOURCES.md", "sources.json", "tests.json", "VERSION"]
+        }
+    )
+    archive(
+        "Jianyan-Hare.zip",
+        {str(p.relative_to(H)): p for p in H.rglob("*") if p.is_file()} | docs,
+    )
+    archive(
+        "Jianyan-Mac.zip",
+        {p.name: p for p in (O / "mac").glob("*")}
+        | docs
+        | {"mac.py": Path("scripts/mac.py"), "README.md": O / "README.md"},
+    )
+    archive(
+        "Jianyan-CN.zip",
+        {f["id"] + ".dict.yaml": H / ("jy/" + f["id"] + ".dict.yaml") for f in files},
+    )
+    archive("Jianyan-Offline.zip", {"index.html": web / "index.html"} | docs)
+    write(
+        dist / "SHA256SUMS.txt",
+        "".join(
+            hashlib.sha256(p.read_bytes()).hexdigest() + "  " + p.name + "\n"
+            for p in sorted(dist.glob("*.zip"))
+        ),
+    )
+    prev = C / "previous.tsv"
+    old = set(prev.read_text().splitlines()) if prev.exists() else set()
+    vocab = {w + "\t" + p for w, p, *_ in cn + mixed + en + shorts}
+    write(O / "vocabulary.tsv", "\n".join(sorted(vocab)) + "\n")
+    write(
+        O / "changes.tsv",
+        "变更\t词条\t编码\n"
+        + "".join("新增\t" + r + "\n" for r in sorted(vocab - old))
+        + "".join("移除\t" + r + "\n" for r in sorted(old - vocab)),
+    )
+    log = f"""# 简言拼音 {version}
+
+中文扩展 {len(cn):,} 条，快捷码 446 条，英文扩展 {len(en):,} 条，中英混输 {len(mixed):,} 条。九键中文触发 {len(alias)} 组。
+
+{detail} 结果来自 Rime 引擎回归测试，未模拟 iPhone 界面或个人学习记录。
+
+与上个版本相比，词条与编码组合新增 {len(vocab - old):,} 条，移除 {len(old - vocab):,} 条。首次发布按全部新增计。
+
+紫毫远程导入 `pipi242526/rime-jianyan`，分支 `stable`，目录 `hare`。Jianyan-Hare 是全方案，Jianyan-CN 是供内置雾凇使用的纯中文叠加词库，两者任选。Mac 使用 Jianyan-Mac，离线查词使用 Jianyan-Offline。
+
+[版本来源](https://github.com/pipi242526/rime-jianyan/blob/{version}/sources.json) · [词条变更](https://github.com/pipi242526/rime-jianyan/blob/{version}/changes.tsv) · [测试结果](https://github.com/pipi242526/rime-jianyan/blob/{version}/tests.json)
+"""
+    write(O / "CHANGELOG.md", log)
+    print(log)
+
+
+if __name__ == "__main__":
+    package()

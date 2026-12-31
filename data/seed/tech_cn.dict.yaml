@@ -1,0 +1,562 @@
+# Rime dictionary
+# encoding: utf-8
+---
+name: tech_cn
+version: "2026.12.31.2"
+sort: by_weight
+use_preset_vocabulary: false
+...
+大语言模型	da yu yan mo xing	155
+语言大模型	yu yan da mo xing	155
+多模态大模型	duo mo tai da mo xing	155
+多模态模型	duo mo tai mo xing	155
+视觉语言模型	shi jue yu yan mo xing	155
+视觉理解模型	shi jue li jie mo xing	155
+文本生成模型	wen ben sheng cheng mo xing	155
+语音识别模型	yu yin shi bie mo xing	155
+语音合成模型	yu yin he cheng mo xing	155
+图像生成模型	tu xiang sheng cheng mo xing	155
+视频生成模型	shi pin sheng cheng mo xing	155
+推理大模型	tui li da mo xing	155
+轻量级模型	qing liang ji mo xing	155
+本地大模型	ben di da mo xing	155
+云端大模型	yun duan da mo xing	155
+端侧部署	duan ce bu shu	155
+推理框架	tui li kuang jia	155
+模型推理	mo xing tui li	155
+模型路由	mo xing lu you	155
+模型调用	mo xing diao yong	155
+模型切换	mo xing qie huan	155
+模型版本	mo xing ban ben	155
+模型能力	mo xing neng li	155
+模型微调	mo xing wei tiao	155
+模型蒸馏	mo xing zheng liu	155
+模型量化	mo xing liang hua	155
+模型评测	mo xing ping ce	155
+模型上下文	mo xing shang xia wen	155
+模型供应商	mo xing gong ying shang	155
+模型切换器	mo xing qie huan qi	155
+开源模型	kai yuan mo xing	155
+闭源模型	bi yuan mo xing	155
+预训练数据	yu xun lian shu ju	155
+后训练	hou xun lian	155
+持续预训练	chi xu yu xun lian	155
+监督微调	jian du wei tiao	155
+低秩适配	di zhi shi pei	155
+参数高效微调	can shu gao xiao wei tiao	155
+全量微调	quan liang wei tiao	155
+指令跟随	zhi ling gen sui	155
+指令对齐	zhi ling dui qi	155
+人类反馈强化学习	ren lei fan kui qiang hua xue xi	155
+强化微调	qiang hua wei tiao	155
+混合精度	hun he jing du	155
+训练语料	xun lian yu liao	155
+分词模型	fen ci mo xing	155
+语义向量	yu yi xiang liang	155
+嵌入模型	qian ru mo xing	155
+嵌入维度	qian ru wei du	155
+向量相似度	xiang liang xiang si du	155
+向量索引	xiang liang suo yin	155
+向量化检索	xiang liang hua jian suo	155
+混合检索	hun he jian suo	155
+检索增强	jian suo zeng qiang	155
+知识检索	zhi shi jian suo	155
+文档切片	wen dang qie pian	155
+文档问答	wen dang wen da	155
+知识库问答	zhi shi ku wen da	155
+知识库检索	zhi shi ku jian suo	155
+企业知识库	qi ye zhi shi ku	155
+个人知识库	ge ren zhi shi ku	155
+重排模型	chong pai mo xing	155
+语义匹配	yu yi pi pei	155
+评测集	ping ce ji	155
+评测指标	ping ce zhi biao	155
+人工评测	ren gong ping ce	155
+幻觉问题	huan jue wen ti	155
+模型幻觉	mo xing huan jue	155
+引用核对	yin yong he dui	155
+来源核实	lai yuan he shi	155
+上下文压缩	shang xia wen ya suo	155
+上下文管理	shang xia wen guan li	155
+上下文缓存	shang xia wen huan cun	155
+上下文溢出	shang xia wen yi chu	155
+上下文限制	shang xia wen xian zhi	155
+上下文占用	shang xia wen zhan yong	155
+上下文传递	shang xia wen chuan di	155
+长文本处理	chang wen ben chu li	155
+长文档分析	chang wen dang fen xi	155
+对话历史	dui hua li shi	155
+对话上下文	dui hua shang xia wen	155
+对话记忆	dui hua ji yi	155
+跨会话记忆	kua hui hua ji yi	155
+记忆管理	ji yi guan li	155
+临时对话	lin shi dui hua	155
+提示词工程	ti shi ci gong cheng	155
+提示词优化	ti shi ci you hua	155
+提示词模板	ti shi ci mu ban	155
+负面提示词	fu mian ti shi ci	155
+正向提示词	zheng xiang ti shi ci	155
+系统指令	xi tong zhi ling	155
+提示词调试	ti shi ci tiao shi	155
+推理预算	tui li yu suan	155
+推理速度	tui li su du	155
+推理成本	tui li cheng ben	155
+深度推理	shen du tui li	155
+联网搜索	lian wang sou suo	155
+联网检索	lian wang jian suo	155
+结构化输出	jie gou hua shu chu	155
+首字延迟	shou zi yan chi	155
+输出长度	shu chu chang du	155
+输出限制	shu chu xian zhi	155
+输入长度	shu ru chang du	155
+令牌数量	ling pai shu liang	155
+令牌消耗	ling pai xiao hao	155
+上下文令牌	shang xia wen ling pai	155
+缓存命中	huan cun ming zhong	155
+缓存写入	huan cun xie ru	155
+缓存读取	huan cun du qu	155
+额度重置	e du chong zhi	155
+接口费用	jie kou fei yong	155
+返回格式	fan hui ge shi	155
+接口兼容	jie kou jian rong	155
+调用失败	diao yong shi bai	155
+调用超时	diao yong chao shi	155
+请求重试	qing qiu chong shi	155
+工具列表	gong ju lie biao	155
+工具权限	gong ju quan xian	155
+工具返回	gong ju fan hui	155
+模型上下文协议	mo xing shang xia wen xie yi	155
+智能体编排	zhi neng ti bian pai	155
+多智能体协作	duo zhi neng ti xie zuo	155
+多智能体系统	duo zhi neng ti xi tong	155
+主智能体	zhu zhi neng ti	155
+子智能体	zi zhi neng ti	155
+智能体工作流	zhi neng ti gong zuo liu	155
+智能体框架	zhi neng ti kuang jia	155
+智能体开发	zhi neng ti kai fa	155
+任务编排	ren wu bian pai	155
+长时间任务	chang shi jian ren wu	155
+自动化工作流	zi dong hua gong zuo liu	155
+工作流编排	gong zuo liu bian pai	155
+浏览器自动化	liu lan qi zi dong hua	155
+网页操作	wang ye cao zuo	155
+桌面自动化	zhuo mian zi dong hua	155
+文件访问权限	wen jian fang wen quan xian	155
+沙盒环境	sha he huan jing	155
+工作区权限	gong zuo qu quan xian	155
+本地执行	ben di zhi xing	155
+失败重试	shi bai chong shi	155
+编程助手	bian cheng zhu shou	155
+代码解释	dai ma jie shi	155
+代码修复	dai ma xiu fu	155
+仓库索引	cang ku suo yin	155
+项目上下文	xiang mu shang xia wen	155
+自动生成文档	zi dong sheng cheng wen dang	155
+局部重绘	ju bu chong hui	155
+图片扩展	tu pian kuo zhan	155
+背景移除	bei jing yi chu	155
+高清放大	gao qing fang da	155
+字幕转写	zi mu zhuan xie	155
+本地翻译	ben di fan yi	155
+图生视频	tu sheng shi pin	155
+视频理解	shi pin li jie	155
+多模态输入	duo mo tai shu ru	155
+跨模态检索	kua mo tai jian suo	155
+自注意力机制	zi zhu yi li ji zhi	155
+上下文感知	shang xia wen gan zhi	155
+人工智能转型	ren gong zhi neng zhuan xing	155
+人工智能咨询顾问	ren gong zhi neng zi xun gu wen	155
+智能知识库	zhi neng zhi shi ku	155
+本地开发环境	ben di kai fa huan jing	155
+预发布环境	yu fa bu huan jing	155
+环境隔离	huan jing ge li	155
+依赖安装	yi lai an zhuang	155
+依赖版本	yi lai ban ben	155
+依赖冲突	yi lai chong tu	155
+版本回滚	ban ben hui gun	155
+版本锁定	ban ben suo ding	155
+编译器版本	bian yi qi ban ben	155
+编译失败	bian yi shi bai	155
+编译通过	bian yi tong guo	155
+构建脚本	gou jian jiao ben	155
+构建失败	gou jian shi bai	155
+构建缓存	gou jian huan cun	155
+打包脚本	da bao jiao ben	155
+部署脚本	bu shu jiao ben	155
+端到端测试	duan dao duan ce shi	155
+测试覆盖率	ce shi fu gai lv	155
+复现步骤	fu xian bu zhou	155
+调试日志	tiao shi ri zhi	155
+开发分支	kai fa fen zhi	155
+合并冲突	he bing chong tu	155
+推送代码	tui song dai ma	155
+开源仓库	kai yuan cang ku	155
+变更日志	bian geng ri zhi	155
+用户目录	yong hu mu lu	155
+路径配置	lu jing pei zhi	155
+路径错误	lu jing cuo wu	155
+终端输出	zhong duan shu chu	155
+终端模拟器	zhong duan mo ni qi	155
+缩进格式	suo jin ge shi	155
+并发任务	bing fa ren wu	155
+性能开销	xing neng kai xiao	155
+资源占用	zi yuan zhan yong	155
+客户端渲染	ke hu duan xuan ran	155
+后端接口	hou duan jie kou	155
+请求体	qing qiu ti	155
+响应体	xiang ying ti	75
+数据表结构	shu ju biao jie gou	155
+服务重启	fu wu chong qi	155
+容器化部署	rong qi hua bu shu	155
+拉取镜像	la qu jing xiang	155
+更新镜像	geng xin jing xiang	155
+容器日志	rong qi ri zhi	155
+目录挂载	mu lu gua zai	155
+挂载目录	gua zai mu lu	155
+配置备份	pei zhi bei fen	155
+备份路径	bei fen lu jing	155
+回滚方案	hui gun fang an	155
+证书续期	zheng shu xu qi	155
+证书更新	zheng shu geng xin	155
+自动续签	zi dong xu qian	155
+解析地址	jie xi di zhi	155
+解析服务器	jie xi fu wu qi	155
+解析缓存	jie xi huan cun	155
+本地解析	ben di jie xi	155
+远程解析	yuan cheng jie xi	155
+递归解析	di gui jie xi	155
+根域名	gen yu ming	155
+邮件路由	you jian lu you	155
+邮箱别名	you xiang bie ming	155
+自定义邮箱	zi ding yi you xiang	155
+反代地址	fan dai di zhi	155
+反向代理配置	fan xiang dai li pei zhi	155
+代理地址	dai li di zhi	155
+代理端口	dai li duan kou	155
+代理节点	dai li jie dian	155
+直连地址	zhi lian di zhi	155
+直连模式	zhi lian mo shi	75
+规则模式	gui ze mo shi	155
+分流规则	fen liu gui ze	155
+规则更新	gui ze geng xin	155
+节点延迟	jie dian yan chi	155
+节点测速	jie dian ce su	155
+优选线路	you xuan xian lu	155
+网络抖动	wang luo dou dong	155
+回源地址	hui yuan di zhi	155
+回源流量	hui yuan liu liang	155
+回源请求	hui yuan qing qiu	155
+源站地址	yuan zhan di zhi	75
+缓存节点	huan cun jie dian	155
+缓存命中率	huan cun ming zhong lv	155
+带宽占用	dai kuan zhan yong	155
+局域网地址	ju yu wang di zhi	155
+公网地址	gong wang di zhi	155
+公网端口	gong wang duan kou	155
+光猫桥接	guang mao qiao jie	155
+无线漫游	wu xian man you	155
+家庭服务器	jia ting fu wu qi	155
+网络挂载	wang luo gua zai	155
+远程挂载	yuan cheng gua zai	155
+云盘挂载	yun pan gua zai	155
+网盘挂载	wang pan gua zai	155
+目录映射	mu lu ying she	155
+文件直链	wen jian zhi lian	155
+下载直链	xia zai zhi lian	155
+直链播放	zhi lian bo fang	155
+直连播放	zhi lian bo fang	155
+原画播放	yuan hua bo fang	155
+原盘播放	yuan pan bo fang	155
+软件解码	ruan jian jie ma	155
+硬件转码	ying jian zhuan ma	155
+实时转码	shi shi zhuan ma	155
+转码设置	zhuan ma she zhi	155
+转码目录	zhuan ma mu lu	155
+播放码率	bo fang ma lv	155
+码率限制	ma lv xian zhi	155
+码率自适应	ma lv zi shi ying	155
+播放缓冲	bo fang huan chong	155
+缓冲速度	huan chong su du	155
+首帧时间	shou zhen shi jian	155
+音轨切换	yin gui qie huan	155
+音轨选择	yin gui xuan ze	155
+字幕轨道	zi mu gui dao	155
+字幕偏移	zi mu pian yi	155
+字幕同步	zi mu tong bu	155
+内封字幕	nei feng zi mu	155
+媒体刮削	mei ti gua xiao	155
+元数据刮削	yuan shu ju gua xiao	155
+媒体库扫描	mei ti ku sao miao	155
+媒体库更新	mei ti ku geng xin	155
+自动刮削	zi dong gua xiao	75
+剧集信息	ju ji xin xi	75
+剧集更新	ju ji geng xin	155
+多用户管理	duo yong hu guan li	155
+并发播放	bing fa bo fang	155
+视频封装	shi pin feng zhuang	155
+设备备份	she bei bei fen	155
+本机备份	ben ji bei fen	155
+备份位置	bei fen wei zhi	155
+加密备份	jia mi bei fen	155
+完全磁盘访问权限	wan quan ci pan fang wen quan xian	155
+辅助功能权限	fu zhu gong neng quan xian	155
+屏幕录制权限	ping mu lu zhi quan xian	155
+允许完全访问	yun xu wan quan fang wen	155
+输入监控	shu ru jian kong	155
+菜单栏图标	cai dan lan tu biao	155
+窗口服务器	chuang kou fu wu qi	155
+外接屏幕	wai jie ping mu	155
+外观切换	wai guan qie huan	155
+随航功能	sui hang gong neng	155
+通用控制	tong yong kong zhi	155
+通用剪贴板	tong yong jian tie ban	155
+访达文件夹	fang da wen jian jia	155
+备忘录同步	bei wang lu tong bu	155
+日历同步	ri li tong bu	155
+充电上限	chong dian shang xian	155
+优化电池充电	you hua dian chi chong dian	155
+系统占用	xi tong zhan yong	155
+输入源切换	shu ru yuan qie huan	155
+九键输入	jiu jian shu ru	155
+候选顺序	hou xuan shun xu	155
+首选命中率	shou xuan ming zhong lv	155
+简拼词库	jian pin ci ku	155
+词库同步	ci ku tong bu	155
+词库导入	ci ku dao ru	155
+按键纠错	an jian jiu cuo	155
+鼠须管输入法	shu xu guan shu ru fa	155
+紫毫输入法	zi hao shu ru fa	155
+万象模型	wan xiang mo xing	155
+九键词库	jiu jian ci ku	155
+组件变体	zu jian bian ti	155
+设计交付	she ji jiao fu	75
+位图图层	wei tu tu ceng	155
+画板尺寸	hua ban chi cun	155
+字体嵌入	zi ti qian ru	155
+字体替换	zi ti ti huan	155
+音频降噪	yin pin jiang zao	155
+时间轴编辑	shi jian zhou bian ji	155
+帧率设置	zhen lv she zhi	155
+表格公式	biao ge gong shi	155
+批注内容	pi zhu nei rong	75
+文档排版	wen dang pai ban	155
+分页预览	fen ye yu lan	155
+可编辑文件	ke bian ji wen jian	155
+源文件路径	yuan wen jian lu jing	155
+人工智能搜索	ren gong zhi neng sou suo	155
+混合搜索	hun he sou suo	155
+本地知识库	ben di zhi shi ku	155
+私有知识库	si you zhi shi ku	155
+知识库管理	zhi shi ku guan li	155
+知识库更新	zhi shi ku geng xin	155
+知识库构建	zhi shi ku gou jian	155
+知识库文件	zhi shi ku wen jian	155
+向量检索服务	xiang liang jian suo fu wu	155
+语义匹配度	yu yi pi pei du	155
+文本嵌入模型	wen ben qian ru mo xing	155
+多模态嵌入模型	duo mo tai qian ru mo xing	155
+文本向量化	wen ben xiang liang hua	155
+语音活动检测	yu yin huo dong jian ce	155
+说话人分离	shuo hua ren fen li	155
+字幕校对	zi mu jiao dui	155
+视频转文字	shi pin zhuan wen zi	155
+会议转写	hui yi zhuan xie	155
+会议摘要	hui yi zhai yao	155
+会议纪要生成	hui yi ji yao sheng cheng	155
+提示词优化器	ti shi ci you hua qi	155
+可复用提示词	ke fu yong ti shi ci	155
+项目指令	xiang mu zhi ling	155
+本地技能	ben di ji neng	155
+自定义技能	zi ding yi ji neng	155
+技能目录	ji neng mu lu	155
+插件目录	cha jian mu lu	155
+网页客户端	wang ye ke hu duan	155
+命令行客户端	ming ling xing ke hu duan	155
+独立客户端	du li ke hu duan	155
+模型列表	mo xing lie biao	155
+模型接口	mo xing jie kou	155
+模型接入	mo xing jie ru	155
+模型提供商	mo xing ti gong shang	155
+接口调用次数	jie kou diao yong ci shu	155
+接口响应时间	jie kou xiang ying shi jian	155
+令牌上限	ling pai shang xian	155
+请求额度	qing qiu e du	155
+上下文占比	shang xia wen zhan bi	155
+上下文长度限制	shang xia wen chang du xian zhi	155
+长上下文窗口	chang shang xia wen chuang kou	155
+额度刷新	e du shua xin	155
+自动压缩上下文	zi dong ya suo shang xia wen	155
+对话存档	dui hua cun dang	155
+会话记录	hui hua ji lu	155
+跨设备同步	kua she bei tong bu	155
+会话切换	hui hua qie huan	155
+会话恢复	hui hua hui fu	155
+对话分支	dui hua fen zhi	155
+对话迁移	dui hua qian yi	155
+对话导出	dui hua dao chu	155
+历史记录同步	li shi ji lu tong bu	155
+项目记忆	xiang mu ji yi	155
+记忆文件	ji yi wen jian	155
+工作区配置	gong zuo qu pei zhi	155
+任务中断	ren wu zhong duan	155
+手动审批	shou dong shen pi	155
+临时权限	lin shi quan xian	155
+文件操作权限	wen jian cao zuo quan xian	155
+写入权限	xie ru quan xian	155
+文件读写权限	wen jian du xie quan xian	155
+文件访问受限	wen jian fang wen shou xian	155
+网络访问权限	wang luo fang wen quan xian	155
+脚本权限	jiao ben quan xian	155
+运行权限	yun xing quan xian	155
+跨平台兼容	kua ping tai jian rong	155
+多模型切换	duo mo xing qie huan	155
+工具调用失败	gong ju diao yong shi bai	155
+执行超时	zhi xing chao shi	155
+请求频率限制	qing qiu pin lv xian zhi	155
+使用量限制	shi yong liang xian zhi	155
+订阅额度	ding yue e du	155
+订阅方案	ding yue fang an	155
+订阅到期	ding yue dao qi	155
+按月订阅	an yue ding yue	155
+年度订阅	nian du ding yue	155
+域名托管	yu ming tuo guan	155
+邮箱转发	you xiang zhuan fa	155
+邮箱路由	you xiang lu you	155
+企业域名邮箱	qi ye yu ming you xiang	155
+备用邮箱	bei yong you xiang	75
+接收验证码	jie shou yan zheng ma	155
+受信任设备	shou xin ren she bei	155
+已登录设备	yi deng lu she bei	155
+账号地区	zhang hao di qu	155
+账号切换	zhang hao qie huan	155
+账号同步	zhang hao tong bu	155
+订阅管理	ding yue guan li	155
+恢复购买	hui fu gou mai	155
+节点切换	jie dian qie huan	155
+规则分流	gui ze fen liu	155
+自定义分流	zi ding yi fen liu	155
+直连规则	zhi lian gui ze	155
+代理规则	dai li gui ze	155
+分流策略	fen liu ce lve	155
+域名白名单	yu ming bai ming dan	155
+域名黑名单	yu ming hei ming dan	155
+误拦截	wu lan jie	75
+解除拦截	jie chu lan jie	155
+本地网络权限	ben di wang luo quan xian	155
+网络连通性	wang luo lian tong xing	155
+网络带宽测试	wang luo dai kuan ce shi	155
+实际下载速度	shi ji xia zai su du	155
+访问速度慢	fang wen su du man	155
+网络请求失败	wang luo qing qiu shi bai	155
+请求被拒绝	qing qiu bei ju jue	155
+服务器响应慢	fu wu qi xiang ying man	155
+服务器无响应	fu wu qi wu xiang ying	155
+域名解析失败	yu ming jie xi shi bai	155
+证书验证失败	zheng shu yan zheng shi bai	155
+证书自动续期	zheng shu zi dong xu qi	155
+自定义端口	zi ding yi duan kou	155
+转发端口	zhuan fa duan kou	155
+监听地址	jian ting di zhi	155
+云盘目录	yun pan mu lu	155
+挂载路径	gua zai lu jing	155
+远程路径	yuan cheng lu jing	155
+本地路径	ben di lu jing	155
+路径重写	lu jing chong xie	155
+路径映射规则	lu jing ying she gui ze	155
+文件名匹配	wen jian ming pi pei	155
+文件名规则	wen jian ming gui ze	155
+媒体文件夹	mei ti wen jian jia	155
+媒体源	mei ti yuan	155
+播放接口	bo fang jie kou	155
+播放请求	bo fang qing qiu	155
+播放进度同步	bo fang jin du tong bu	155
+播放客户端	bo fang ke hu duan	155
+播放服务器	bo fang fu wu qi	155
+播放列表同步	bo fang lie biao tong bu	155
+多线路切换	duo xian lu qie huan	155
+线路切换	xian lu qie huan	155
+播放测试	bo fang ce shi	155
+播放延迟	bo fang yan chi	155
+播放错误	bo fang cuo wu	155
+视频加载失败	shi pin jia zai shi bai	155
+首帧加载	shou zhen jia zai	155
+外部播放器	wai bu bo fang qi	155
+内置播放器	nei zhi bo fang qi	155
+播放器内核	bo fang qi nei he	155
+软解码	ruan jie ma	155
+软字幕	ruan zi mu	45
+自动匹配字幕	zi dong pi pei zi mu	155
+自动选择音轨	zi dong xuan ze yin gui	155
+媒体整理	mei ti zheng li	155
+剧集刮削	ju ji gua xiao	155
+电影刮削	dian ying gua xiao	155
+剧集命名	ju ji ming ming	155
+影视资源库	ying shi zi yuan ku	155
+影视服务器	ying shi fu wu qi	155
+直连线路	zhi lian xian lu	155
+网络直连	wang luo zhi lian	155
+苹果生态系统	ping guo sheng tai xi tong	155
+本地空间	ben di kong jian	155
+云端空间	yun duan kong jian	155
+备份加密	bei fen jia mi	155
+备份目录	bei fen mu lu	155
+迁移助理	qian yi zhu li	155
+时间机器备份	shi jian ji qi bei fen	155
+保留数据升级	bao liu shu ju sheng ji	155
+无损升级	wu sun sheng ji	155
+系统更新失败	xi tong geng xin shi bai	155
+软件更新失败	ruan jian geng xin shi bai	155
+安装描述文件	an zhuang miao shu wen jian	155
+默认应用程序	mo ren ying yong cheng xu	155
+应用程序目录	ying yong cheng xu mu lu	155
+后台常驻	hou tai chang zhu	155
+登录启动	deng lu qi dong	155
+进程占用	jin cheng zhan yong	155
+空闲占用	kong xian zhan yong	155
+占用过高	zhan yong guo gao	155
+内存占用过高	nei cun zhan yong guo gao	155
+显示器切换	xian shi qi qie huan	155
+内屏亮度	nei ping liang du	155
+外接显示器优先	wai jie xian shi qi you xian	155
+扩展显示	kuo zhan xian shi	75
+镜像显示	jing xiang xian shi	155
+休眠唤醒	xiu mian huan xing	155
+锁屏唤醒	suo ping huan xing	155
+合盖模式	he gai mo shi	155
+键盘扩展	jian pan kuo zhan	155
+候选词顺序	hou xuan ci shun xu	155
+候选词权重	hou xuan ci quan zhong	155
+联想词库	lian xiang ci ku	155
+九键简拼	jiu jian jian pin	155
+九键拼音	jiu jian pin yin	155
+个人词频	ge ren ci pin	155
+输入法词库	shu ru fa ci ku	155
+词库部署	ci ku bu shu	155
+部署失败	bu shu shi bai	155
+生僻字表	sheng pi zi biao	155
+跨设备剪贴板	kua she bei jian tie ban	155
+剪贴板历史	jian tie ban li shi	155
+剪贴板管理器	jian tie ban guan li qi	155
+滚动截图	gun dong jie tu	155
+系统耗电	xi tong hao dian	155
+异常耗电	yi chang hao dian	155
+反代服务器	fan dai fu wu qi	155
+反代线路	fan dai xian lu	155
+反代域名	fan dai yu ming	155
+自动更新词库	zi dong geng xin ci ku	155
+词库维护	ci ku wei hu	155
+词频权重	ci pin quan zhong	155
+语法纠错	yu fa jiu cuo	155
+语言模型文件	yu yan mo xing wen jian	155
+自动切换输入法	zi dong qie huan shu ru fa	155
+语音模型下载	yu yin mo xing xia zai	155
+词典文件	ci dian wen jian	155
+词典更新	ci dian geng xin	155
+自动补全功能	zi dong bu quan gong neng	155
+本地语法模型	ben di yu fa mo xing	155
+语义理解模型	yu yi li jie mo xing	155
+用户数据目录	yong hu shu ju mu lu	155
+开启完全访问	kai qi wan quan fang wen	155
+端侧大模型	duan ce da mo xing	155
+本地模型部署	ben di mo xing bu shu	155
+文件同步冲突	wen jian tong bu chong tu	155

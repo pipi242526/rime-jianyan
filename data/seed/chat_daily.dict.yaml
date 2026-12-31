@@ -1,0 +1,128 @@
+# Rime dictionary
+# encoding: utf-8
+---
+name: chat_daily
+version: "2026.12.31.2"
+sort: by_weight
+use_preset_vocabulary: false
+...
+这个我不懂	zhe ge wo bu dong	550
+我没注意	wo mei zhu yi	145
+我看到啦	wo kan dao la	550
+我刚看见	wo gang kan jian	550
+我才看到	wo cai kan dao	550
+我听不清	wo ting bu qing	550
+我没明白	wo mei ming bai	550
+我理解了	wo li jie le	550
+我懂你的意思	wo dong ni de yi si	550
+我是觉得	wo shi jue de	550
+我个人觉得	wo ge ren jue de	550
+我倒觉得	wo dao jue de	550
+我也是这样	wo ye shi zhe yang	550
+我觉得还行	wo jue de hai xing	550
+我觉得还好	wo jue de hai hao	550
+我觉得挺好	wo jue de ting hao	550
+我觉得没问题	wo jue de mei wen ti	550
+我觉得没必要	wo jue de mei bi yao	550
+我觉得应该	wo jue de ying gai	550
+你说的对	ni shuo de dui	75
+我看可以	wo kan ke yi	550
+我都行	wo dou xing	550
+这样就行	zhe yang jiu xing	550
+那挺好的	na ting hao de	550
+那就好吧	na jiu hao ba	550
+那算了吧	na suan le ba	550
+你是说什么	ni shi shuo shen me	550
+你说的是哪个	ni shuo de shi na ge	550
+哪个都行	na ge dou xing	550
+我看一眼	wo kan yi yan	550
+我再看一下	wo zai kan yi xia	95
+我先看一下	wo xian kan yi xia	550
+我等一下	wo deng yi xia	550
+我等一会	wo deng yi hui	550
+我等会儿	wo deng hui er	550
+我再等等	wo zai deng deng	550
+我再想一下	wo zai xiang yi xia	95
+我去问问	wo qu wen wen	550
+我检查一下	wo jian cha yi xia	550
+我查查看	wo zha zha kan	550
+我弄一下	wo nong yi xia	550
+我改一下	wo gai yi xia	550
+我处理一下	wo chu li yi xia	550
+我安排一下	wo an pai yi xia	550
+我准备一下	wo zhun bei yi xia	550
+我先忙一下	wo xian mang yi xia	550
+我这边有事	wo zhe bian you shi	550
+我不方便接电话	wo bu fang bian jie dian hua	550
+我在上课	wo zai shang ke	550
+我下课再说	wo xia ke zai shuo	550
+我刚忙完	wo gang mang wan	550
+我忙完了	wo mang wan le	550
+我一会儿回你	wo yi hui er hui ni	550
+我等会回你	wo deng hui hui ni	550
+一会儿再说	yi hui er zai shuo	550
+忙完了告诉我	mang wan le gao su wo	550
+你在哪里等我	ni zai na li deng wo	550
+你发个定位	ni fa ge ding wei	550
+地址发我一下	di zhi fa wo yi xia	550
+你先过去	ni xian guo qu	550
+你等我一下	ni deng wo yi xia	550
+等我几分钟	deng wo ji fen zhong	550
+不着急的	bu zhao ji de	550
+我就快到了	wo jiu kuai dao le	550
+我刚到家	wo gang dao jia	550
+我在学校	wo zai xue xiao	550
+我在等车	wo zai deng che	550
+我刚出门	wo gang chu men	550
+我马上出门	wo ma shang chu men	550
+我已经出门了	wo yi jing chu men le	550
+我先过去	wo xian guo qu	550
+我先回去	wo xian hui qu	550
+我已经回来了	wo yi jing hui lai le	550
+可能要晚一点	ke neng yao wan yi dian	550
+还有几分钟	hai you ji fen zhong	550
+你去不去	ni qu bu qu	550
+你今天有空吗	ni jin tian you kong ma	550
+我有时间	wo you shi jian	75
+我有空啊	wo you kong a	550
+我今天没空	wo jin tian mei kong	550
+我晚上有事	wo wan shang you shi	550
+周末可以	zhou mo ke yi	550
+看你时间	kan ni shi jian	550
+看你方便	kan ni fang bian	550
+下次一起	xia ci yi qi	145
+我在吃饭	wo zai chi fan	550
+我不饿啊	wo bu e a	75
+我去睡了	wo qu shui le	550
+我刚睡醒	wo gang shui xing	550
+我刚起床	wo gang qi chuang	550
+我发你了	wo fa ni le	145
+发给我一下	fa gei wo yi xia	550
+麻烦看一下	ma fan kan yi xia	550
+麻烦帮我看一下	ma fan bang wo kan yi xia	550
+辛苦了啊	xin ku le a	550
+不客气啊	bu ke qi a	145
+不好意思刚看到	bu hao yi si gang kan dao	550
+不好意思让你久等了	bu hao yi si rang ni jiu deng le	550
+还挺好看的	hai ting hao kan de	550
+能不能帮我	neng bu neng bang wo	550
+帮我修改一下	bang wo xiu gai yi xia	550
+帮我整理一下	bang wo zheng li yi xia	550
+帮我翻译一下	bang wo fan yi yi xia	550
+帮我分析一下	bang wo fen xi yi xia	550
+帮我优化一下	bang wo you hua yi xia	550
+我弄好了	wo nong hao le	550
+我改好了	wo gai hao le	550
+这个怎么用	zhe ge zen me yong	550
+能用了吗	neng yong le ma	550
+我需要一个	wo xu yao yi ge	550
+我想确认一下	wo xiang que ren yi xia	550
+我这边可以	wo zhe bian ke yi	550
+我这边不行	wo zhe bian bu xing	550
+先不要改	xian bu yao gai	550
+先看一下	xian kan yi xia	550
+按照你的建议	an zhao ni de jian yi	550
+整体怎么样	zheng ti zen me yang	550
+还有什么建议	hai you shen me jian yi	550
+有没有更好的	you mei you geng hao de	550
+有没有其他的	you mei you qi ta de	550

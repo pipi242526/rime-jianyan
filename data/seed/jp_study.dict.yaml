@@ -1,0 +1,485 @@
+# Rime dictionary
+# encoding: utf-8
+---
+name: jp_study
+version: "2026.12.31.2"
+sort: by_weight
+use_preset_vocabulary: false
+...
+国际贡献学部	guo ji gong xian xue bu	180
+全球旅游学科	quan qiu lv you xue ke	180
+全球观光学科	quan qiu guan guang xue ke	180
+国际观光学科	guo ji guan guang xue ke	180
+国际教养学部	guo ji jiao yang xue bu	180
+外国语学部	wai guo yu xue bu	180
+观光学部	guan guang xue bu	180
+观光学科	guan guang xue ke	180
+旅游学部	lv you xue bu	180
+旅游学科	lv you xue ke	180
+观光学专业	guan guang xue zhuan ye	180
+日本大学课程	ri ben da xue ke cheng	180
+本科留学生	ben ke liu xue sheng	180
+私费外国留学生	si fei wai guo liu xue sheng	180
+私费留学生	si fei liu xue sheng	180
+留学生别科	liu xue sheng bie ke	180
+大学院入试	da xue yuan ru shi	180
+修士课程	xiu shi ke cheng	180
+博士前期课程	bo shi qian qi ke cheng	180
+博士后期课程	bo shi hou qi ke cheng	180
+校内奖学金	xiao nei jiang xue jin	180
+日本学生支援机构	ri ben xue sheng zhi yuan ji gou	180
+留学生支援课	liu xue sheng zhi yuan ke	180
+教务课	jiao wu ke	45
+学生课	xue sheng ke	75
+学生支援课	xue sheng zhi yuan ke	180
+学生事务室	xue sheng shi wu shi	180
+职业支援中心	zhi ye zhi yuan zhong xin	180
+就职支援课	jiu zhi zhi yuan ke	180
+生涯规划中心	sheng ya gui hua zhong xin	180
+校园门户	xiao yuan men hu	180
+学生证号	xue sheng zheng hao	180
+学籍番号	xue ji fan hao	75
+学籍编号	xue ji bian hao	180
+校园邮箱	xiao yuan you xiang	180
+休讲通知	xiu jiang tong zhi	180
+补课通知	bu ke tong zhi	180
+休讲补讲	xiu jiang bu jiang	180
+集中讲义	ji zhong jiang yi	180
+履修登记	lv xiu deng ji	75
+履修登录	lv xiu deng lu	180
+履修申请	lv xiu shen qing	180
+履修取消	lv xiu qu xiao	180
+履修确认	lv xiu que ren	180
+履修要项	lv xiu yao xiang	180
+履修条件	lv xiu tiao jian	45
+履修学分	lv xiu xue fen	180
+履修科目	lv xiu ke mu	180
+选修必修	xuan xiu bi xiu	180
+任选科目	ren xuan ke mu	180
+通识科目	tong shi ke mu	180
+专业演习	zhuan ye yan xi	180
+研究演习	yan jiu yan xi	180
+毕业演习	bi ye yan xi	180
+第五节课	di wu jie ke	180
+春学期	chun xue qi	180
+秋学期	qiu xue qi	75
+前期课程	qian qi ke cheng	180
+后期课程	hou qi ke cheng	180
+教室变更	jiao shi bian geng	180
+出席记录	chu xi ji lu	180
+出席登记	chu xi deng ji	180
+出席确认	chu xi que ren	180
+缺席次数	que xi ci shu	180
+迟到记录	chi dao ji lu	180
+点名二维码	dian ming er wei ma	180
+签到密码	qian dao mi ma	180
+课堂签到	ke tang qian dao	180
+请假邮件	qing jia you jian	180
+早退申请	zao tui shen qing	180
+成绩证明书	cheng ji zheng ming shu	180
+在学证明	zai xue zheng ming	180
+在籍证明书	zai ji zheng ming shu	180
+毕业预定证明书	bi ye yu ding zheng ming shu	180
+预计毕业证明	yu ji bi ye zheng ming	180
+学分不足	xue fen bu zu	180
+挂科风险	gua ke feng xian	180
+成绩评价	cheng ji ping jia	180
+提交期限	ti jiao qi xian	180
+提交截止时间	ti jiao jie zhi shi jian	180
+提交确认	ti jiao que ren	180
+补交作业	bu jiao zuo ye	75
+延迟提交	yan chi ti jiao	180
+作业附件	zuo ye fu jian	180
+期中报告	qi zhong bao gao	45
+期末小论文	qi mo xiao lun wen	180
+课堂报告	ke tang bao gao	180
+双语笔记	shuang yu bi ji	180
+课堂录音	ke tang lu yin	180
+课堂字幕	ke tang zi mu	180
+授课资料	shou ke zi liao	180
+配布资料	pei bu zi liao	180
+课堂讲义	ke tang jiang yi	180
+课后感想	ke hou gan xiang	180
+课堂感想	ke tang gan xiang	180
+课堂反思	ke tang fan si	180
+授课感想	shou ke gan xiang	180
+反应纸	fan ying zhi	180
+感想文	gan xiang wen	180
+课程反馈	ke cheng fan kui	180
+问卷提交	wen juan ti jiao	180
+小组分工	xiao zu fen gong	180
+轮流发表	lun liu fa biao	180
+发表顺序	fa biao shun xu	180
+研究发表	yan jiu fa biao	180
+口头发表	kou tou fa biao	180
+中间发表	zhong jian fa biao	180
+最终发表	zui zhong fa biao	180
+个人发表	ge ren fa biao	180
+小组展示	xiao zu zhan shi	180
+发表资料	fa biao zi liao	45
+发表原稿	fa biao yuan gao	180
+发表稿	fa biao gao	75
+发表练习	fa biao lian xi	75
+汇报时间	hui bao shi jian	180
+教授反馈	jiao shou fan kui	180
+日语报告	ri yu bao gao	180
+日文报告	ri wen bao gao	180
+日中翻译	ri zhong fan yi	180
+中日对照	zhong ri dui zhao	180
+中日互译	zhong ri hu yi	45
+日语敬语	ri yu jing yu	75
+日语表达	ri yu biao da	180
+日语原文	ri yu yuan wen	180
+简体日语	jian ti ri yu	180
+常体写作	chang ti xie zuo	180
+敬体写作	jing ti xie zuo	180
+日语润色	ri yu run se	180
+语气调整	yu qi tiao zheng	180
+日文字数	ri wen zi shu	180
+页数限制	ye shu xian zhi	180
+引用页码	yin yong ye ma	180
+脚注格式	jiao zhu ge shi	180
+图表编号	tu biao bian hao	180
+数据出处	shu ju chu chu	180
+研究目的	yan jiu mu di	180
+研究动机	yan jiu dong ji	180
+研究限制	yan jiu xian zhi	180
+研究局限	yan jiu ju xian	75
+先行文献	xian xing wen xian	180
+半结构化访谈	ban jie gou hua fang tan	180
+参与式观察	can yu shi guan cha	180
+结论部分	jie lun bu fen	180
+今后的课题	jin hou de ke ti	180
+毕业研究	bi ye yan jiu	180
+毕业论文答辩	bi ye lun wen da bian	180
+世界历史与文化	shi jie li shi yu wen hua	180
+日本历史文化	ri ben li shi wen hua	180
+京都历史文化	jing du li shi wen hua	180
+旅游社会学	lv you she hui xue	180
+观光社会学	guan guang she hui xue	180
+观光经济学	guan guang jing ji xue	180
+观光地理学	guan guang di li xue	180
+观光人类学	guan guang ren lei xue	180
+国际观光	guo ji guan guang	180
+观光立国	guan guang li guo	180
+地域振兴	di yu zhen xing	180
+地域活性化	di yu huo xing hua	180
+地方振兴	di fang zhen xing	75
+地方再生	di fang zai sheng	180
+地域资源	di yu zi yuan	45
+观光资源开发	guan guang zi yuan kai fa	180
+观光振兴	guan guang zhen xing	180
+观光开发	guan guang kai fa	180
+观光消费	guan guang xiao fei	180
+观光统计	guan guang tong ji	180
+观光需求	guan guang xu qiu	180
+观光目的地	guan guang mu di di	180
+旅游目的地管理	lv you mu di di guan li	180
+旅游承载力	lv you cheng zai li	180
+访日外国人	fang ri wai guo ren	180
+访日游客人数	fang ri you ke ren shu	180
+访日旅游	fang ri lv you	180
+入境观光	ru jing guan guang	180
+访日消费	fang ri xiao fei	180
+住宿人数	zhu su ren shu	180
+延住人数	yan zhu ren shu	180
+住宿税	zhu su shui	45
+旅游动线	lv you dong xian	180
+游客动线	you ke dong xian	180
+回游性	hui you xing	180
+游客分流	you ke fen liu	180
+分散观光	fen san guan guang	180
+旅游公害	lv you gong hai	180
+过度观光	guo du guan guang	180
+可持续观光	ke chi xu guan guang	180
+永续旅游	yong xu lv you	180
+负责任旅游	fu ze ren lv you	180
+遗产旅游	yi chan lv you	180
+体验型旅游	ti yan xing lv you	180
+体验型观光	ti yan xing guan guang	180
+产业旅游	chan ye lv you	180
+夜间观光	ye jian guan guang	180
+温泉观光	wen quan guan guang	180
+目的地形象	mu di di xing xiang	180
+旅游路线设计	lv you lu xian she ji	180
+观光地图	guan guang di tu	180
+城市景观保护	cheng shi jing guan bao hu	180
+传统建筑群	chuan tong jian zhu qun	180
+重要文化财	zhong yao wen hua cai	180
+町家改造	ting jia gai zao	180
+京町家	jing ting jia	180
+京都文化	jing du wen hua	180
+京都传统工艺	jing du chuan tong gong yi	180
+京都精酿啤酒	jing du jing niang pi jiu	180
+精酿啤酒地图	jing niang pi jiu di tu	180
+啤酒酿造所	pi jiu niang zao suo	180
+物候日历	wu hou ri li	180
+季节历	ji jie li	45
+赏樱路线	shang ying lu xian	75
+赏枫路线	shang feng lu xian	180
+观光季节性	guan guang ji jie xing	180
+住民参与	zhu min can yu	180
+地域连携	di yu lian xie	180
+目的地管理组织	mu di di guan li zu zhi	180
+日本就职	ri ben jiu zhi	180
+日本就活	ri ben jiu huo	180
+日本求职	ri ben qiu zhi	180
+在日就职	zai ri jiu zhi	180
+留学生就职	liu xue sheng jiu zhi	180
+外国人留学生	wai guo ren liu xue sheng	180
+就活准备	jiu huo zhun bei	180
+就职支援	jiu zhi zhi yuan	180
+就职网站	jiu zhi wang zhan	180
+就职说明会	jiu zhi shuo ming hui	180
+联合说明会	lian he shuo ming hui	180
+线上说明会	xian shang shuo ming hui	180
+公司说明会	gong si shuo ming hui	180
+企业宣讲会	qi ye xuan jiang hui	180
+就职指导	jiu zhi zhi dao	180
+新卒采用	xin zu cai yong	180
+新卒录用	xin zu lu yong	180
+新卒一括采用	xin zu yi kuo cai yong	180
+新卒选考	xin zu xuan kao	180
+新卒职位	xin zu zhi wei	180
+第二新卒	di er xin zu	180
+既卒	ji zu	45
+中途采用	zhong tu cai yong	180
+通年招聘	tong nian zhao pin	180
+招聘要项	zhao pin yao xiang	180
+募集要项	mu ji yao xiang	180
+投递履历书	tou di lv li shu	180
+履历书照片	lv li shu zhao pian	180
+日文简历	ri wen jian li	180
+日文履历书	ri wen lv li shu	180
+日文职务经历书	ri wen zhi wu jing li shu	180
+职务经历	zhi wu jing li	180
+工作经历说明	gong zuo jing li shuo ming	180
+志望理由	zhi wang li you	180
+志望理由书	zhi wang li you shu	180
+第一志望	di yi zhi wang	180
+志望行业	zhi wang hang ye	180
+志望企业	zhi wang qi ye	180
+自己分析	zi ji fen xi	45
+学生时代最努力的事	xue sheng shi dai zui nu li de shi	180
+就职轴	jiu zhi zhou	180
+就活轴	jiu huo zhou	180
+企业筛选	qi ye shai xuan	180
+职种研究	zhi zhong yan jiu	180
+入社理由	ru she li you	180
+入社意愿	ru she yi yuan	180
+入社时间	ru she shi jian	180
+研修制度	yan xiu zhi du	90
+人才培养制度	ren cai pei yang zhi du	180
+全国调动	quan guo diao dong	180
+签证支持	qian zheng zhi chi	180
+住宅补贴	zhu zhai bu tie	180
+固定加班费	gu ding jia ban fei	180
+交通费全额报销	jiao tong fei quan e bao xiao	180
+年间休假	nian jian xiu jia	180
+综合职	zong he zhi	75
+一般职	yi ban zhi	45
+专门职	zhuan men zhi	180
+技术职	ji shu zhi	75
+营业职	ying ye zhi	180
+企划职	qi hua zhi	75
+咨询职	zi xun zhi	75
+法人营业	fa ren ying ye	180
+海外营业	hai wai ying ye	180
+市场企划	shi chang qi hua	180
+经营企划	jing ying qi hua	180
+人工智能咨询	ren gong zhi neng zi xun	180
+人工智能顾问	ren gong zhi neng gu wen	180
+数字化咨询	shu zi hua zi xun	180
+业务改善	ye wu gai shan	180
+长期实习	chang qi shi xi	180
+短期实习	duan qi shi xi	180
+秋冬实习	qiu dong shi xi	180
+实习选考	shi xi xuan kao	180
+早期选考	zao qi xuan kao	180
+正式选考	zheng shi xuan kao	180
+书类选考	shu lei xuan kao	180
+资料筛选	zi liao shai xuan	180
+适性检查	shi xing jian cha	180
+性格测验	xing ge ce yan	180
+网络笔试	wang luo bi shi	180
+玉手箱	yu shou xiang	180
+集体面试	ji ti mian shi	180
+二次面试	er ci mian shi	180
+案例面试	an li mian shi	180
+面试练习	mian shi lian xi	180
+面试预约	mian shi yu yue	180
+面试日程	mian shi ri cheng	180
+面试对策	mian shi dui ce	180
+逆提问	ni ti wen	180
+反向提问	fan xiang ti wen	180
+选考结果	xuan kao jie guo	180
+内定通知	nei ding tong zhi	180
+内定承诺	nei ding cheng nuo	180
+内定辞退	nei ding ci tui	180
+内定式	nei ding shi	180
+入社式	ru she shi	180
+入社手续	ru she shou xu	180
+人事担当	ren shi dan dang	180
+就职内定	jiu zhi nei ding	180
+拿到内定	na dao nei ding	180
+日企就职	ri qi jiu zhi	180
+日本新卒	ri ben xin zu	180
+外资系企业	wai zi xi qi ye	180
+日系企业	ri xi qi ye	45
+中小企业咨询	zhong xiao qi ye zi xun	180
+求职网站注册	qiu zhi wang zhan zhu ce	180
+实习说明会	shi xi shuo ming hui	180
+秋季招聘	qiu ji zhao pin	180
+志望顺序	zhi wang shun xu	180
+求职动机书	qiu zhi dong ji shu	180
+求职邮件	qiu zhi you jian	180
+面试邮件	mian shi you jian	180
+日程调整	ri cheng tiao zheng	180
+日程确认	ri cheng que ren	180
+面试反馈	mian shi fan kui	180
+入职理由	ru zhi li you	180
+期望年薪	qi wang nian xin	180
+期望工作地	qi wang gong zuo di	180
+勤务地点	qin wu di dian	180
+工作地点限定	gong zuo di dian xian ding	180
+技术咨询顾问	ji shu zi xun gu wen	180
+信息系统部门	xin xi xi tong bu men	180
+业务流程改善	ye wu liu cheng gai shan	180
+业务流程分析	ye wu liu cheng fen xi	180
+需求整理	xu qiu zheng li	180
+业务课题	ye wu ke ti	180
+解决方案销售	jie jue fang an xiao shou	180
+客户提案	ke hu ti an	180
+法人销售	fa ren xiao shou	180
+团队合作经历	tuan dui he zuo jing li	180
+为什么选择日本	wei shen me xuan ze ri ben	180
+为什么选择我们	wei shen me xuan ze wo men	180
+入职后的目标	ru zhi hou de mu biao	180
+日语自我介绍	ri yu zi wo jie shao	180
+一分钟自我介绍	yi fen zhong zi wo jie shao	180
+面试回答	mian shi hui da	180
+入社申请表	ru she shen qing biao	180
+志望企业名单	zhi wang qi ye ming dan	180
+企业说明资料	qi ye shuo ming zi liao	180
+校内说明会	xiao nei shuo ming hui	180
+自由应聘	zi you ying pin	180
+作业提交入口	zuo ye ti jiao ru kou	180
+课堂小测验	ke tang xiao ce yan	180
+学期末考试	xue qi mo kao shi	180
+课堂小组讨论	ke tang xiao zu tao lun	180
+课程文件	ke cheng wen jian	180
+老师发的资料	lao shi fa de zi liao	180
+发表用的资料	fa biao yong de zi liao	180
+小组发表稿	xiao zu fa biao gao	180
+课堂发表稿	ke tang fa biao gao	180
+课堂发言稿	ke tang fa yan gao	180
+发表顺序表	fa biao shun xu biao	180
+发表时间限制	fa biao shi jian xian zhi	180
+发表提纲	fa biao ti gang	180
+研究报告书	yan jiu bao gao shu	180
+研究构想	yan jiu gou xiang	180
+研究对象地	yan jiu dui xiang di	180
+日文摘要	ri wen zhai yao	180
+日文参考文献	ri wen can kao wen xian	180
+参考资料列表	can kao zi liao lie biao	180
+参考文献列表	can kao wen xian lie biao	180
+参考资料来源	can kao zi liao lai yuan	180
+引用格式要求	yin yong ge shi yao qiu	180
+页码标注	ye ma biao zhu	180
+表格标题	biao ge biao ti	180
+讲义内容	jiang yi nei rong	180
+课堂重点	ke tang zhong dian	180
+复习范围	fu xi fan wei	45
+课堂笔记整理	ke tang bi ji zheng li	180
+作业清单	zuo ye qing dan	180
+学期日程	xue qi ri cheng	180
+学年日历	xue nian ri li	180
+课程时间表	ke cheng shi jian biao	180
+授课评价问卷	shou ke ping jia wen juan	180
+出席不足	chu xi bu zu	180
+选修学分	xuan xiu xue fen	180
+学费缴纳证明	xue fei jiao na zheng ming	180
+学生窗口	xue sheng chuang kou	180
+教室号码	jiao shi hao ma	180
+教室位置	jiao shi wei zhi	180
+教授邮箱	jiao shou you xiang	180
+见学报告	jian xue bao gao	180
+实地考察报告	shi di kao cha bao gao	180
+见学感想	jian xue gan xiang	180
+地域调查	di yu diao cha	180
+实习经历描述	shi xi jing li miao shu	180
+交换留学生	jiao huan liu xue sheng	180
+学生交流活动	xue sheng jiao liu huo dong	180
+跨文化理解	kua wen hua li jie	180
+语言文化学部	yu yan wen hua xue bu	180
+留学生入试	liu xue sheng ru shi	180
+日语一级证书	ri yu yi ji zheng shu	180
+日语商务会话	ri yu shang wu hui hua	180
+求职日语	qiu zhi ri yu	180
+商务日语邮件	shang wu ri yu you jian	180
+游览顺序	you lan shun xu	180
+游客行为	you ke xing wei	180
+游客画像	you ke hua xiang	180
+旅游体验设计	lv you ti yan she ji	180
+游客满意度调查	you ke man yi du diao cha	180
+旅游行为分析	lv you xing wei fen xi	180
+旅游动机	lv you dong ji	180
+旅游需求分析	lv you xu qiu fen xi	180
+客源地分析	ke yuan di fen xi	180
+目的地品牌	mu di di pin pai	180
+可持续旅游发展	ke chi xu lv you fa zhan	180
+地区经济效应	di qu jing ji xiao ying	180
+旅游经济效应	lv you jing ji xiao ying	180
+旅游收入统计	lv you shou ru tong ji	180
+入境游客人数	ru jing you ke ren shu	180
+游客数量变化	you ke shu liang bian hua	180
+游客数量减少	you ke shu liang jian shao	180
+游客行为规范	you ke xing wei gui fan	180
+旅游信息中心	lv you xin xi zhong xin	180
+观光案内所	guan guang an nei suo	180
+游客咨询中心	you ke zi xun zhong xin	180
+旅游咨询处	lv you zi xun chu	180
+旅游宣传册	lv you xuan chuan ce	180
+旅游宣传地图	lv you xuan chuan di tu	180
+旅游导览图	lv you dao lan tu	180
+旅游导览服务	lv you dao lan fu wu	180
+游览动线	you lan dong xian	180
+游客过度集中	you ke guo du ji zhong	180
+预约入场	yu yue ru chang	180
+夜间特别开放	ye jian te bie kai fang	180
+秋季特别开放	qiu ji te bie kai fang	180
+春季特别开放	chun ji te bie kai fang	180
+文化财保护	wen hua cai bao hu	180
+寺院参拜	si yuan can bai	180
+参拜路线	can bai lu xian	180
+参拜礼仪	can bai li yi	180
+参拜费用	can bai fei yong	180
+拜观费	bai guan fei	180
+入山费	ru shan fei	75
+御朱印账	yu zhu yin zhang	180
+御朱印所	yu zhu yin suo	180
+日式庭园	ri shi ting yuan	75
+枯山水庭园	ku shan shui ting yuan	180
+庭园景观	ting yuan jing guan	75
+樱花花期	ying hua hua qi	180
+满开时期	man kai shi qi	180
+新绿季节	xin lv ji jie	180
+季节限定商品	ji jie xian ding shang pin	180
+传统祭典	chuan tong ji dian	180
+住宿设施利用率	zhu su she shi li yong lv	180
+观光政策研究	guan guang zheng ce yan jiu	180
+观光产业论	guan guang chan ye lun	180
+观光经营	guan guang jing ying	180
+观光经营学	guan guang jing ying xue	180
+旅游商品开发	lv you shang pin kai fa	180
+入境旅游市场	ru jing lv you shi chang	180
+日本旅游市场	ri ben lv you shi chang	180
+地域魅力	di yu mei li	180
+地域文化资源	di yu wen hua zi yuan	180
+地域品牌建设	di yu pin pai jian she	180
+地域振兴政策	di yu zhen xing zheng ce	180
+地方自治体	di fang zi zhi ti	180
+当地居民意见	dang di ju min yi jian	180
+旅游交通拥堵	lv you jiao tong yong du	180
+公共交通利用	gong gong jiao tong li yong	180
+地域共生	di yu gong sheng	180

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>简言拼音 · 查词与下载</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f6f2;color:#1d3535;font:16px/1.6 system-ui,sans-serif}main{max-width:990px;margin:auto;padding:32px 18px}small,p,#total{font-size:14px;color:#486461}h1{font-size:30px;margin:6px 0}section,details{margin:22px 0;background:white;border:1px solid #dce5df;border-radius:16px;padding:18px}summary,button,label{cursor:pointer}summary{font-weight:bold}input,button,select{accent-color:#146355;font:inherit;min-height:42px;border-radius:9px;padding:6px 12px;border:1px solid #b8cfca;color:inherit;background:white;max-width:100%}input[type=checkbox]{vertical-align:middle;margin:0 6px 0 0;min-height:0}button:hover{background:#dbeee3}button:disabled{opacity:.42;cursor:default}#save{background:#146355;color:white}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}#q{flex:1;min-width:200px}#modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px;margin:18px 0}#total{margin:16px 0}article{display:grid;grid-template-columns:1.1fr 1fr .8fr;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #e1ebe5;overflow-wrap:anywhere}b{font-weight:600}small{display:block}code{font:600 17px/1.45 ui-monospace,monospace;color:#146355}nav{justify-content:center;margin:16px 0 0}.tag{color:#146355;letter-spacing:1px;font-size:14px}#toggle{min-height:auto}@media(max-width:620px){article{grid-template-columns:1fr 1fr}article>:last-child{grid-column:1/-1}main{padding:18px 12px}section,details{padding:14px}#q{flex-basis:100%}h1{font-size:25px}}
+
+a{color:#106257;font-weight:550;text-decoration-thickness:1px;text-underline-offset:4px}
+.links{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
+.brand{display:flex;align-items:center;gap:16px}.stamp{width:60px;height:60px;display:grid;place-items:center;background:#105548;color:white;border-radius:16px;font:36px Georgia,serif}
+.tag{font-size:13px}.demo{background:#edf5ee;padding:12px 15px;border-radius:9px;color:#23483f;font-size:14px}.demo button{margin:3px 4px 3px 0;padding:2px 8px;font-size:14px;min-height:32px}
+</style>
+<main>
+<header class="brand"><div class="stamp">言</div><div><div class="tag">简言拼音　／　__VERSION__</div><h1>查词与下载</h1></div></header>
+<p>__COUNT__ 条中文 · 446 个快捷码 · __MIX__ 条中英混输 · __EN__ 条英文扩展</p>
+<div class="links"><a href="https://github.com/pipi242526/rime-jianyan#安装">安装说明</a><a href="https://github.com/pipi242526/rime-jianyan/releases/latest/download/Jianyan-Hare.zip">紫毫完整方案</a><a href="https://github.com/pipi242526/rime-jianyan/releases/latest/download/Jianyan-Mac.zip">Mac 增量包</a><a href="https://github.com/pipi242526/rime-jianyan/releases">更新记录</a><a href="https://github.com/pipi242526/rime-jianyan/actions">构建状态</a></div>
+<section>
+<div class="row"><input id="q" type="search" placeholder="中文、拼音、英文或九键数字" aria-label="查词" autocomplete="off"><select id="filter" aria-label="筛选词库"><option value="">所有扩展</option></select><button id="reset">重置</button></div>
+<p class="demo">试一试　<button>749697</button><button>我不知道</button><button>GitHub仓库</button><button>京都</button></p>
+<div id="total" aria-live="polite"></div><div id="results"></div>
+<nav class="row"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></nav>
+</section>
+<details><summary>按模块下载中文扩展词库</summary>
+<p>适用于内置雾凇的自定义词库。勾选只影响 ZIP 下载。若要自动更新、中文触发混合词及英文扩展，请按安装说明导入完整方案。</p>
+<div id="modules"></div>
+<div class="row"><button id="save">下载所选词库</button><button id="all">全部选中</button><button id="none">全部取消</button><small id="status"></small></div>
+</details>
+<details><summary>本版测试与数据来源</summary><p>__QA__</p><p>在 macOS 隔离环境中用真实 Rime 引擎试打。设备学习记录、模型版本可能改变候选顺序。</p><div class="links"><a href="https://github.com/pipi242526/rime-jianyan/blob/stable/tests.json">完整报告</a><a href="https://github.com/pipi242526/rime-jianyan/blob/stable/sources.json">上游版本</a><a href="https://github.com/pipi242526/rime-jianyan/blob/main/SOURCES.md">来源与许可</a></div></details>
+<p>仅查询简言扩展，不含雾凇底库。中文触发词优先显示中文。搜索与分包在浏览器本地完成。</p>
+</main>
+<script>
+const files=__DATA__, readings=__READINGS__;
+function archive(entries){
+ const utf=new TextEncoder(),local=[],central=[];
+ const table=Array.from({length:256},(_,i)=>{for(let n=0;n<8;n++)i=(i&1)?0xedb88320^(i>>>1):i>>>1;return i>>>0});
+ function record(size,fields){let b=new Uint8Array(size),d=new DataView(b.buffer); for(let [i,n,width] of fields)width===4?d.setUint32(i,n,true):d.setUint16(i,n,true);return b}
+ let offset=0,cs=0;
+ for(let file of entries){
+  let name=utf.encode(file.id+'.dict.yaml'),body=utf.encode(file.raw),c=-1;
+  for(let n of body)c=table[(c^n)&255]^(c>>>8);
+  let head=record(26,[[0,20],[2,2048],[8,((2026-1980)<<9)+(12<<5)+31],[10,~c,4],[14,body.length,4],[18,body.length,4],[22,name.length]]);
+  local.push(record(4,[[0,0x04034b50,4]]),head,name,body);
+  central.push(record(6,[[0,0x02014b50,4],[4,20]]),head,record(14,[[10,offset,4]]),name);
+  offset+=30+name.length+body.length;cs+=46+name.length;
+ }
+ return new Blob([...local,...central,record(22,[[0,0x06054b50,4],[8,entries.length],[10,entries.length],[12,cs,4],[16,offset,4]])],{type:'application/zip'});
+}
+const rows=[],digits='22233344455566677778889999';
+for(let f of files){
+ const lines=f.raw.split('\n...\n')[1].trim().split('\n');f.count=lines.length;
+ for(let line of lines){
+  let [word,code]=line.split('\t'),short=f.id==='chat_short',py=short?readings[word]:code;
+  const pin=py.replaceAll(' ',''),init=py.split(' ').map(s=>s[0]).join('');
+  rows.push({word,py,pin,init,short,id:f.id,title:f.title,key:short?code:Array.from(pin,c=>digits[c.charCodeAt(0)-97]).join('')});
+ }
+}
+const other=__OTHER__;
+for(let [word,key,title,id,py] of other) rows.push({word,key,title,id,py,pin:key,init:'',kind:title});
+function find(q,filter){
+ q=q.toLowerCase().replace(/\s/g,'');
+ let exact=[],prefix=[],part=[];
+ for(let r of rows){
+  if(filter && filter!==r.id)continue;
+  if(!q) {exact.push(r);continue}
+  let options=[r.word.toLowerCase(),r.pin,r.init,r.key];
+  if(options.includes(q))exact.push(r);
+  else if(options.some(v=>v.startsWith(q)))prefix.push(r);
+  else if(options.some(v=>v.includes(q)))part.push(r);
+ }
+ return exact.concat(prefix,part)
+}
+const $=id=>document.getElementById(id);
+function add(parent,tag,s){let item=document.createElement(tag);item.textContent=s;parent.append(item);return item}
+for(let [id,name] of [['mixed','中英混输'],['en','英文扩展'],['trigger','九键中文触发']])add($('filter'),'option',name).value=id;
+for(let e of document.querySelectorAll('.demo button'))e.onclick=()=>{$('filter').value='';$('q').value=e.textContent;search()};
+function picked(){return files.filter(f=>$(f.id).checked)}
+function update(){let list=picked();$('status').textContent='已选 '+list.length+' 个模块，共 '+list.reduce((t,f)=>t+f.count,0)+' 行';$('save').disabled=!list.length}
+for(let f of files){
+ let l=add($('modules'),'label',''),box=add(l,'input','');box.id=f.id;box.type='checkbox';box.checked=true;box.onchange=update;l.append(f.title+' · '+f.count);add(l,'small',f.id+'.dict.yaml');
+ add($('filter'),'option',f.title).value=f.id;
+}
+$('all').onclick=$('none').onclick=e=>{for(let f of files)$(f.id).checked=e.target.id==='all';update()};
+$('save').onclick=()=>{let list=picked();if(!list.length)return;let url=URL.createObjectURL(archive(list)),a=add(document.body,'a','');a.href=url;a.download='简言中文扩展-自选'+list.length+'项.zip';a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)};
+let page=0,selected=rows;
+function render(){
+ let start=page*40,part=selected.slice(start,start+40),max=Math.ceil(selected.length/40);
+ $('total').textContent=selected.length?'共 '+selected.length+' 条记录，当前显示第 '+(start+1)+' 至 '+(start+part.length)+' 条':'扩展包中没有匹配的条目。';
+ $('results').replaceChildren();
+ for(let r of part){
+  let a=add($('results'),'article',''),w=add(a,'div','');add(w,'b',r.word);add(w,'small',r.py);
+  let key=add(a,'div','');add(key,'code',r.key);add(key,'small',r.kind|| (r.short?'快捷码':'完整拼音'));add(a,'small',r.id==='en'?'AIME · 万象 · 雾凇 · Linguist':r.id==='mixed'?'简言 · 万象 · AIME · 雾凇':r.id==='trigger'?'简言中文优先':r.title);
+ }
+ $('prev').disabled=page===0;$('next').disabled=page+1>=max;$('page').textContent=max?(page+1)+' / '+max:'0 / 0'
+}
+function search(){selected=find($('q').value,$('filter').value);page=0;render()}
+$('q').oninput=$('filter').onchange=search;$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
+$('reset').onclick=()=>{$('q').value=$('filter').value='';search()};update();search();
+</script></html>

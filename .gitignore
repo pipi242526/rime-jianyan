@@ -1,0 +1,11 @@
+build/
+out/
+.cache/
+*.userdb*
+*.gram
+*.bin
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+.env*
