@@ -1,0 +1,28 @@
+# Rime dictionary
+# encoding: utf-8
+# 口语高频词频校准：仅修正雾凇 base.dict.yaml 中受网文语料偏置、且同时经
+# 万象完整语法模型与 LCCC 口语语料双重证实倒挂的高频二字同音词，不改上游文件。
+---
+name: hare_spoken
+version: "2026-11-30"
+sort: by_weight
+...
+洗了	xi le	52000
+吸了	xi le	20000
+谈了	tan le	135000
+叹了	tan le	45000
+结了	jie le	58000
+套了	tao le	20000
+被罩	bei zhao	12000
+被召	bei zhao	2800
+杯盖	bei gai	12000
+被改	bei gai	6000
+菜板	cai ban	10000
+采办	cai ban	3000
+柜子	gui zi	60000
+鬼子	gui zi	25000
+浴巾	yu jin	55000
+于今	yu jin	18000
+微博	wei bo	45000
+微波	wei bo	20000
+微薄	wei bo	10000

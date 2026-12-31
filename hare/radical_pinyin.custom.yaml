@@ -1,0 +1,6 @@
+# Hare uses radical_pinyin only for 小鹤双拼's 辅码 (search.lua in
+# double_pinyin_flypy), so components are spelt in 小鹤双拼 too. The include
+# names its file: a bare node name inside a patch is not resolved.
+patch:
+  speller/algebra:
+    __include: radical_pinyin.schema:/algebra_double_pinyin_flypy

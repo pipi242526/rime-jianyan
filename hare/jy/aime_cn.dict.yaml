@@ -1,0 +1,102 @@
+# Rime dictionary
+# encoding: utf-8
+# Jianyan • GPL-3.0. See SOURCES.md and licenses/ for credits and changes.
+---
+name: aime_cn
+version: "1.afa53851ebd0"
+sort: by_weight
+use_preset_vocabulary: false
+...
+检索增强生成	jian suo zeng qiang sheng cheng	90
+向量数据库	xiang liang shu ju ku	88
+上下文窗口	shang xia wen chuang kou	90
+端侧模型	duan ce mo xing	86
+混合专家	hun he zhuan jia	88
+世界模型	shi jie mo xing	88
+开源权重	kai yuan quan zhong	84
+氛围编程	fen wei bian cheng	86
+指令微调	zhi ling wei tiao	88
+提示工程	ti shi gong cheng	90
+上下文学习	shang xia wen xue xi	84
+嵌入向量	qian ru xiang liang	86
+向量检索	xiang liang jian suo	86
+长上下文	chang shang xia wen	86
+工具调用	gong ju diao yong	90
+安全对齐	an quan dui qi	84
+奖励模型	jiang li mo xing	84
+偏好优化	pian hao you hua	82
+多头注意力	duo tou zhu yi li	80
+键值缓存	jian zhi huan cun	82
+推测解码	tui ce jie ma	80
+知识蒸馏	zhi shi zheng liu	84
+参数量	can shu liang	84
+上下文长度	shang xia wen chang du	84
+推理加速	tui li jia su	82
+首字时延	shou zi shi yan	80
+端侧推理	duan ce tui li	82
+推理服务	tui li fu wu	82
+系统提示词	xi tong ti shi ci	86
+用户提示词	yong hu ti shi ci	80
+少样本学习	shao yang ben xue xi	78
+零样本学习	ling yang ben xue xi	78
+思维树	si wei shu	50
+自我一致性	zi wo yi zhi xing	72
+语义分块	yu yi fen kuai	74
+多模态理解	duo mo tai li jie	82
+文生图	wen sheng tu	88
+文生视频	wen sheng shi pin	86
+图生图	tu sheng tu	80
+推理强度	tui li qiang du	86
+稀宇科技	xi yu ke ji	80
+阶跃星辰	jie yue xing chen	91
+零一万物	ling yi wan wu	89
+面壁智能	mian bi zhi neng	78
+生数科技	sheng shu ke ji	83
+硅基流动	gui ji liu dong	82
+密塔科技	mi ta ke ji	76
+智元机器人	zhi yuan ji qi ren	78
+通义万相	tong yi wan xiang	86
+通义灵码	tong yi ling ma	84
+智谱清言	zhi pu qing yan	92
+可灵	ke ling	93
+腾讯元宝	teng xun yuan bao	86
+混元	hun yuan	25
+腾讯混元	teng xun hun yuan	86
+跃问	yue wen	25
+讯飞星火	xun fei xing huo	88
+文小言	wen xiao yan	88
+通义听悟	tong yi ting wu	83
+书生浦语	shu sheng pu yu	82
+秘塔搜索	mi ta sou suo	82
+纳米搜索	na mi sou suo	78
+猫箱	mao xiang	25
+豆包工作	dou bao gong zuo	88
+千问办公	qian wen ban gong	86
+浓人	nong ren	25
+淡人	dan ren	25
+泰裤辣	tai ku la	50
+公主请上车	gong zhu qing shang che	78
+脆皮大学生	cui pi da xue sheng	78
+特种兵旅游	te zhong bing lv you	80
+多巴胺穿搭	duo ba an chuan da	78
+美拉德	mei la de	75
+吗喽	ma lou	25
+如何呢又能怎	ru he ne you neng zen	75
+已老实求放过	yi lao shi qiu fang guo	75
+电子布洛芬	dian zi bu luo fen	75
+去班味	qu ban wei	78
+智界	zhi jie	25
+享界	xiang jie	25
+零跑	ling pao	72
+方程豹	fang cheng bao	70
+腾势	teng shi	70
+鸿蒙智行	hong meng zhi xing	78
+慌啥子嘛	huang sha zi ma	82
+喝大水	he da shui	86
+大水理论	da shui li lun	86
+强者喝大水	qiang zhe he da shui	82
+薄肌理论	bo ji li lun	80
+后会友期	hou hui you qi	50
+蓝色星原	lan se xing yuan	84
+趣拍机	qu pai ji	80
+四卡三待	si ka san dai	80

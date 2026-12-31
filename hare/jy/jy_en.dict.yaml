@@ -1,0 +1,2517 @@
+# Rime dictionary
+# encoding: utf-8
+# Jianyan • GPL-3.0. See SOURCES.md and licenses/ for credits and changes.
+---
+name: jy_en
+version: "1.3ce5fdb91867"
+sort: by_weight
+use_preset_vocabulary: false
+...
+GitHub	github	120
+OpenAI	openai	120
+ChatGPT	chatgpt	120
+Codex	codex	120
+Claude	claude	120
+Gemini	gemini	120
+Anthropic	anthropic	120
+DeepSeek	deepseek	120
+Perplexity	perplexity	120
+Grok	grok	120
+Docker	docker	120
+Kubernetes	kubernetes	120
+Cloudflare	cloudflare	120
+Homebrew	homebrew	120
+VSCode	vscode	120
+Cursor	cursor	120
+Linux	linux	120
+Python	python	120
+TypeScript	typescript	120
+Swift	swift	120
+JavaScript	javascript	120
+Java	java	120
+Rust	rust	120
+React	react	120
+Next.js	nextjs	120
+PostgreSQL	postgresql	120
+SQLite	sqlite	120
+MySQL	mysql	120
+Redis	redis	120
+Nginx	nginx	120
+Emby	emby	120
+OpenList	openlist	120
+VPS	vps	120
+macOS	macos	120
+iOS	ios	120
+iPhone	iphone	120
+iPad	ipad	120
+MacBook	macbook	120
+Photoshop	photoshop	120
+Illustrator	illustrator	120
+InDesign	indesign	120
+Canva	canva	120
+Figma	figma	120
+Keynote	keynote	120
+Excel	excel	120
+PowerPoint	powerpoint	120
+iCloud	icloud	120
+Xcode	xcode	120
+SSH	ssh	120
+API	api	120
+MCP	mcp	120
+LLM	llm	120
+RAG	rag	120
+GPU	gpu	120
+GPT	gpt	120
+Wi-Fi	wifi	120
+WebDAV	webdav	120
+NAS	nas	120
+YouTube	youtube	120
+Telegram	telegram	120
+Notion	notion	120
+Obsidian	obsidian	120
+Ollama	ollama	120
+MLX	mlx	120
+Rime	rime	120
+Squirrel	squirrel	120
+GitLab	gitlab	120
+Git	git	120
+xAI	xai	96
+DeepMind	deepmind	93
+Google	google	88
+Meta	meta	87
+Microsoft	microsoft	88
+Mistral	mistral	90
+Hugging Face	huggingface	92
+Midjourney	midjourney	92
+Stability AI	stabilityai	84
+Cohere	cohere	80
+Runway	runway	88
+ElevenLabs	elevenlabs	86
+Suno	suno	85
+Groq	groq	86
+NVIDIA	nvidia	90
+Anysphere	anysphere	82
+Cognition	cognition	80
+Character.AI	characterai	84
+Trae	trae	86
+Black Forest Labs	blackforestlabs	83
+Luma AI	lumaai	82
+Pika	pika	80
+DeepSeek-R1	deepseekr1	94
+Moonshot	moonshot	90
+Zhipu	zhipu	92
+MiniMax	minimax	94
+StepFun	stepfun	88
+Baichuan	baichuan	85
+iFlytek	iflytek	83
+Baidu	baidu	86
+Alibaba	alibaba	86
+Tencent	tencent	85
+ByteDance	bytedance	88
+Kuaishou	kuaishou	80
+Huawei	huawei	83
+SenseTime	sensetime	79
+SiliconFlow	siliconflow	80
+Unitree	unitree	81
+GPT-4o	gpt4o	94
+GPT-4.1	gpt41	89
+GPT-5	gpt5	97
+o1	o1	86
+o3	o3	90
+o4-mini	o4mini	84
+Sora	sora	93
+Claude Code	claudecode	91
+Claude Opus	claudeopus	90
+Claude Sonnet	claudesonnet	89
+Gemini Pro	geminipro	86
+Veo	veo	90
+NotebookLM	notebooklm	91
+Gemma	gemma	84
+Imagen	imagen	82
+Llama	llama	93
+Llama 3	llama3	86
+Llama 4	llama4	88
+Grok 3	grok3	84
+Grok 4	grok4	90
+Copilot	copilot	92
+GitHub Copilot	githubcopilot	90
+Windsurf	windsurf	88
+Manus	manus	90
+Devin	devin	83
+v0	v0	82
+Flux	flux	88
+FLUX.1	flux1	80
+Stable Diffusion	stablediffusion	86
+SDXL	sdxl	78
+Mixtral	mixtral	80
+Codestral	codestral	78
+Kimi K3	kimik3	88
+Mistral Large	mistrallarge	82
+Qwen	qwen	95
+Qwen3	qwen3	90
+Qwen2.5	qwen25	84
+QwQ	qwq	82
+Doubao	doubao	90
+Kimi	kimi	97
+Kimi K2	kimik2	90
+GLM	glm	93
+GLM-4	glm4	88
+ChatGLM	chatglm	84
+AutoGLM	autoglm	82
+DeepSeek-V3	deepseekv3	93
+ERNIE	ernie	82
+Hailuo	hailuo	86
+Kling	kling	90
+Jimeng	jimeng	84
+Dreamina	dreamina	78
+Hunyuan	hunyuan	84
+Skywork	skywork	78
+InternLM	internlm	83
+Coze	coze	84
+Dify	dify	85
+Vidu	vidu	84
+GPT-6	gpt6	92
+GPT-6 Astra	gpt6astra	88
+GPT-6.1 Sol	gpt61sol	84
+GPT-6.1 Terra	gpt61terra	84
+GPT-6.2 Astra	gpt62astra	88
+GPT-6.2 Sol	gpt62sol	85
+GPT Image 2.6	gptimage26	82
+Claude Fable	claudefable	90
+Claude Fable 5.1	claudefable51	84
+Claude Fable 5.2	claudefable52	88
+Claude Mythos 5.2	claudemythos52	80
+Claude Opus 5.5	claudeopus55	88
+Claude Sonnet 5.5	claudesonnet55	88
+Claude Haiku 5.5	claudehaiku55	85
+Gemini 3.8 Flash	gemini38flash	84
+Gemini 4	gemini4	90
+Gemini 4 Argon	gemini4argon	84
+Gemini 4 Carbon	gemini4carbon	86
+Gemini 4 Hydrogen	gemini4hydrogen	84
+Gemini 4 Neon	gemini4neon	86
+Nano Banana 2.1	nanobanana21	82
+Grok 4.7	grok47	86
+Muse Spark	musespark	80
+Kimi K3.1 Pro	kimik31pro	86
+GLM-5.4	glm54	86
+Qwen4	qwen4	88
+Qwen4-Max	qwen4max	86
+Hy4	hy4	80
+DeepSeek-V4	deepseekv4	90
+DeepSeek-V4.1-Flash	deepseekv41flash	84
+MiniMax M3.1 Flash	minimaxm31flash	82
+Step 5 Preview	step5preview	78
+Kling 4.0	kling40	84
+Seedream 5.5	seedream55	82
+Seedance 2.5	seedance25	82
+WorkBuddy	workbuddy	84
+Qoder	qoder	82
+MiniMax Code	minimaxcode	80
+AGI	agi	92
+A2A	a2a	82
+MoE	moe	88
+RLHF	rlhf	90
+LoRA	lora	90
+TPU	tpu	86
+NPU	npu	86
+SDK	sdk	92
+CLI	cli	90
+token	token	88
+Transformer	transformer	90
+embedding	embedding	86
+fine-tuning	finetuning	84
+prompt	prompt	90
+agent	agent	88
+CUDA	cuda	88
+ONNX	onnx	78
+JSON	json	90
+YAML	yaml	82
+HTTP	http	88
+REST	rest	84
+GraphQL	graphql	82
+gRPC	grpc	80
+WebSocket	websocket	80
+OAuth	oauth	82
+Vercel	vercel	90
+Supabase	supabase	86
+SwiftUI	swiftui	88
+Bun	bun	84
+Deno	deno	82
+npm	npm	90
+pnpm	pnpm	84
+Node.js	nodejs	94
+Vue	vue	88
+Tailwind	tailwind	86
+Threads	threads	78
+Bluesky	bluesky	72
+Soul	soul	72
+Lofter	lofter	68
+AcFun	acfun	70
+HarmonyOS	harmonyos	85
+Vision Pro	visionpro	80
+Temu	temu	82
+SHEIN	shein	80
+OPPO	oppo	82
+vivo	vivo	82
+Redmi	redmi	75
+Pura70	pura70	72
+iPhone 18 Pro	iphone18pro	88
+iPhone 18 Pro Max	iphone18promax	86
+A20 Pro	a20pro	80
+Mate 90	mate90	88
+Mate 90 Pro	mate90pro	86
+Mate 90 RS	mate90rs	82
+OPPO Find X10	oppofindx10	84
+vivo X500	vivox500	84
+dB	fenbei	50
+mA	haoan	50
+mL	haosheng	50
+GB	jizijie	50
+kN	qianniu	50
+kW	qianwa	50
+KB	qianzijie	50
+MB	zhaozijie	50
+amd64	amd64	50
+arm64	arm64	50
+fcitx5	fcitx5	50
+ISO 8601	iso8601	50
+iTerm2	iterm2	50
+lock95	lock95	50
+lock95win	lock95win	50
+Manifest V2	manifestv2	50
+Manifest V3	manifestv3	50
+NBA 2K	nba2k	50
+Neo4j	neo4j	50
+RFC 3339	rfc3339	50
+V2Ray	v2ray	50
+v2rayA	v2raya	50
+v2rayN	v2rayn	50
+v8 engine	v8engine	50
+V8 JavaScript engine	v8javascriptengine	50
+V8 JS engine	v8jsengine	50
+Windows 10	windows10	50
+Windows 11	windows11	50
+Windows 12	windows12	50
+Windows 2000	windows2000	50
+Windows 7	windows7	50
+Windows 8	windows8	50
+Windows 95	windows95	50
+Windows 98	windows98	50
+IKEv2	ikev2	50
+Layer 2	layer2	50
+Layer 3	layer3	50
+OSPFv2	ospfv2	50
+OSPFv3	ospfv3	50
+RAID 0	raid0	50
+RAID 1	raid1	50
+RAID 10	raid10	50
+RAID 5	raid5	50
+RAID 6	raid6	50
+RIPv2	ripv2	50
+Amazon EC2	amazonec2	50
+Amazon S3	amazons3	50
+Fail2ban	fail2ban	50
+Flake8	flake8	50
+iperf3	iperf3	50
+Route 53	route53	50
+bzip2	bzip2	50
+ChaCha20	chacha20	50
+DNS64	dns64	50
+FAT32	fat32	50
+ICMPv6	icmpv6	50
+IPv4 address	ipv4address	50
+IPv4 network	ipv4network	50
+IPv4 routing	ipv4routing	50
+IPv6 address	ipv6address	50
+IPv6 network	ipv6network	50
+IPv6 routing	ipv6routing	50
+Layer 2 switching	layer2switching	50
+Layer 3 routing	layer3routing	50
+Layer 4 load balancer	layer4loadbalancer	50
+Layer 7 load balancer	layer7loadbalancer	50
+NAT64	nat64	50
+Poly1305	poly1305	50
+SOCKS5	socks5	50
+SOCKS5 proxy	socks5proxy	50
+E2E test	e2etest	50
+MPa	zhaopa	50
+Aria2	aria2	50
+NBG95	nbg95	50
+NBG98	nbg98	50
+NBG99	nbg99	50
+BG68Ti	bg68ti	50
+LPDDR5	lpddr5	50
+LPDDR6	lpddr6	50
+PG One	pgone	50
+Model S	models	50
+Model X	modelx	50
+Model Y	modely	50
+Model 3	modelsan	50
+Type-59	type59	50
+Type-69	type69	50
+Type-79	type79	50
+Type-80	type80	50
+Type-88	type88	50
+Type-96	type96	50
+Type-99	type99	50
+UOS V20	uosv20	50
+UOS V25	uosv25	50
+cnb.cool	cnbcool	50
+iPad Air	ipadair	50
+iPad Pro	ipadpro	50
+iPhone 4	iphone4	50
+iPhone 5	iphone5	50
+iPhone 6	iphone6	50
+iPhone 7	iphone7	50
+iPhone 8	iphone8	50
+iPhone X	iphonex	50
+ip2world	ip2world	50
+Model YL	modelyl	50
+SkyReels	skyreels	50
+Type-99A	type99a	50
+Type-99B	type99b	50
+fail2ban	fail2ban	50
+iPad mini	ipadmini	50
+iPhone 11	iphone11	50
+iPhone 12	iphone12	50
+iPhone 13	iphone13	50
+iPhone 14	iphone14	50
+iPhone 15	iphone15	50
+iPhone 16	iphone16	50
+iPhone 17	iphone17	50
+iPhone 3G	iphone3g	50
+iPhone 4S	iphone4s	50
+iPhone 5C	iphone5c	50
+iPhone 5S	iphone5s	50
+iPhone 6S	iphone6s	50
+iPhone SE	iphonese	50
+iPhone XR	iphonexr	50
+iPhone XS	iphonexs	50
+Windows11	windowsyiyi	50
+Yi-Vision	yivision	50
+all in AI	allinai	50
+iPhone 3GS	iphone3gs	50
+iPhone Air	iphoneair	50
+MiniMax-M3	minimaxm3	50
+Muse Image	museimage	50
+Gemini Omni	geminiomni	50
+SenseNova V6	sensenovav6	50
+iPhone 17 Pro	iphone17pro	50
+iPhone 18 Pro	iphone	50
+iPhone 16 Pro	iphone16pro	50
+iPhone 15 Pro	iphone15pro	50
+iPhone 14 Pro	iphone14pro	50
+iPhone 13 Pro	iphone13pro	50
+iPhone 12 Pro	iphone12pro	50
+iPhone 11 Pro	iphone11pro	50
+iPhone 6 Plus	iphone6plus	50
+iPhone 7 Plus	iphone7plus	50
+iPhone 8 Plus	iphone8plus	50
+iPhone XS Max	iphonexsmax	50
+iPhone Duo	iphoneduo	50
+Apple Pencil Pro	applepencilpro	50
+Magic Mouse	magicmouse	50
+Magic Keyboard	magickeyboard	50
+Claude Fable 5	claudefable5	50
+iPhone 16 Plus	iphone16plus	50
+iPhone 15 Plus	iphone15plus	50
+iPhone 14 Plus	iphone14plus	50
+iPhone 13 Mini	iphone13mini	50
+iPhone 12 Mini	iphone12mini	50
+iPhone 6S Plus	iphone6splus	50
+Claude Sonnet 4	claudesonnet4	50
+Claude Sonnet 5	claudesonnet5	50
+DeepSeek-V4-Pro	deepseekv4pro	50
+Mistral Large 2	mistrallarge2	50
+Baichuan-M3-Plus	baichuanm3plus	50
+MAI-Code-1-Flash	maicode1flash	50
+DeepSeek-V4-Flash	deepseekv4flash	50
+iPhone 17 Pro Max	iphone	50
+iPhone 17 Pro Max	iphone17promax	50
+iPhone 16 Pro Max	iphone16promax	50
+iPhone 15 Pro Max	iphone15promax	50
+iPhone 14 Pro Max	iphone14promax	50
+iPhone 13 Pro Max	iphone13promax	50
+iPhone 12 Pro Max	iphone12promax	50
+iPhone 11 Pro Max	iphone11promax	50
+Claude Opus 5	claudeopus5	50
+Nano Banana 2	nanobanana2	50
+Nano Banana 3	nanobanana3	50
+DeepSeek-V4-Pro-0813	deepseekv4pro0813	50
+MiniMax-M4	minimaxm4	50
+MiniMax H3-Image	minimaxh3image	50
+MFlashKV	mflashkv	50
+Muse Wonder	musewonder	50
+Muse Ember	museember	50
+Mistral Large 4	mistrallarge4	50
+Voxtral 3	voxtral3	50
+Step 5	step5	50
+Hy4 Flash	hy4flash	50
+MAI Code 2	maicode2	50
+MAI Code 2 Flash	maicode2flash	50
+Amazon Ergo	amazonergo	50
+Inkling 2 Mini	inkling2mini	50
+HappyWan	happywan	50
+HappyWan-Prime	happywanprime	50
+command	command	48
+Ctrl	ctrl	48
+control	control	48
+option	option	48
+shift	shift	48
+Caps	caps	48
+CapsLock	capslock	48
+return	return	48
+enter	enter	48
+space	space	48
+backspace	backspace	48
+delete	delete	48
+eject	eject	48
+January	january	48
+February	february	48
+March	march	48
+April	april	48
+June	june	48
+July	july	48
+August	august	48
+September	september	48
+September	sept	48
+October	october	48
+November	november	48
+December	december	48
+Monday	monday	48
+Tuesday	tuesday	48
+Wednesday	wednesday	48
+Thursday	thursday	48
+Thursday	thurs	48
+Friday	friday	48
+Saturday	saturday	48
+Sunday	sunday	48
+Sheldon	sheldon	48
+Leonard	leonard	48
+Howard	howard	48
+Rajesh	rajesh	48
+Penny	penny	48
+Bernadette	bernadette	48
+Rachel	rachel	48
+Monica	monica	48
+Joey	joey	48
+Ross	ross	48
+Chandler	chandler	48
+Phoebe	phoebe	48
+hell	hell	48
+he'll	hell	48
+shell	shell	48
+she'll	shell	48
+well	well	48
+we'll	well	48
+shed	shed	48
+she'd	shed	48
+iPhone 18 Pro Max	iphone	48
+iPhone Duo	iphone	48
+Mac OS X	macosx	48
+Mac OS X Cheetah	macosx	48
+Mac OS X Puma	macosx	48
+Mac OS X Jaguar	macosx	48
+Mac OS X Panther	macosx	48
+Mac OS X Tiger	macosx	48
+Mac OS X Leopard	macosx	48
+Mac OS X Snow Leopard	macosx	48
+macOS Sierra	macos	48
+macOS High Sierra	macos	48
+macOS Mojave	macos	48
+macOS Catalina	macos	48
+macOS Big Sur	macos	48
+macOS Monterey	macos	48
+macOS Ventura	macos	48
+macOS Sonoma	macos	48
+macOS Sequoia	macos	48
+macOS Tahoe	macos	48
+macOS Golden Gate	macos	48
+Windows	windows	48
+Windows 95	windows	48
+Windows 98	windows	48
+Windows Me	windows	48
+Windows 2000	windows	48
+Windows XP	windows	48
+Windows XP	windowsxp	48
+Windows Vista	windows	48
+Windows 7	windows	48
+Windows 8	windows	48
+Windows 10	windows	48
+Windows 11	windows	48
+Microsoft Defender	microsoftdefender	48
+iPhone 16e	iphone16e	48
+iPhone 17e	iphone17e	48
+Mac OS X Cheetah	macosxcheetah	48
+Mac OS X Puma	macosxpuma	48
+Mac OS X Jaguar	macosxjaguar	48
+Mac OS X Panther	macosxpanther	48
+Mac OS X Tiger	macosxtiger	48
+Mac OS X Leopard	macosxleopard	48
+Mac OS X Snow Leopard	macosxsnowleopard	48
+OS X Lion	osxlion	48
+OS X Mountain Lion	osxmountainlion	48
+OS X Mavericks	osxmavericks	48
+OS X Yosemite	osxyosemite	48
+OS X El Capitan	osxelcapitan	48
+macOS Sierra	macossierra	48
+macOS High Sierra	macoshighsierra	48
+macOS Mojave	macosmojave	48
+macOS Catalina	macoscatalina	48
+macOS Big Sur	macosbigsur	48
+macOS Monterey	macosmonterey	48
+macOS Ventura	macosventura	48
+macOS Sonoma	macossonoma	48
+macOS Sequoia	macossequoia	48
+macOS Tahoe	macostahoe	48
+macOS Golden Gate	macosgoldengate	48
+Windows Me	windowsme	48
+Windows Vista	windowsvista	48
+High Sierra	highsierra	48
+Mojave	mojave	48
+Big Sur	bigsur	48
+Sequoia	sequoia	48
+TypeORM	typeorm	48
+Role-Playing Game	roleplayinggame	48
+Attack Damage Carry	attackdamagecarry	48
+Ability Power Carry	abilitypowercarry	48
+GDP per capita	gdppercapita	48
+Gross Domestic Product	grossdomesticproduct	48
+Gross Domestic Product per capita	grossdomesticproductpercapita	48
+League of Legends	leagueoflegends	48
+Laugh Out Loudly	laughoutloudly	48
+SQL Server	sqlserver	48
+Microsoft SQL Server	sqlserver	48
+Microsoft SQL Server	microsoftsqlserver	48
+Secure Shell	secureshell	48
+RFCs	rfcs	48
+IETF	ietf	48
+Internet Engineering Task Force	ietf	48
+Pro Max	promax	48
+Aeron	aeron	48
+Aeron Chair	aeronchair	48
+Netscape	netscape	48
+WeChat	wechat	48
+Dota	dota	48
+Superlist	superlist	48
+Downloadable content	downloadablecontent	48
+Quora	quora	48
+LinkedIn	linkedin	48
+Chief Operating Officer	chiefoperatingofficer	48
+iShot	ishot	48
+TapTap	taptap	48
+Hard disk drive	harddiskdrive	48
+Hybrid drive	hybriddrive	48
+Central Processing Unit	centralprocessingunit	48
+Graphics Processing Unit	graphicsprocessingunit	48
+Advanced RISC Machine	advancedriscmachine	48
+eGPU	egpu	48
+One Piece	onepiece	48
+CCTV	cctv	48
+Closed-Circuit Television	cctv	48
+China Central Television	cctv	48
+ColorOS	coloros	48
+China Central Television	chinacentraltelevision	48
+Grand Theft Auto	grandtheftauto	48
+GTA5	gta5	48
+GTA6	gta6	48
+LGBT	lgbt	48
+LGBTQ	lgbtq	48
+automated teller machine	automatedtellermachine	48
+CentOS	centos	48
+Debian	debian	48
+DataGrip	datagrip	48
+AlphaGo	alphago	48
+AlphaFold	alphafold	48
+Tesla	tesla	48
+Code Runner	coderunner	48
+AfterShokz Aeropex	aftershokzaeropex	48
+AfterShokz	aftershokz	48
+Aeropex	aeropex	48
+Xnip	xnip	48
+Workspace	workspace	48
+AdSense	adsense	48
+Authenticator	authenticator	48
+Google Ads	googleads	48
+Google AdSense	googleadsense	48
+Google Analytics	googleanalytics	48
+Google Authenticator	googleauthenticator	48
+Google Bard	googlebard	48
+Googlebot	googlebot	48
+Google Calendar	googlecalendar	48
+Google Chrome	googlechrome	48
+Google DeepMind	googledeepmind	48
+Google Docs	googledocs	48
+Google Drive	googledrive	48
+Google Earth	googleearth	48
+Google Fi	googlefi	48
+Google Fi Wireless	googlefiwireless	48
+Google Gemini	googlegemini	48
+Google Gemini Advanced	googlegeminiadvanced	48
+Google Keep	googlekeep	48
+Google Maps	googlemaps	48
+Google One	googleone	48
+Google Photos	googlephotos	48
+Google Pixel	googlepixel	48
+Google Play	googleplay	48
+Google Play Music	googleplaymusic	48
+Google TV	googletv	48
+Google Voice	googlevoice	48
+Google Workspace	googleworkspace	48
+Google NotebookLM	googlenotebooklm	48
+WYSIWYG	wysiwyg	48
+What You See Is What You Get	wysiwyg	48
+Mark Text	marktext	48
+Joplin	joplin	48
+SteamOS	steamos	48
+Steam Deck	steamdeck	48
+Steam Machine	steammachine	48
+TikTok	tiktok	48
+International Data Corporation	internationaldatacorporation	48
+Wunderlist	wunderlist	48
+VMware	vmware	48
+Flyme	flyme	48
+VMware Fusion	vmwarefusion	48
+VMware Fusion Player	vmwarefusionplayer	48
+VMware Fusion Pro	vmwarefusionpro	48
+Vanilla	vanilla	48
+Ubisoft	ubisoft	48
+Twitch	twitch	48
+Todoist	todoist	48
+TeamViewer	teamviewer	48
+Sleep Cycle	sleepcycle	48
+Sony	sony	48
+Nikon	nikon	48
+Canon	canon	48
+FujiFilm	fujifilm	48
+Panasonic	panasonic	48
+Ricoh	ricoh	48
+Casio	casio	48
+PDF Expert	pdfexpert	48
+OSCHINA	oschina	48
+Navicat	navicat	48
+Navicat Premium	navicatpremium	48
+NameSilo	namesilo	48
+Musixmatch	musixmatch	48
+G Suite	gsuite	48
+CloudXNS	cloudxns	48
+Bitwarden	bitwarden	48
+BitComet	bitcomet	48
+Bitbucket	bitbucket	48
+LyricsX	lyricsx	48
+OneDrive	onedrive	48
+Xbox	xbox	48
+Xbox One	xboxone	48
+Xbox One X	xboxonex	48
+Xbox Series	xboxseries	48
+Xbox Series S	xboxseriess	48
+Cascading Style Sheets	cascadingstylesheets	48
+IEPL	iepl	48
+International Ethernet Private Line	iepl	48
+IPLC	iplc	48
+International Private Leased Circuit	iplc	48
+IntelliJ	intellij	48
+IntelliJ IDEA	intellijidea	48
+IntelliJ IDEA Community	intellijideacommunity	48
+IntelliJ IDEA Ultimate	intellijideaultimate	48
+IDEA Community	ideacommunity	48
+IDEA Ultimate	ideaultimate	48
+Notion AI	notionai	48
+Touch Bar	touchbar	48
+IPv4	ipv4	48
+IPv6	ipv6	48
+Rick and Morty	rickandmorty	48
+uTools	utool	48
+uTools	utools	48
+AirPods	airpods	48
+AirPods Pro	airpodspro	48
+AirPods Max	airpodsmax	48
+EarPods	earpods	48
+CallKit	callkit	48
+Object Storage Service	objectstorageservice	48
+OceanBase	oceanbase	48
+YouTube Music	youtubemusic	48
+Apple Music	applemusic	48
+DeepL	deepl	48
+VMess	vmess	48
+Shadowsocks	shadowsocks	48
+iStat	istat	48
+ClashX	clashx	48
+Clash Verge	clashverge	48
+ClashX Pro	clashxpro	48
+Clash for Android	clashforandroid	48
+OpenClash	openclash	48
+passwall	passwall	48
+passwall2	passwall2	48
+qBittorrent	qbittorrent	48
+qBittorrent	qbit	48
+qBittorrent Enhanced Edition	qbee	48
+qBittorrent Enhanced Edition	qbitee	48
+qBittorrent Enhanced Edition	qbittorrentee	48
+qBittorrent Enhanced Edition	qbittorrentenhancededition	48
+YAML Ain't Markup Language	yaml	48
+TOML	toml	48
+Tom's Obvious Minimal Language	toml	48
+Hexo	hexo	48
+Hugo	hugo	48
+Epic Games	epicgames	48
+Instagram	instagram	48
+Evernote	evernote	48
+Portable Document Format	portabledocumentformat	48
+PDFs	pdfs	48
+QuickTime Player	quicktimeplayer	48
+CSDN	csdn	48
+Gitee	gitee	48
+Gitea	gitea	48
+GitBook	gitbook	48
+Gboard	gboard	48
+Access	access	48
+Background music	backgroundmusic	48
+Chief Executive Officer	chiefexecutiveofficer	48
+Chief Technology Officer	chieftechnologyofficer	48
+Django	django	48
+DBMesh	dbmesh	48
+Facebook	facebook	48
+Firefox	firefox	48
+GoLand	goland	48
+Golang	golang	48
+IQOS	iqos	48
+Intel	intel	48
+JetBrains	jetbrains	48
+Macintosh	macintosh	48
+MariaDB	mariadb	48
+Microsoft Access	access	48
+MongoDB	mongodb	48
+MyISAM	myisam	48
+InnoDB	innodb	48
+Pornhub	pornhub	48
+Postgres	postgres	48
+PyCharm	pycharm	48
+roguelike	roguelike	48
+Memcached	memcached	48
+RION	rion	48
+SegmentFault	segmentfault	48
+Structured Query Language	structuredquerylanguage	48
+Sourcetree	sourcetree	48
+Spiritfarer	spiritfarer	48
+Twitter	twitter	48
+V2EX	v2ex	48
+VS Code	vscode	48
+Vitest	vitest	48
+VuePress	vuepress	48
+VitePress	vitepress	48
+NestJS	nestjs	48
+Nuxt	nuxt	48
+Jekyll	jekyll	48
+DuckDB	duckdb	48
+Vitess	vitess	48
+SurrealDB	surrealdb	48
+CockroachDB	cockroachdb	48
+ClickHouse	clickhouse	48
+TiDB	tidb	48
+GreptimeDB	greptimedb	48
+TDengine	tdengine	48
+TiKV	tikv	48
+ShardingSphere	shardingsphere	48
+Apache ShardingSphere	apacheshardingsphere	48
+Dubbo	dubbo	48
+Apache Dubbo	apachedubbo	48
+ZooKeeper	zookeeper	48
+Apache ZooKeeper	apachezookeeper	48
+Apache Tomcat	apachetomcat	48
+Nacos	nacos	48
+Swagger	swagger	48
+Databend	databend	48
+PostHog	posthog	48
+Plausible	plausible	48
+Plausible Analytics	plausibleanalytics	48
+Strapi	strapi	48
+AppFlowy	appflowy	48
+Directus	directus	48
+FastAPI	fastapi	48
+Hono	hono	48
+Fastify	fastify	48
+Ruby on Rails	rubyonrails	48
+Symfony	symfony	48
+Beego	beego	48
+KoaJS	koajs	48
+SolidJS	solidjs	48
+Qwik	qwik	48
+DataEase	dataease	48
+Netdata	netdata	48
+TimescaleDB	timescaledb	48
+InfluxDB	influxdb	48
+nebula	nebula	48
+Gogs	gogs	48
+GitBucket	gitbucket	48
+OpenCV	opencv	48
+Keras	keras	48
+PaddleOCR	paddleocr	48
+Content Management System	contentmanagementsystem	48
+Godot	godot	48
+Godot Engine	godotengine	48
+PixiJS	pixijs	48
+TextMate	textmate	48
+Docusaurus	docusaurus	48
+Envoy	envoy	48
+TradingView	tradingview	48
+ECharts	echarts	48
+Apache ECharts	echarts	48
+Apache ECharts	apacheecharts	48
+CPython	cpython	48
+PyPI	pypi	48
+OpenJDK	openjdk	48
+OCaml	ocaml	48
+Clojure	clojure	48
+CoffeeScript	coffeescript	48
+Starlark	starlark	48
+MinIO	minio	48
+Storj	storj	48
+Wasmtime	wasmtime	48
+AssemblyScript	assemblyscript	48
+WasmEdge	wasmedge	48
+Playwright	playwright	48
+Puppeteer	puppeteer	48
+Appium	appium	48
+JMeter	jmeter	48
+Apache JMeter	apachejmeter	48
+Tauri	tauri	48
+React Native	reactnative	48
+Ionic Framework	ionicframework	48
+Apache Kafka	kafka	48
+Apache Kafka	apachekafka	48
+RabbitMQ	rabbitmq	48
+RocketMQ	rocketmq	48
+Excalidraw	excalidraw	48
+PlantUML	plantuml	48
+Meilisearch	meilisearch	48
+etcd	etcd	48
+Shadcn	shadcn	48
+Semantic UI	semanticui	48
+Nmap	nmap	48
+Ansible	ansible	48
+LevelDB	leveldb	48
+RocksDB	rocksdb	48
+webpack	webpack	48
+Turbopack	turbopack	48
+esbuild	esbuild	48
+Mongoose	mongoose	48
+Sequelize	sequelize	48
+Arduino	arduino	48
+Raspberry Pi	raspberrypi	48
+OpenTofu	opentofu	48
+Pulumi	pulumi	48
+LM Studio	lmstudio	48
+Large Language Model	largelanguagemodel	48
+ComfyUI	comfyui	48
+Cherry Studio	cherrystudio	48
+Open WebUI	openwebui	48
+OpenRouter	openrouter	48
+CUDA Toolkit	cudatoolkit	48
+WebStorm	webstorm	48
+emoji	emoji	48
+gakki	gakki	48
+iMazing	imazing	48
+ECMAScript	ecmascript	48
+jQuery	jquery	48
+JPEG	jpeg	48
+Joint Photographic Experts Group	jpeg	48
+Domain Name System	domainnamesystem	48
+RimWorld	rimworld	48
+Factorio	factorio	48
+Game Boy	gameboy	48
+Game Boy Advance	gameboyadvance	48
+Game Boy Color	gameboycolor	48
+GNU Compiler Collection	gnucompilercollection	48
+LLVM	llvm	48
+LLDB	lldb	48
+Clang	clang	48
+CMake	cmake	48
+uBlacklist	ublacklist	48
+AirTag	airtag	48
+Apple AirTag	appleairtag	48
+Apple Watch	applewatch	48
+Apple Watch SE	applewatchse	48
+Apple Watch Ultra	applewatchultra	48
+AppleCare	applecare	48
+Apple Card	applecard	48
+Apple Books	applebooks	48
+Apple Store	applestore	48
+Apple TV	appletv	48
+Apple TV 4K	appletv4k	48
+Apple Developer	appledeveloper	48
+Apple File System	applefilesystem	48
+Apple ID	appleid	48
+Apple News	applenews	48
+Apple Pay	applepay	48
+iTunes Store	itunesstore	48
+AMDgpu	amdgpu	48
+App Store	appstore	48
+AirDrop	airdrop	48
+Amazon	amazon	48
+Adobe	adobe	48
+Axure	axure	48
+Bartender	bartender	48
+Better Snap Tool	bettersnaptool	48
+Better Touch Tool	bettertouchtool	48
+Better Zip	betterzip	48
+Brackets	brackets	48
+BundleHunt	bundlehunt	48
+Byword	byword	48
+Btitish	btitish	48
+Btrfs	btrfs	48
+Caffeine	caffeine	48
+Calcbot	calcbot	48
+Calibre	calibre	48
+CarPlay	carplay	48
+CarLife	carlife	48
+HiCar	hicar	48
+Content Delivery Network	contentdeliverynetwork	48
+PCDN	pcdn	48
+Peer-to-Peer Content Delivery Network	pcdn	48
+CheatSheet	cheatsheet	48
+Chocolatey	chocolatey	48
+choco	choco	48
+WinGet	winget	48
+ChemBioDraw	chembiodraw	48
+Clean My Mac	cleanmymac	48
+Clean My Mac X	cleanmymacx	48
+CloudApp	cloudapp	48
+CloudMagic	cloudmagic	48
+CodeBox	codebox	48
+CodeKit	codekit	48
+Color Schemer	colorschemer	48
+Color Snapper	colorsnapper	48
+Control Center	controlcenter	48
+Cornerstone	cornerstone	48
+Cortana	cortana	48
+Curio	curio	48
+Current Mac Bundles	currentmacbundles	48
+Daisy Disk	daisydisk	48
+Datagraph	datagraph	48
+Day One	dayone	48
+Default Folder X	defaultfolderx	48
+Developer Preview	developerpreview	48
+DEVONthink	devonthink	48
+Disk Utility	diskutility	48
+Diumoo	diumoo	48
+Dropbox	dropbox	48
+Dropzone	dropzone	48
+Endnote	endnote	48
+Entropy	entropy	48
+EPUB	epub	48
+Eureka	eureka	48
+ExFAT	exfat	48
+Extended File Allocation Table	exfat	48
+Extended File Allocation Table	extendedfileallocationtable	48
+Fantastical	fantastical	48
+FileVault	filevault	48
+Final Cut Pro	finalcutpro	48
+Flickr	flickr	48
+Force Touch	forcetouch	48
+Forecast	forecast	48
+ForkLift	forklift	48
+Frank DeLoupe	frankdeloupe	48
+Geekbench	geekbench	48
+Gestimer	gestimer	48
+GhostNote	ghostnote	48
+GhostTile	ghosttile	48
+Gif Brewery	gifbrewery	48
+gists	gists	48
+GoagentX	goagentx	48
+Graffle	graffle	48
+Handoff	handoff	48
+Hazel	hazel	48
+HomeKit	homekit	48
+HTML	html	48
+HyperText Markup Language	html	48
+HyperText Markup Language	hypertextmarkuplanguage	48
+iA Writer	iawriter	48
+International Business Machines	internationalbusinessmachines	48
+iCloud Mail	icloudmail	48
+iCloud Drive	iclouddrive	48
+iExplorer	iexplorer	48
+iFFmpeg	iffmpeg	48
+IFTTT	ifttt	48
+iMac	imac	48
+iMessage	imessage	48
+iMore	imore	48
+Inboard	inboard	48
+Instacast	instacast	48
+Instashare	instashare	48
+Intensify	intensify	48
+internet protocol	internetprotocol	48
+iPack	ipack	48
+IPTV	iptv	48
+iStat Menus	istatmenus	48
+iTerm	iterm	48
+iTunes	itunes	48
+iTunes Connect	itunesconnect	48
+iTunes Match	itunesmatch	48
+iBook	ibook	48
+Kaleidoscope	kaleidoscope	48
+Karabiner	karabiner	48
+Keka	keka	48
+Keyboard Maestro	keyboardmaestro	48
+Keycard	keycard	48
+KeyCue	keycue	48
+LaTeXian	latexian	48
+Little Snitch	littlesnitch	48
+Live Photos	livephotos	48
+LiveReload	livereload	48
+LockScreen	lockscreen	48
+Mac App Store	macappstore	48
+Mac Rumors	macrumors	48
+MacAppDeals	macappdeals	48
+MacBook Air	macbookair	48
+MacBook Pro	macbookpro	48
+MacBook Neo	macbookneo	48
+Mac Pro	macpro	48
+MacID	macid	48
+MacTips	mactips	48
+MacUpdate Desktop	macupdatedesktop	48
+Mailbox	mailbox	48
+MAMP PRO	mamppro	48
+Manico	manico	48
+Matlab	matlab	48
+MarkMyWords	markmywords	48
+MarsEdit	marsedit	48
+Mathtype	mathtype	48
+MIPS	mips	48
+Moke	moke	48
+MoneyWiz	moneywiz	48
+Moom	moom	48
+MplayerX	mplayerx	48
+Netflix	netflix	48
+Noizio	noizio	48
+nvALT	nvalt	48
+OmmWriter	ommwriter	48
+OmniFocus	omnifocus	48
+OmniGraffle	omnigraffle	48
+OmniOutliner	omnioutliner	48
+OmniPlan	omniplan	48
+OneNote	onenote	48
+Operating System	operatingsystem	48
+PaintCode	paintcode	48
+Parallels Desktop	parallelsdesktop	48
+PayPal	paypal	48
+PhotoDesk	photodesk	48
+Picatext	picatext	48
+PingWest	pingwest	48
+Pixelmator	pixelmator	48
+Play by Play	playbyplay	48
+PlistEdit	pliplistedit	48
+PopClip	popclip	48
+PowerPack	powerpack	48
+Privoxy	privoxy	48
+Promotee	promotee	48
+Proxifier	proxifier	48
+Public Beta	publicbeta	48
+Quitter	quitter	48
+Quiver	quiver	48
+Rdio	rdio	48
+Readability	readability	48
+Readkit	readkit	48
+RescueTime	rescuetime	48
+Safari View Controller	safariviewcontroller	48
+SaneDesk	sanedesk	48
+Scrapbook	scrapbook	48
+ScreenFloat	screenfloat	48
+ScreenFlow	screenflow	48
+Scrivener	scrivener	48
+SDDM	sddm	48
+Simple Desktop Display Manager	sddm	48
+Software Development Kit	softwaredevelopmentkit	48
+Should I Sleep	shouldisleep	48
+Simplenote	simplenote	48
+Siri	siri	48
+Siri AI	siriai	48
+Slicy	slicy	48
+Snagit	snagit	48
+Sparkbox	sparkbox	48
+Sparrow	sparrow	48
+Speedtest	speedtest	48
+Spotify	spotify	48
+StackSocial	stacksocial	48
+Sublime Text	sublimetext	48
+TechWeb	techweb	48
+TestFlight	testflight	48
+Texshop	texshop	48
+Textastic	textastic	48
+TextExpander	textexpander	48
+TextWrangler	textwrangler	48
+The Unarchiver	theunarchiver	48
+Time Capsule	timecapsule	48
+TinkerTool	tinkertool	48
+Touch ID	touchid	48
+Trello	trello	48
+Tumblr	tumblr	48
+tvOS	tvos	48
+Tweetbot	tweetbot	48
+Typora	typora	48
+Uber	uber	48
+uBlock	ublock	48
+uBlock Origin	ublockorigin	48
+uBlock Origin Lite	ublockoriginlite	48
+Ulysses	ulysses	48
+Universal Serial Bus	universalserialbus	48
+Versions	versions	48
+watchOS	watchos	48
+Widget	widget	48
+WiFi Explorer	wifiexplorer	48
+WiFi Scanner	wifiscanner	48
+Window Tidy	windowtidy	48
+Windows RT	windowsrt	48
+Windows NT	windowsnt	48
+Windows Server	windowsserver	48
+Windows Mobile	windowsmobile	48
+Windows Phone	windowsphone	48
+Workflow	workflow	48
+WorkFlowy	workflowy	48
+WWDC	wwdc	48
+Apple Worldwide Developers Conference	wwdc	48
+Xmind	xmind	48
+xScope	xscope	48
+XtraFinder	xtrafinder	48
+YouTuber	youtuber	48
+ZEALER	zealer	48
+Rosetta	rosetta	48
+Face ID	faceid	48
+URLs	urls	48
+Hypertext Transfer Protocol	http	48
+Hypertext Transfer Protocol	hypertexttransferprotocol	48
+HTTPS	https	48
+Hypertext Transfer Protocol Secure	https	48
+Hypertext Transfer Protocol Secure	hypertexttransferprotocolsecure	48
+HandBrake	handbrake	48
+Logi Options	logioptions	48
+Downie	downie	48
+MindNode	mindnode	48
+Permute	permute	48
+Proxyman	proxyman	48
+TablePlus	tableplus	48
+wget	wget	48
+Blockchain	blockchain	48
+Bitcoin	bitcoin	48
+Ethereum	ethereum	48
+Monero	monero	48
+Litecoin	litecoin	48
+Aptos	aptos	48
+Dogecoin	dogecoin	48
+Ethena	ethena	48
+Worldcoin	worldcoin	48
+Bittensor	bittensor	48
+Smart Contract	smartcontract	48
+CoinGecko	coingecko	48
+CoinMarketCap	coinmarketcap	48
+CoinGlass	coinglass	48
+CoinDesk	coindesk	48
+CoinCheckup	coincheckup	48
+CoinCodex	coincodex	48
+Coinranking	coinranking	48
+DefiLlama	defillama	48
+Etherscan	etherscan	48
+BscScan	bscscan	48
+Solscan	solscan	48
+PolygonScan	polygonscan	48
+Glassnode	glassnode	48
+PANews	panews	48
+Messari	messari	48
+Chainalysis	chainalysis	48
+CryptoQuant	cryptoquant	48
+TokenInsight	tokeninsight	48
+Trust Wallet	trustwallet	48
+imToken	imtoken	48
+MakerDAO	makerdao	48
+Magic Eden	magiceden	48
+Substack	substack	48
+GameFi	gamefi	48
+MagSafe	magsafe	48
+Magic UI	magicui	48
+HDMI	hdmi	48
+High Definition Multimedia Interface	hdmi	48
+High Definition Multimedia Interface	highdefinitionmultimediainterface	48
+NSFW	nsfw	48
+Not Safe For Work	nsfw	48
+Not Suitable For Work	nsfw	48
+Not Safe For Work	notsafeforwork	48
+Not Suitable For Work	notsuitableforwork	48
+Termius	termius	48
+Jinja	jinja	48
+NetSetMan	netsetman	48
+Cinity	cinity	48
+Coordinated Universal Time	coordinateduniversaltime	48
+Greenwich Mean Time	greenwichmeantime	48
+GoDaddy	godaddy	48
+SQLAlchemy	sqlalchemy	48
+ASMR	asmr	48
+Autonomous sensory meridian response	asmr	48
+Autonomous sensory meridian response	autonomoussensorymeridianresponse	48
+iKlear	iklear	48
+Legal High	legalhigh	48
+Werkzeug	werkzeug	48
+itsdangerours	itsdangerours	48
+Mimestream	mimestream	48
+CRUD	crud	48
+Create Read Update Delete	crud	48
+RESTful	restful	48
+CLion	clion	48
+imgur	imgur	48
+Stack Overflow	stackoverflow	48
+PyWebIO	pywebio	48
+Launchpad	launchpad	48
+cosplay	cosplay	48
+Gravatar	gravatar	48
+Xshell	xshell	48
+Nokia	nokia	48
+Optical Character Recognition	opticalcharacterrecognition	48
+FFmpeg	ffmpeg	48
+DMCA	dmca	48
+Digital Millennium Copyright Act	dmca	48
+Digital Millennium Copyright Act	digitalmillenniumcopyrightact	48
+Pickup Artists	pickupartists	48
+Dockerfile	dockerfile	48
+Docker Hub	dockerhub	48
+Darcula	darcula	48
+Cloudflare Pages	cloudflarepages	48
+GitHub Pages	githubpages	48
+Coding Pages	codingpages	48
+Gitee Pages	giteepages	48
+CNAME	cname	48
+macOS Server	macosserver	48
+Darwin	darwin	48
+Network Attached Storage	networkattachedstorage	48
+CommonMark	commonmark	48
+Goldmark	goldmark	48
+blackFriday	blackfriday	48
+One UI	oneui	48
+Raycast	raycast	48
+CloudFront	cloudfront	48
+rsync	rsync	48
+CocoaPods	cocoapods	48
+Oh My Zsh	ohmyzsh	48
+ProxyChains	proxychains	48
+Disqus	disqus	48
+Waline	waline	48
+Valine	valine	48
+LeanCloud	leancloud	48
+PaperMod	papermod	48
+Backblaze	backblaze	48
+WebP	webp	48
+WebM	webm	48
+CleanShot X	cleanshotx	48
+Setapp	setapp	48
+TOTP	totp	48
+Time-based One-Time Password	totp	48
+Unclutter	unclutter	48
+DuckDuckGo	duckduckgo	48
+Yandex	yandex	48
+Geralt	geralt	48
+ServerCat	servercat	48
+Zoho	zoho	48
+TinyPNG	tinypng	48
+Thanos	thanos	48
+Extensible Markup Language	extensiblemarkuplanguage	48
+XHTML	xhtml	48
+eXtensible HyperText Markup Language	xhtml	48
+eXtensible HyperText Markup Language	extensiblehypertextmarkuplanguage	48
+Baiduspider	baiduspider	48
+Bingbot	bingbot	48
+Bing	bing	48
+SogouSpider	sogouspider	48
+YoudaoBot	youdaobot	48
+GitHub Copilot X	githubcopilotx	48
+GitHub Copilot CLI	githubcopilotcli	48
+GitHub Copilot chat	githubcopilotchat	48
+iPadOS	ipados	48
+Apple Pencil	applepencil	48
+Reddit	reddit	48
+HHKB	hhkb	48
+Happy Hacking Keyboard	hhkb	48
+Happy Hacking Keyboard	happyhackingkeyboard	48
+MAPPA	mappa	48
+Search Engine Optimization	searchengineoptimization	48
+OCSP	ocsp	48
+Online Certificate Status Protocol	ocsp	48
+Online Certificate Status Protocol	onlinecertificatestatusprotocol	48
+Arthas	arthas	48
+Wordle	wordle	48
+Silicon Valley	siliconvalley	48
+Pied Piper	piedpiper	48
+Pikachu	pikachu	48
+Fastmail	fastmail	48
+WordPress	wordpress	48
+AOSP	aosp	48
+Android Open Source Project	aosp	48
+Android Open Source Project	androidopensourceproject	48
+Unity	unity	48
+MIUI	miui	48
+Shottr	shottr	48
+Turbo Boost	turboboost	48
+Turbo Boost Switcher	turboboostswitcher	48
+GDPR	gdpr	48
+General Data Protection Regulation	gdpr	48
+Netlify	netlify	48
+Mac Studio	macstudio	48
+Studio Display	studiodisplay	48
+Studio Display XDR	studiodisplayxdr	48
+Pro Display XDR	prodisplayxdr	48
+PROLED XDR Display	proledxdrdisplay	48
+Mac mini	macmini	48
+Garena	garena	48
+WonderCV	wondercv	48
+WebKit	webkit	48
+Igalia	igalia	48
+WebCore	webcore	48
+GNU General Public License	gnugeneralpubliclicense	48
+Minions	minions	48
+Rush B	rushb	48
+Rush A	rusha	48
+AK47	ak47	48
+AK74	ak74	48
+Mastercard	mastercard	48
+COVID	covid	48
+Wallpaper Engine	wallpaperengine	48
+Erlang	erlang	48
+Frequently Asked Question	frequentlyaskedquestion	48
+Panamera	panamera	48
+FaceTime	facetime	48
+FaceTime Audio	facetimeaudio	48
+LMAO	lmao	48
+Laugh My Ass Off	lmao	48
+Laugh My Ass Off	laughmyassoff	48
+Vivaldi	vivaldi	48
+Cryptomator	cryptomator	48
+what the fuck	whatthefuck	48
+ASAP	asap	48
+as soon as possible	asap	48
+PUBG	pubg	48
+PLAYERUNKNOWN'S BATTLEGROUNDS	pubg	48
+GitHub Flavored Markdown	githubflavoredmarkdown	48
+GeekNote	geeknote	48
+Graphical User Interface	graphicaluserinterface	48
+Virtual private server	virtualprivateserver	48
+BIOS	bios	48
+goroutine	goroutine	48
+goroutines	goroutines	48
+Celsius	celsius	48
+Fahrenheit	fahrenheit	48
+Mojito	mojito	48
+Niconico	niconico	48
+TickTick	ticktick	48
+CHDBits	chdbits	48
+Workers	workers	48
+Cloudflare Workers	cloudflareworkers	48
+PlayStation	playstation	48
+Visual Studio	visualstudio	48
+AVIF	avif	48
+AV1 Image File Format	avif	48
+Apple Arcade	applearcade	48
+Microsoft Visual Studio	microsoftvisualstudio	48
+Microsoft Visual Studio	visualstudio	48
+Microsoft Corporation	microsoftcorporation	48
+Microsoft Windows	microsoftwindows	48
+Microsoft Office	microsoftoffice	48
+Microsoft Word	microsoftword	48
+Microsoft Excel	microsoftexcel	48
+Microsoft Access	microsoftaccess	48
+Microsoft PowerPoint	microsoftpowerpoint	48
+Microsoft PowerPoint	powerpoint	48
+Microsoft Outlook	microsoftoutlook	48
+Microsoft OneNote	microsoftonenote	48
+Microsoft Azure	microsoftazure	48
+Microsoft Edge	microsoftedge	48
+Internet Explorer	internetexplorer	48
+Media Player	mediaplayer	48
+Windows Media Player	mediaplayer	48
+Windows Media Player	windowsmediaplayer	48
+Visual Studio Code	visualstudiocode	48
+Visual Studio Code	vscode	48
+PowerShell	powershell	48
+Skype	skype	48
+Table of Contents	tableofcontents	48
+One Dark	onedark	48
+IINA	iina	48
+GUID	guid	48
+Globally Unique Identifier	guid	48
+Globally Unique Identifier	globallyuniqueidentifier	48
+APFS	apfs	48
+Apple File System	apfs	48
+NTFS	ntfs	48
+New Technology File System	ntfs	48
+New Technology File System	newtechnologyfilesystem	48
+Microsoft NTFS	ntfs	48
+Microsoft NTFS	microsoftntfs	48
+ChromeOS	chromeos	48
+Chromebook	chromebook	48
+Ed Sheeran	edsheeran	48
+Sheeran	sheeran	48
+Cloudflare Images	cloudflareimages	48
+Cloudflare Stream	cloudflarestream	48
+Zero Trust	zerotrust	48
+Universal Actions	universalactions	48
+Airbnb	airbnb	48
+OpenCC	opencc	48
+skynet	skynet	48
+serverless	serverless	48
+Identifier	identifier	48
+NameCheap	namecheap	48
+Handover	handover	48
+Language Reactor	languagereactor	48
+Alibaba Group	alibabagroup	48
+Linus	linus	48
+PaaS	paas	48
+platform as a service	paas	48
+aPaaS	apaas	48
+application Platform as a Service	apaas	48
+WhatsApp	whatsapp	48
+Messenger	messenger	48
+Doge	doge	48
+Sport Utility Vehicle	sportutilityvehicle	48
+Unidentified Flying Object	unidentifiedflyingobject	48
+tmux	tmux	48
+abcd	abcd	48
+ABCD	abcd	48
+Starbucks	starbucks	48
+I Love You	iloveyou	48
+Adobe Photoshop	adobephotoshop	48
+Honey Select	honeyselect	48
+McCafe	mccafe	48
+Berkeley Software Distribution	berkeleysoftwaredistribution	48
+DNSPod	dnspod	48
+Bandizip	bandizip	48
+NATO	nato	48
+North Atlantic Treaty Organization	nato	48
+North Atlantic Treaty Organization	northatlantictreatyorganization	48
+MissWarmJ	misswarmj	48
+NASA	nasa	48
+National Aeronautics and Space Administration	nasa	48
+PictureView	pictureview	48
+Adult Video	adultvideo	48
+TODO	todo	48
+Microsoft To Do	microsofttodo	48
+Video CD	videocd	48
+Federal Bureau of Investigation	federalbureauofinvestigation	48
+FBI WARNING	fbiwarning	48
+CDPR	cdpr	48
+CD Projekt	cdpr	48
+CD Projekt	cdprojekt	48
+CD Projekt RED	cdprojektred	48
+National Basketball Association	nationalbasketballassociation	48
+Chinese Basketball Association	chinesebasketballassociation	48
+SpaceX	spacex	48
+Avira	avira	48
+FeHelper	fehelper	48
+Hypertext	hypertext	48
+Hypertext Preprocessor	hypertextpreprocessor	48
+duang	duang	48
+QSpace	qspace	48
+Path Finder	pathfinder	48
+Tabnine	tabnine	48
+Bonjour	bonjour	48
+ICMP	icmp	48
+Internet Control Message Protocol	icmp	48
+Internet Control Message Protocol	internetcontrolmessageprotocol	48
+Electron	electron	48
+File Transfer Protocol	filetransferprotocol	48
+SFTP	sftp	48
+SSH File Transfer Protocol	sftp	48
+SSH File Transfer Protocol	sshfiletransferprotocol	48
+uPic	upic	48
+refactor	refactor	48
+refactoring	refactoring	48
+Notepad	notepad	48
+Octocat	octocat	48
+IMAP	imap	48
+Internet Message Access Protocol	imap	48
+Internet Message Access Protocol	internetmessageaccessprotocol	48
+SMTP	smtp	48
+Simple Mail Transfer Protocol	smtp	48
+Simple Mail Transfer Protocol	simplemailtransferprotocol	48
+Waterfox	waterfox	48
+Callback	callback	48
+SSID	ssid	48
+Service Set Identifier	ssid	48
+Service Set Identifier	servicesetidentifier	48
+Time Machine	timemachine	48
+regexp	regexp	48
+FOSS	foss	48
+Free and open source software	foss	48
+Free and open source software	freeandopensourcesoftware	48
+InfoQ	infoq	48
+Software Freedom Conservancy	softwarefreedomconservancy	48
+PopCap	popcap	48
+PopCap Games	popcapgames	48
+Kotlin	kotlin	48
+PhpStorm	phpstorm	48
+Datalore	datalore	48
+DataSpell	dataspell	48
+RubyMine	rubymine	48
+AppCode	appcode	48
+Code With Me	codewithme	48
+Java Development Kit	javadevelopmentkit	48
+Java Runtime Environment	javaruntimeenvironment	48
+Java Virtual Machine	javavirtualmachine	48
+Java EE	javaee	48
+ReSharper	resharper	48
+dotPeek	dotpeek	48
+dotTrace	dottrace	48
+dotMemory	dotmemory	48
+dotCover	dotcover	48
+TeamCity	teamcity	48
+EduTools	edutools	48
+FIFO	fifo	48
+LIFO	lifo	48
+Neat Download Manager	neatdownloadmanager	48
+Maine	maine	48
+Elijah	elijah	48
+Liquid Crystal Display	liquidcrystaldisplay	48
+Liquid Glass	liquidglass	48
+OLED	oled	48
+Organic Light-Emitting Diode	oled	48
+Emotional Damage	emotionaldamage	48
+GitLab Runner	gitlabrunner	48
+DevSecOps	devsecops	48
+Apple silicon	applesilicon	48
+ADSL	adsl	48
+Asymmetric Digital Subscriber Line	adsl	48
+Asymmetric Digital Subscriber Line	asymmetricdigitalsubscriberline	48
+Internet Content Provider	internetcontentprovider	48
+iRime	irime	48
+Android application package	androidapplicationpackage	48
+Impostor Factory	impostorfactory	48
+Vampire Survivors	vampiresurvivors	48
+AppCleaner	appcleaner	48
+IQIYI	iqiyi	48
+BuhoCleaner	buhocleaner	48
+NovelAI	novelai	48
+Angular	angular	48
+rebase	rebase	48
+Motrix	motrix	48
+version control system	versioncontrolsystem	48
+cnBeta	cnbeta	48
+pull request	pullrequest	48
+merge request	mergerequest	48
+Ant Design	antdesign	48
+Disney	disney	48
+early access	earlyaccess	48
+Fedora	fedora	48
+hading	hading	48
+LeetCode	leetcode	48
+Helvetica	helvetica	48
+limon	limon	48
+Great Firewall	greatfirewall	48
+gfwlist	gfwlist	48
+GeoIP	geoip	48
+gVim	gvim	48
+Vimium	vimium	48
+Nvim	nvim	48
+Neovim	neovim	48
+MacVim	macvim	48
+VimR	vimr	48
+LunarVim	lunarvim	48
+IdeaVim	ideavim	48
+unfo	unfo	48
+timeshift	timeshift	48
+VoIP	voip	48
+Voice over Internet Protocol	voip	48
+Greasy Fork	greasyfork	48
+GalGame	galgame	48
+VoLTE	volte	48
+VoWiFi	vowifi	48
+Voice Over LTE	volte	48
+RustDesk	rustdesk	48
+Capcom	capcom	48
+Paxlovid	paxlovid	48
+datetime	datetime	48
+Hammerspoon	hammerspoon	48
+CrossOver	crossover	48
+hallelujahIM	hallelujahim	48
+Bitdefender	bitdefender	48
+ClamAV	clamav	48
+Comodo	comodo	48
+McAfee	mcafee	48
+VTuber	vtuber	48
+NVMe	nvme	48
+NGFF	ngff	48
+PCIe	pcie	48
+PCI Express	pcie	48
+PCI Express	pciexpress	48
+SATA	sata	48
+eSATA	esata	48
+mSATA	msata	48
+GPIB	gpib	48
+GPIO	gpio	48
+eSIM	esim	48
+ASCII	ascii	48
+IEEE	ieee	48
+Institute of Electrical and Electronics Engineers	ieee	48
+DjVu	djvu	48
+LaTeX	latex	48
+Ethernet	ethernet	48
+SOCKS	socks	48
+PrintScreen	printscreen	48
+mRNA	mrna	48
+messenger RNA	mrna	48
+Massachusetts Institute of Technology	massachusettsinstituteoftechnology	48
+MIT License	mitlicense	48
+LGPL	lgpl	48
+GNU Lesser General Public License	lgpl	48
+GNU Lesser General Public License	gnulessergeneralpubliclicense	48
+Mozilla Firefox	mozillafirefox	48
+Android	android	48
+Android Auto	androidauto	48
+Android TV	androidtv	48
+Ubuntu	ubuntu	48
+RHEL	rhel	48
+Red Hat Enterprise Linux	rhel	48
+Red Hat Enterprise Linux	redhatenterpriselinux	48
+NixOS	nixos	48
+Nintendo	nintendo	48
+Wii U	wiiu	48
+OriginOS	originos	48
+iPod	ipod	48
+HomeView	homeview	48
+Apple HomeView	applehomeview	48
+HomePod	homepod	48
+HomePod mini	homepodmini	48
+United Kingdom	unitedkingdom	48
+DirectX	directx	48
+Kinect	kinect	48
+Simplified Chinese	simplifiedchinese	48
+Traditional Chinese	traditionalchinese	48
+United States	unitedstates	48
+United States Dollar	unitedstatesdollar	48
+Music Television	musictelevision	48
+MitM	mitm	48
+man-in-the-middle	mitm	48
+ToDesk	todesk	48
+PreSearch	presearch	48
+Odysee	odysee	48
+ISBN	isbn	48
+International Standard Book Number	isbn	48
+International Standard Book Number	internationalstandardbooknumber	48
+ISSN	issn	48
+International Standard Serial Number	issn	48
+International Standard Serial Number	internationalstandardserialnumber	48
+Quality of Service	qualityofservice	48
+DNS over HTTPS	dnsoverhttps	48
+DNS over QUIC	dnsoverquic	48
+Hong Kong	hongkong	48
+Party Animals	partyanimals	48
+ADHD	adhd	48
+attention deficit hyperactivity disorder	adhd	48
+attention deficit hyperactivity disorder	attentiondeficithyperactivitydisorder	48
+Bulletin Board System	bulletinboardsystem	48
+chrono	chrono	48
+Widevine	widevine	48
+Valhalla	valhalla	48
+Arctic Warfare Police	arcticwarfarepolice	48
+Dnsmasq	dnsmasq	48
+Disk Operating System	diskoperatingsystem	48
+Tether	tether	48
+USDT	usdt	48
+USDC	usdc	48
+USDe	usde	48
+USDS	usds	48
+MacType	mactype	48
+Alipay	alipay	48
+WeChat Pay	wechatpay	48
+UPnP	upnp	48
+Universal Plug and Play	upnp	48
+Universal Plug and Play	universalplugandplay	48
+DDoS	ddos	48
+distributed denial-of-service attack	ddos	48
+Common Vulnerabilities and Exposures	commonvulnerabilitiesandexposures	48
+Common Weakness Enumeration	commonweaknessenumeration	48
+LibreWolf	librewolf	48
+WebRTC	webrtc	48
+Astro	astro	48
+SigmaOS	sigmaos	48
+fuckity	fuckity	48
+Funtouch OS	funtouchos	48
+Unix shell	unixshell	48
+Zaraz	zaraz	48
+Scribble Diffusion	scribblediffusion	48
+ASUS	asus	48
+Lenovo	lenovo	48
+Adios	adios	48
+IPFS	ipfs	48
+InterPlanetary File System	ipfs	48
+InterPlanetary File System	interplanetaryfilesystem	48
+Noria	noria	48
+DHCP	dhcp	48
+Dynamic Host Configuration Protocol	dhcp	48
+PPPoE	pppoe	48
+Point-to-Point Protocol over Ethernet	pppoe	48
+IPoE	ipoe	48
+Internet Protocol over Ethernet	ipoe	48
+VLAN	vlan	48
+Virtual Local Area Network	vlan	48
+WLAN	wlan	48
+Wireless LAN	wlan	48
+GPTs	gpts	48
+LaMDA	lamda	48
+Language Model for Dialogue Applications	lamda	48
+Coinbase Wallet	coinbasewallet	48
+MetaMask	metamask	48
+Discord	discord	48
+New Bing	newbing	48
+flomo	flomo	48
+HanLP	hanlp	48
+Arch Linux	archlinux	48
+AlmaLinux	almalinux	48
+Fedora CoreOS	fedoracoreos	48
+CoreOS	coreos	48
+OpenBSD	openbsd	48
+Rocky Linux	rockylinux	48
+Vultr	vultr	48
+GoFrame	goframe	48
+AppImage	appimage	48
+AutoHotkey	autohotkey	48
+hotkey	hotkey	48
+Object Relational Mapping	objectrelationalmapping	48
+mutex	mutex	48
+TIOBE	tiobe	48
+DigitalOcean	digitalocean	48
+Depay	depay	48
+Codeium	codeium	48
+OpenCat	opencat	48
+OpenWrt	openwrt	48
+Amazon Web Services	amazonwebservices	48
+Tailwind CSS	tailwindcss	48
+Fcitx	fcitx	48
+Fcitx5	fcitx5	48
+openSUSE	opensuse	48
+FOMO	fomo	48
+Fear of Missing Out	fomo	48
+bromite	bromite	48
+SpongeBob	spongebob	48
+SquarePants	squarepants	48
+SpongeBob SquarePants	spongebobsquarepants	48
+Louis Vuitton	louisvuitton	48
+FIFA	fifa	48
+MVVM	mvvm	48
+Model-View-ViewModel	mvvm	48
+USSR	ussr	48
+Union of Soviet Socialist Republics	ussr	48
+WWII	wwii	48
+World War II	wwii	48
+WWIII	wwiii	48
+World War III	wwiii	48
+pgSQL	pgsql	48
+PostgreSQL	pgsql	48
+QUIC	quic	48
+Quick UDP Internet Connections	quic	48
+SRWare Iron	srwareiron	48
+Nexitally	nexitally	48
+Strong AI	strongai	48
+Weak AI	weakai	48
+Narrow AI	narrowai	48
+Applied AI	appliedai	48
+BREAKING CHANGE	breakingchange	48
+GitHub Actions	githubactions	48
+GitHub Codespaces	githubcodespaces	48
+UUID	uuid	48
+Universally Unique Identifier	uuid	48
+Fyne	fyne	48
+Claude Mythos	claudemythos	48
+Claude Haiku	claudehaiku	48
+Cinderella	cinderella	48
+WebGPU	webgpu	48
+Mailfence	mailfence	48
+CodeWhisperer	codewhisperer	48
+espanso	espanso	48
+CAPTCHA	captcha	48
+Coinbase	coinbase	48
+Kraken	kraken	48
+Huobi	huobi	48
+Bitfinex	bitfinex	48
+KuCoin	kucoin	48
+Arbitrum	arbitrum	48
+Avalanche	avalanche	48
+Binance	binance	48
+Binance Smart Chain	binancesmartchain	48
+Aevo	aevo	48
+Bybit	bybit	48
+Bitget	bitget	48
+BitMart	bitmart	48
+Bitstamp	bitstamp	48
+Deribit	deribit	48
+Hyperliquid	hyperliquid	48
+HashKey	hashkey	48
+Pionex	pionex	48
+Polymarket	polymarket	48
+Raydium	raydium	48
+OpenSea	opensea	48
+BNB Chain	bnbchain	48
+Chainlink	chainlink	48
+Cosmos	cosmos	48
+Cardano	cardano	48
+Polkadot	polkadot	48
+Solana	solana	48
+Starknet	starknet	48
+Optimism	optimism	48
+Polygon	polygon	48
+NEAR Protocol	nearprotocol	48
+Lens Protocal	lensprotocal	48
+zkSync	zksync	48
+Arweave	arweave	48
+Filecoin	filecoin	48
+Harmony	harmony	48
+Harmony One	harmonyone	48
+DApp	dapp	48
+DApps	dapps	48
+Uniswap	uniswap	48
+SushiSwap	sushiswap	48
+PancakeSwap	pancakeswap	48
+JediSwap	jediswap	48
+Orbiter	orbiter	48
+Compound	compound	48
+Aave	aave	48
+Curve	curve	48
+Curve Finance	curvefinance	48
+dYdX	dydx	48
+Solidity	solidity	48
+Argent X	argentx	48
+Braavos	braavos	48
+Braavos Wallet	braavos	48
+OneKey	onekey	48
+Hackintosh	hackintosh	48
+DYOR	dyor	48
+Do Your Own Research	dyor	48
+Noita	noita	48
+Screen Studio	screenstudio	48
+Norah	norah	48
+Wayland	wayland	48
+Wappalyzer	wappalyzer	48
+noop	noop	48
+Kung Fu	kungfu	48
+ungoogled	ungoogled	48
+RouterOS	routeros	48
+Sumatra	sumatra	48
+Sumatra PDF	sumatrapdf	48
+sideload	sideload	48
+sideloading	sideloading	48
+librime	librime	48
+JRPG	jrpg	48
+Japanese Role-Playing Game	jrpg	48
+Kuromis	kuromis	48
+heil	heil	48
+AmyTelecom	amytelecom	48
+Patreon	patreon	48
+Anaconda	anaconda	48
+LLaMA	llama	48
+Large Language Model Meta AI	llama	48
+AIGC	aigc	48
+AI Generated Content	aigc	48
+Upscayl	upscayl	48
+Cocos Creator	cocoscreator	48
+John Wick	johnwick	48
+Node Package Manager	nodepackagemanager	48
+Apple Vision	applevision	48
+Apple Vision Pro	applevisionpro	48
+a11y	a11y	48
+accessibility	a11y	48
+i18n	i18n	48
+internationalization	i18n	48
+internationalization	internationalization	48
+l10n	l10n	48
+localization	l10n	48
+g11n	g11n	48
+globalization	g11n	48
+m17n	m17n	48
+multilingualization	m17n	48
+multilingualization	multilingualization	48
+p13n	p13n	48
+personalization	p13n	48
+personalization	personalization	48
+Kubeadm	kubeadm	48
+Minikube	minikube	48
+shitwork	shitwork	48
+Loki	loki	48
+dict	dict	48
+Hughie	hughie	48
+Maeve	maeve	48
+Oppenheimer	oppenheimer	48
+UltraEdit	ultraedit	48
+GoldenDict	goldendict	48
+tokenizer	tokenizer	48
+ControlNet	controlnet	48
+CISC	cisc	48
+RISC	risc	48
+Xeon	xeon	48
+Pentium	pentium	48
+Celeron	celeron	48
+EPYC	epyc	48
+Ryzen	ryzen	48
+Athlon	athlon	48
+VHDL	vhdl	48
+Verilog	verilog	48
+keysym	keysym	48
+keysyms	keysyms	48
+PotPlayer	potplayer	48
+Protocol Buffers	protocolbuffers	48
+protobuf	protobuf	48
+beyatch	beyatch	48
+iBus	ibus	48
+ProtonMail	protonmail	48
+Elasticsearch	elasticsearch	48
+OpenSearch	opensearch	48
+Minecraft	minecraft	48
+KeyCastr	keycastr	48
+Laugh Tale	laughtale	48
+Joy Boy	joyboy	48
+RustRover	rustrover	48
+bilibili	bilibili	48
+Terraria	terraria	48
+Unihan	unihan	48
+DLsite	dlsite	48
+lemme	lemme	48
+outta	outta	48
+whatcha	whatcha	48
+Elon	elon	48
+Musk	musk	48
+Logseq	logseq	48
+Morty	morty	48
+Frundles	frundles	48
+Brotato	brotato	48
+engineman	engineman	48
+unhuman	unhuman	48
+unhumified	unhumified	48
+unhumanize	unhumanize	48
+WebCatalog	webcatalog	48
+Apple One	appleone	48
+pixiv	pixiv	48
+M4A1	m4a1	48
+WireGuard	wireguard	48
+AdGuard	adguard	48
+Altman	altman	48
+Ultraman	ultraman	48
+sider	sider	48
+Zettlr	zettlr	48
+Codium	codium	48
+CodiumAI	codiumai	48
+SaaS	saas	48
+Software as a service	saas	48
+gitignore	gitignore	48
+Alita	alita	48
+epoll	epoll	48
+kqueue	kqueue	48
+LangChain	langchain	48
+LangServe	langserve	48
+LangSmith	langsmith	48
+runc	runc	48
+containerd	containerd	48
+Melvor	melvor	48
+Melvor Idle	melvoridle	48
+systemctl	systemctl	48
+reconfig	reconfig	48
+sudo	sudo	48
+flypy	flypy	48
+traefik	traefik	48
+deepin	deepin	48
+pacman	pacman	48
+eBPF	ebpf	48
+DevOps	devops	48
+Zippo	zippo	48
+QR code	qrcode	48
+Prometheus	prometheus	48
+Grafana	grafana	48
+Mirtle	mirtle	48
+Hadoop	hadoop	48
+HBase	hbase	48
+Hive	hive	48
+Apache Hive	apachehive	48
+Flink	flink	48
+Palworld	palworld	48
+submodule	submodule	48
+submodules	submodules	48
+Writerside	writerside	48
+IMBA	imba	48
+GitButler	gitbutler	48
+WinNAS	winnas	48
+Wireshark	wireshark	48
+Theseus	theseus	48
+Laravel	laravel	48
+Chiikawa	chiikawa	48
+LibreOffice	libreoffice	48
+Asics	asics	48
+Saucony	saucony	48
+Node Version Manager	nodeversionmanager	48
+Prettier	prettier	48
+ESLint	eslint	48
+Hibernate	hibernate	48
+MyBatis	mybatis	48
+Spring Boot	springboot	48
+Spring Cloud	springcloud	48
+Element Plus	elementplus	48
+Flameshot	flameshot	48
+Flatpak	flatpak	48
+Salesforce	salesforce	48
+V8 engine	v8engine	48
+Wasm	wasm	48
+WebAssembly	webassembly	48
+Feign	feign	48
+OpenFeign	openfeign	48
+International Monetary Fund	internationalmonetaryfund	48
+Terraform	terraform	48
+systemd	systemd	48
+ASIC	asic	48
+FPGA	fpga	48
+Field-Programmable Gate Array	fpga	48
+Samsung	samsung	48
+Samsung Galaxy	samsunggalaxy	48
+VimL	viml	48
+Vimscript	vimscript	48
+kubectl	kubectl	48
+mvnd	mvnd	48
+maven	maven	48
+Fluent UI	fluentui	48
+ActiveX	activex	48
+arXiv	arxiv	48
+Gzip	gzip	48
+LexisNexis	lexisnexis	48
+phpBB	phpbb	48
+ThinkPad	thinkpad	48
+WebLogic	weblogic	48
+Yahoo	yahoo	48
+Zope	zope	48
+GameBoy	gameboy	48
+GameCube	gamecube	48
+GameFAQs	gamefaqs	48
+MSVC	msvc	48
+Microsoft Visual C++	msvc	48
+DBeaver	dbeaver	48
+AE86	ae86	48
+Floorp	floorp	48
+Costco	costco	48
+Near Field Communication	nearfieldcommunication	48
+Apple Intelligence	appleintelligence	48
+LGTM	lgtm	48
+PTAL	ptal	48
+master boot record	masterbootrecord	48
+Extensible Firmware Interface	extensiblefirmwareinterface	48
+UEFI	uefi	48
+Unified Extensible Firmware Interface	unifiedextensiblefirmwareinterface	48
+Unified Extensible Firmware Interface	uefi	48
+CMOS	cmos	48
+complementary metal-oxide-semiconductor	cmos	48
+integrated development environment	integrateddevelopmentenvironment	48
+TensorFlow	tensorflow	48
+PyTorch	pytorch	48
+OpenStreetMap	openstreetmap	48
+OsmAnd	osmand	48
+Syncthing	syncthing	48
+Heptabase	heptabase	48
+Ghostty	ghostty	48
+WezTerm	wezterm	48
+Wez's Terminal Emulator	wezterm	48
+MobaXterm	mobaxterm	48
+MobaTextEditor	mobatexteditor	48
+MobaDiff	mobadiff	48
+Tailscale	tailscale	48
+Shadowrocket	shadowrocket	48
+Quantumult	quantumult	48
+Quantumult X	quantumultx	48
+mihomo	mihomo	48
+VLESS	vless	48
+Hysteria	hysteria	48
+SagerNet	sagernet	48
+live house	livehouse	48
+DiskGenius	diskgenius	48
+ICPC	icpc	48
+International Collegiate Programming Contest	icpc	48
+International Collegiate Programming Contest	internationalcollegiateprogrammingcontest	48
+Unified Modeling Language	unifiedmodelinglanguage	48
+Omarchy	omarchy	48
+LMArena	lmarena	48
+MaxMind	maxmind	48
+PM10	pm10	48
+Nano Banana	nanobanana	48
+Zotero	zotero	48
+CP2K	cp2k	48
+VASP	vasp	48
+FTIR	ftir	48
+Slurm	slurm	48
+UnoCSS	unocss	48
+Clawdbot	clawdbot	48
+Waydroid	waydroid	48
+PKGBUILD	pkgbuild	48
+Moltbot	moltbot	48
+OpenClaw	openclaw	48
+Starlink	starlink	48
+Seedance	seedance	48
+Dependabot	dependabot	48
+KaTeX	katex	48
+MathJax	mathjax	48
+Codex CLI	codexcli	48
+IELTS	ielts	48
+TOEFL	toefl	48
+Haskell	haskell	48
+Vulkan	vulkan	48
+LINUX DO	linuxdo	48
+Capoo	capoo	48
+OAuth2	oauth2	48
+Hashsum	hashsum	48
+DISM	dism	48
+HMCL	hmcl	48
+HostUS	hostus	48
+KOOK	kook	48
+KeepassXC	keepassxc	48
+Keypirinha	keypirinha	48
+Klei	klei	48
+Koofr	koofr	48
+Kong	kong	48
+LTSC	ltsc	48
+Manjaro	manjaro	48
+mockup	mockup	48
+mockups	mockups	48
+linter	linter	48
+Nvdia	nvdia	48
+OptFine	optfine	48
+Pinterest	pinterest	48
+QWERT	qwert	48
+QuickLook	quicklook	48
+Red Hat	redhat	48
+rclone	rclone	48
+ShareX	sharex	48
+Shopify	shopify	48
+Termux	termux	48
+VirtualBox	virtualbox	48
+Oracle VirtualBox	oraclevirtualbox	48
+Xperia	xperia	48
+alacritty	alacritty	48
+admx	admx	48
+chezmoi	chezmoi	48
+foobar	foobar	48
+gist	gist	48
+HEVC	hevc	48
+keepass	keepass	48
+litemetica	litemetica	48
+pandoc	pandoc	48
+OnePlus	oneplus	48
+stabledb	stabledb	48
+synthesia	synthesia	48
+tabledb	tabledb	48
+tabliss	tabliss	48
+pypinyin	pypinyin	48
+LineageOS	lineageos	48
+referer	referer	48
+speedrun	speedrun	48
+RSSHub	rsshub	48
+Mothra	mothra	48
+Koopa	koopa	48
+Trime	trime	48
+GIPHY	giphy	48
+Feinberg	feinberg	48
+Deadpool	deadpool	48
+crDroid	crdroid	48
+OpenCode	opencode	48
+OpenCode Go	opencodego	48
+CLIProxyAPI	cliproxyapi	48
+NewAPI	newapi	48
+CC Switch	ccswitch	48
+Comate	comate	48
+CodeBuddy	codebuddy	48
+LibreChat	librechat	48
+LobeHub	lobehub	48
+Kelivo	kelivo	48
+AnythingLLM	anythingllm	48
+ChatBox	chatbox	48
+FastGPT	fastgpt	48
+SearXNG	searxng	48
+SEGGER	segger	48
+JTAG	jtag	48
+Joint Test Action Group	jtag	48
+WinMerge	winmerge	48
+Araxis Merge	araxismerge	48
+Source Insight	sourceinsight	48
+SourceMonitor	sourcemonitor	48
+WinSCP	winscp	48
+PuTTY	putty	48
+Renesas	renesas	48
+Infineon	infineon	48
+AURIX	aurix	48
+TriCore	tricore	48
+Qualcomm	qualcomm	48
+Hynix	hynix	48
+Broadcom	broadcom	48
+MediaTek	mediatek	48
+KIOXIA	kioxia	48
+Microchip	microchip	48
+Marvell	marvell	48
+Realtek	realtek	48
+GigaDevice	gigadevice	48
+Kaspersky	kaspersky	48
+Nust	nust	48
+MacPorts	macports	48
+ALGOL	algol	35
+ANTLR	antlr	35
+ActionScript	actionscript	35
+Aiken	aiken	35
+Alloy	alloy	35
+AngelScript	angelscript	35
+AppleScript	applescript	35
+ArkTS	arkts	35
+AspectJ	aspectj	35
+Assembly	assembly	35
+Asymptote	asymptote	35
+Augeas	augeas	35
+AutoIt	autoit	35
+AviSynth	avisynth	35
+BASIC	basic	35
+Ballerina	ballerina	35
+Batchfile	batchfile	35
+Befunge	befunge	35
+Berry	berry	35
+Bicep	bicep	35
+Bison	bison	35
+BitBake	bitbake	35
+BlitzBasic	blitzbasic	35
+BlitzMax	blitzmax	35
+Bluespec	bluespec	35
+Boogie	boogie	35
+Brainfuck	brainfuck	35
+BrighterScript	brighterscript	35
+Brightscript	brightscript	35
+CLIPS	clips	35
+COBOL	cobol	35
+Cadence	cadence	35
+Cairo	cairo	35
+CameLIGO	cameligo	35
+Cangjie	cangjie	35
+Carbon	carbon	35
+CartoCSS	cartocss	35
+Cedar	cedar	35
+Ceylon	ceylon	35
+Chapel	chapel	35
+Charity	charity	35
+ChucK	chuck	35
+Circom	circom	35
+Cirru	cirru	35
+Clarion	clarion	35
+Clarity	clarity	35
+Clean	clean	35
+Click	click	35
+CodeQL	codeql	35
+ColdFusion	coldfusion	35
+Compact	compact	35
+Crystal	crystal	35
+Csound	csound	35
+Curry	curry	35
+Cycript	cycript	35
+Cypher	cypher	35
+Cython	cython	35
+DTrace	dtrace	35
+Dafny	dafny	35
+Daslang	daslang	35
+DataFlex	dataflex	35
+DataWeave	dataweave	35
+DenizenScript	denizenscript	35
+Dhall	dhall	35
+Dogescript	dogescript	35
+Dylan	dylan	35
+ECLiPSe	eclipse	35
+Earthly	earthly	35
+EasyCrypt	easycrypt	35
+EdgeQL	edgeql	35
+Eiffel	eiffel	35
+Elixir	elixir	35
+Elvish	elvish	35
+EmberScript	emberscript	35
+Euphoria	euphoria	35
+FIRRTL	firrtl	35
+Factor	factor	35
+Fancy	fancy	35
+Fantom	fantom	35
+Faust	faust	35
+Fennel	fennel	35
+Filterscript	filterscript	35
+Fluent	fluent	35
+Forth	forth	35
+FreeBASIC	freebasic	35
+FreeMarker	freemarker	35
+Frege	frege	35
+Futhark	futhark	35
+GDScript	gdscript	35
+GDShader	gdshader	35
+Genie	genie	35
+Genshi	genshi	35
+Gherkin	gherkin	35
+Gleam	gleam	35
+Glyph	glyph	35
+Gnuplot	gnuplot	35
+Goose	goose	35
+Grace	grace	35
+Groovy	groovy	35
+HLASM	hlasm	35
+Harbour	harbour	35
+HiveQL	hiveql	35
+HolyC	holyc	35
+HyPhy	hyphy	35
+Idris	idris	35
+Isabelle	isabelle	35
+JFlex	jflex	35
+Janet	janet	35
+Jasmin	jasmin	35
+Jison	jison	35
+Jolie	jolie	35
+Julia	julia	35
+KFramework	kframework	35
+KakouneScript	kakounescript	35
+KerML	kerml	35
+KerboScript	kerboscript	35
+LOLCODE	lolcode	35
+LabVIEW	labview	35
+Lambdapi	lambdapi	35
+Langium	langium	35
+Lasso	lasso	35
+LigoLANG	ligolang	35
+LilyPond	lilypond	35
+Limbo	limbo	35
+Liquidsoap	liquidsoap	35
+LiveScript	livescript	35
+Lobster	lobster	35
+Logos	logos	35
+Logtalk	logtalk	35
+LookML	lookml	35
+LoomScript	loomscript	35
+M4Sugar	m4sugar	35
+MATLAB	matlab	35
+MAXScript	maxscript	35
+METAFONT	metafont	35
+Macaulay2	macaulay2	35
+Makefile	makefile	35
+Maple	maple	35
+MeTTa	metta	35
+Mercury	mercury	35
+Meson	meson	35
+MetaPost	metapost	35
+Metal	metal	35
+MiniD	minid	35
+MiniScript	miniscript	35
+MiniZinc	minizinc	35
+Mirah	mirah	35
+Modelica	modelica	35
+Monkey	monkey	35
+Moocode	moocode	35
+MoonBit	moonbit	35
+MoonScript	moonscript	35
+Motoko	motoko	35
+Myghty	myghty	35
+NMODL	nmodl	35
+NWScript	nwscript	35
+Nasal	nasal	35
+Nearley	nearley	35
+Nemerle	nemerle	35
+NetLinx	netlinx	35
+NetLogo	netlogo	35
+NewLisp	newlisp	35
+Nextflow	nextflow	35
+Nickel	nickel	35
+NumPy	numpy	35
+Nushell	nushell	35
+Oberon	oberon	35
+ObjectScript	objectscript	35
+Omgrofl	omgrofl	35
+OpenCL	opencl	35
+OpenQASM	openqasm	35
+OpenSCAD	openscad	35
+OverPy	overpy	35
+OverpassQL	overpassql	35
+Oxygene	oxygene	35
+PLSQL	plsql	35
+PLpgSQL	plpgsql	35
+Papyrus	papyrus	35
+Parrot	parrot	35
+Pascal	pascal	35
+PicoLisp	picolisp	35
+PigLatin	piglatin	35
+PogoScript	pogoscript	35
+Polar	polar	35
+Portugol	portugol	35
+PowerBuilder	powerbuilder	35
+Praat	praat	35
+Processing	processing	35
+Procfile	procfile	35
+Prolog	prolog	35
+Promela	promela	35
+Puppet	puppet	35
+PureBasic	purebasic	35
+PureScript	purescript	35
+Pyret	pyret	35
+QMake	qmake	35
+Quake	quake	35
+QuakeC	quakec	35
+QuickBASIC	quickbasic	35
+Quint	quint	35
+RAScript	rascript	35
+REALbasic	realbasic	35
+RPGLE	rpgle	35
+Racket	racket	35
+Ragel	ragel	35
+Rascal	rascal	35
+ReScript	rescript	35
+Reason	reason	35
+ReasonLIGO	reasonligo	35
+Rebol	rebol	35
+Redcode	redcode	35
+Redscript	redscript	35
+RenderScript	renderscript	35
+RobotFramework	robotframework	35
+Rouge	rouge	35
+SQLPL	sqlpl	35
+Scala	scala	35
+Scenic	scenic	35
+Scheme	scheme	35
+Scilab	scilab	35
+ShaderLab	shaderlab	35
+Shell	shell	35
+ShellSession	shellsession	35
+Sieve	sieve	35
+Singularity	singularity	35
+Skript	skript	35
+Slang	slang	35
+Slash	slash	35
+Slice	slice	35
+Smali	smali	35
+Smalltalk	smalltalk	35
+Smarty	smarty	35
+Smithy	smithy	35
+Snakemake	snakemake	35
+SourcePawn	sourcepawn	35
+Stata	stata	35
+SuperCollider	supercollider	35
+SurrealQL	surrealql	35
+SysML	sysml	35
+SystemVerilog	systemverilog	35
+Talon	talon	35
+Terra	terra	35
+Thrift	thrift	35
+Turing	turing	35
+TypeSpec	typespec	35
+Typst	typst	35
+UnrealScript	unrealscript	35
+UrWeb	urweb	35
+VBScript	vbscript	35
+Verse	verse	35
+Veryl	veryl	35
+Vyper	vyper	35
+WebIDL	webidl	35
+Whiley	whiley	35
+Wollok	wollok	35
+XProc	xproc	35
+XQuery	xquery	35
+Xmake	xmake	35
+Xonsh	xonsh	35
+Xtend	xtend	35
+ZenScript	zenscript	35
+Zephir	zephir	35
+Zimpl	zimpl	35
+lsFusion	lsfusion	35
+mcfunction	mcfunction	35
+mupad	mupad	35
+ucode	ucode	35
+xBase	xbase	35

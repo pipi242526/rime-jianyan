@@ -1,0 +1,117 @@
+{
+  "files": {
+    "ai-companies-products": {
+      "sha256": "f1953b4ce434d30fe7ac8170eb8643ceba1a048cacc91962c3443094ab4915da",
+      "url": "https://raw.githubusercontent.com/zoolapp/aime-dicts/6dc3b90e9936c6d87ea9c9297565f42c6b98f7c1/feeds/ai-companies-products.txt"
+    },
+    "ai-terms-dev-tools": {
+      "sha256": "b5015cc7ccd71cc175b6a7c86c8e0b0a44873b569af4eecf2e3594d0a696ed4c",
+      "url": "https://raw.githubusercontent.com/zoolapp/aime-dicts/6dc3b90e9936c6d87ea9c9297565f42c6b98f7c1/feeds/ai-terms-dev-tools.txt"
+    },
+    "chat": {
+      "sha256": "6ffe14dabccc31fd7d4e6348655a0ffa9a85d29f060061017c6e76dbac1cb0ed",
+      "url": "https://raw.githubusercontent.com/2ouf3i/rime-hotwords-dict/a262ba97684659a8b3b8788da83c4b9dbcd2124f/dict/t9-chat-words.txt"
+    },
+    "daily": {
+      "sha256": "4a0f0569f67413a3804b86974e80e354514322daa1cca0f5b5e74bdc7e2b258b",
+      "url": "https://raw.githubusercontent.com/2ouf3i/rime-hotwords-dict/a262ba97684659a8b3b8788da83c4b9dbcd2124f/dict/everyday-phrases.txt"
+    },
+    "duoyin": {
+      "sha256": "84f377f0ccc1a02b7853e9bbd03aa5f1a207260dc591d1ee74be1662c0720e20",
+      "url": "https://raw.githubusercontent.com/amzxyz/rime-wanxiang/5d9b3a973c8ed64465bafb2154d6dc4f919315cf/dicts/duoyin.dict.yaml"
+    },
+    "e-license": {
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+      "url": "https://raw.githubusercontent.com/rime/rime-essay/231c194e114d0cdd33cb8efb436d31faac55b8bc/LICENSE"
+    },
+    "essay": {
+      "sha256": "ac9888ed1c3f874b07b1f7e2da1097cc31ad7bfc8b06a6fdf595a62db1f8b72b",
+      "url": "https://raw.githubusercontent.com/rime/rime-essay/231c194e114d0cdd33cb8efb436d31faac55b8bc/essay.txt"
+    },
+    "frost": {
+      "sha256": "d1510996d669e303735933afbc3a81aafc501c468c9fa3cfb8767c4a9606da42",
+      "url": "https://raw.githubusercontent.com/gaboolic/rime-frost/cc4e98a43832c7ad69986d74b311767ea21211f4/cn_dicts_cell/exthot.dict.yaml"
+    },
+    "hare.zip": {
+      "sha256": "4c870ecab5c84298d924ed7e46d9277b0710da63801739f35f15fd64acc0f703",
+      "url": "https://hareime.com/downloads/hare-rime-ice-changes.zip"
+    },
+    "hotwords": {
+      "sha256": "3db17e3ca7ff315b5750175c3eefb6c2b2aa1bd354e6a57acf8c4e65bfa60fca",
+      "url": "https://github.com/2ouf3i/rime-hotwords-dict/releases/download/dict-17be16fc/hotwords.dict.yaml"
+    },
+    "hotwords_auto": {
+      "sha256": "d4ad6e77453cd547a1252118a15396424f92b32f4499501cda6e1bc43f26fcf8",
+      "url": "https://github.com/2ouf3i/rime-hotwords-dict/releases/download/dict-17be16fc/hotwords_auto.dict.yaml"
+    },
+    "ice.tar.gz": {
+      "sha256": "41e038550e3bde430b87855ea1f1c477422d6b557e7d1886e1297fc9d6168a52",
+      "url": "https://codeload.github.com/iDvel/rime-ice/tar.gz/31ab2d1b4d0b12e94ec7346d9994998c4b02ff25"
+    },
+    "internet-brands-platforms": {
+      "sha256": "b40682e6469af56983dc4173bb1407d83947502488e91cf1538c37433fa8c297",
+      "url": "https://raw.githubusercontent.com/zoolapp/aime-dicts/6dc3b90e9936c6d87ea9c9297565f42c6b98f7c1/feeds/internet-brands-platforms.txt"
+    },
+    "jichu": {
+      "sha256": "f6545706f2a108b40bafaaa26153985667794643d2654a00f68147c4c8177dcb",
+      "url": "https://raw.githubusercontent.com/amzxyz/rime-wanxiang/5d9b3a973c8ed64465bafb2154d6dc4f919315cf/dicts/jichu.dict.yaml"
+    },
+    "l-license": {
+      "sha256": "7717070c5a8c85440ff2312930bb30dd19002ab5bc235c9800042767f6f5242f",
+      "url": "https://raw.githubusercontent.com/github-linguist/linguist/ebda35ed17a8c60935e25f0a9845507b1417e479/LICENSE"
+    },
+    "languages": {
+      "sha256": "bd94f41e98cbba24ccd0aa4349fa785a908e0a00dafdca878b14ba3d14f2b0ef",
+      "url": "https://raw.githubusercontent.com/github-linguist/linguist/ebda35ed17a8c60935e25f0a9845507b1417e479/lib/linguist/languages.yml"
+    },
+    "live_cn": {
+      "sha256": "028f95be1ebfbbcb7984d5bd8db593e47b754623a35371172e46e36f2d12da27",
+      "url": "https://raw.githubusercontent.com/iDvel/rime-ice/1b6b7d8f02889df9a7fb17e6597bcb4b3835c8f9/cn_dicts/ext.dict.yaml"
+    },
+    "live_en": {
+      "sha256": "67151f461391047171c18541673f0cc2d10b52b9860e489d7ddd75a1b11354ad",
+      "url": "https://raw.githubusercontent.com/iDvel/rime-ice/1b6b7d8f02889df9a7fb17e6597bcb4b3835c8f9/en_dicts/en_ext.dict.yaml"
+    },
+    "live_mix": {
+      "sha256": "e52ffc88598eb3d4db476a10064df3e8bbb6c23bc4c3969723f3dfab45ad4089",
+      "url": "https://raw.githubusercontent.com/iDvel/rime-ice/1b6b7d8f02889df9a7fb17e6597bcb4b3835c8f9/en_dicts/cn_en.txt"
+    },
+    "mixed": {
+      "sha256": "1d8a9770bbd231317af7aeb175e5c3527d3238601a88eae65b4e9f8b72f42ed2",
+      "url": "https://raw.githubusercontent.com/amzxyz/rime-wanxiang/5d9b3a973c8ed64465bafb2154d6dc4f919315cf/dicts/mixed.dict.yaml"
+    },
+    "notice": {
+      "sha256": "babdec551ae0de7b80221c660b63b4be58bf55ebe97d46bfef9dbd69407c789a",
+      "url": "https://raw.githubusercontent.com/2ouf3i/rime-hotwords-dict/a262ba97684659a8b3b8788da83c4b9dbcd2124f/NOTICE.md"
+    },
+    "post.zip": {
+      "sha256": "814d70ebebab69d4c62fd03f5ec04e113716310fa9d04ec73c9172a639f13376",
+      "url": "https://www.post.japanpost.jp/service/search/zipcode/download/utf/zip/utf_ken_all.zip"
+    },
+    "rime_api.h": {
+      "sha256": "6eb5629162c44761e7b878f1b122f464de5c8685bd3cd5ac1e8519badc6d6424",
+      "url": "https://raw.githubusercontent.com/rime/librime/1.17.0/src/rime_api.h"
+    },
+    "squirrel.pkg": {
+      "sha256": "614746013212937623d5bbab9901e9c43d1ec937aa32307d6b6092a05e308287",
+      "url": "https://github.com/rime/squirrel/releases/download/1.1.2/Squirrel-1.1.2.pkg"
+    },
+    "w-license": {
+      "sha256": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+      "url": "https://raw.githubusercontent.com/amzxyz/rime-wanxiang/5d9b3a973c8ed64465bafb2154d6dc4f919315cf/LICENSE"
+    }
+  },
+  "refs": {
+    "aime": "6dc3b90e9936c6d87ea9c9297565f42c6b98f7c1",
+    "base": "31ab2d1b4d0b12e94ec7346d9994998c4b02ff25",
+    "builder": "dd4a62fec9b2e538e6c625ef01a88675b5320612",
+    "dict": "dict-17be16fc",
+    "essay": "231c194e114d0cdd33cb8efb436d31faac55b8bc",
+    "frost": "cc4e98a43832c7ad69986d74b311767ea21211f4",
+    "ice": "1b6b7d8f02889df9a7fb17e6597bcb4b3835c8f9",
+    "ling": "ebda35ed17a8c60935e25f0a9845507b1417e479",
+    "ninan": "a262ba97684659a8b3b8788da83c4b9dbcd2124f",
+    "post": "2026-12",
+    "wan": "5d9b3a973c8ed64465bafb2154d6dc4f919315cf"
+  }
+}

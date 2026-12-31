@@ -1,0 +1,10 @@
+# Hare statically merges librime-lua into its iOS XCFramework, so the
+# upstream rime-ice processors, translators and filters can remain enabled.
+patch:
+  melt_eng/enable_completion: false
+  cn_en/enable_completion: false
+  translator/max_sentences: 3
+  translator/sentence_cutoff_threshold: 0.10
+  # The grammar model, once the app has downloaded it: hare_grammar.yaml is
+  # written beside it then, and while it is absent this include does nothing.
+  __include: hare_grammar:/patch?

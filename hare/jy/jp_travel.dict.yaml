@@ -1,0 +1,448 @@
+# Rime dictionary
+# encoding: utf-8
+# Jianyan • GPL-3.0. See SOURCES.md and licenses/ for credits and changes.
+---
+name: jp_travel
+version: "1.2c78a39ff846"
+sort: by_weight
+use_preset_vocabulary: false
+...
+京都站前	jing du zhan qian	145
+京都车站	jing du che zhan	145
+京都站八条口	jing du zhan ba tiao kou	145
+八条东口	ba tiao dong kou	145
+京都塔	jing du ta	145
+京都塔前	jing du ta qian	145
+京都站大楼	jing du zhan da lou	145
+京都站中央口	jing du zhan zhong yang kou	145
+乌丸口	wu wan kou	90
+八条口	ba tiao kou	145
+四条站	si tiao zhan	75
+乌丸站	wu wan zhan	90
+乌丸线	wu wan xian	90
+京都市营地铁	jing du shi ying di tie	145
+京都市营巴士	jing du shi ying ba shi	145
+京都市交通局	jing du shi jiao tong ju	145
+乌丸御池站	wu wan yu chi zhan	145
+四条乌丸站	si tiao wu wan zhan	145
+乌丸五条	wu wan wu tiao	145
+乌丸今出川	wu wan jin chu chuan	145
+乌丸丸太町	wu wan wan tai ting	145
+河原町今出川	he yuan ting jin chu chuan	145
+河原町丸太町	he yuan ting wan tai ting	145
+河原町三条	he yuan ting san tiao	145
+四条河原町站	si tiao he yuan ting zhan	145
+京都河原町站	jing du he yuan ting zhan	145
+三条京阪	san tiao jing ban	145
+三条京阪站	san tiao jing ban zhan	145
+祇园四条站	qi yuan si tiao zhan	145
+祇园四条	qi yuan si tiao	145
+祇园町	qi yuan ting	145
+花见小路通	hua jian xiao lu tong	145
+祇园白川	qi yuan bai chuan	145
+八坂之塔	ba ban zhi ta	145
+八坂庚申堂	ba ban geng shen tang	145
+二年坂	er nian ban	75
+三年坂	san nian ban	75
+二宁坂	er ning ban	145
+产宁坂	chan ning ban	145
+清水道	qing shui dao	145
+清水坂	qing shui ban	145
+五条坂	wu tiao ban	75
+清水五条	qing shui wu tiao	145
+清水五条站	qing shui wu tiao zhan	145
+七条站	qi tiao zhan	75
+东福寺站	dong fu si zhan	145
+鸟羽街道	niao yu jie dao	90
+伏见稻荷	fu jian dao he	145
+伏见稻荷站	fu jian dao he zhan	145
+稻荷山	dao he shan	45
+稻荷站	dao he zhan	145
+中书岛站	zhong shu dao zhan	145
+丹波桥站	dan bo qiao zhan	145
+近铁丹波桥	jin tie dan bo qiao	145
+伏见桃山城	fu jian tao shan cheng	145
+月桂冠大仓纪念馆	yue gui guan da cang ji nian guan	145
+伏见十石舟	fu jian shi shi zhou	145
+今出川站	jin chu chuan zhan	145
+丸太町站	wan tai ting zhan	145
+国际会馆站	guo ji hui guan zhan	145
+松崎站	song qi zhan	145
+北山站	bei shan zhan	90
+北大路站	bei da lu zhan	145
+北大路巴士总站	bei da lu ba shi zong zhan	145
+鞍马口站	an ma kou zhan	145
+五条站	wu tiao zhan	45
+九条站	jiu tiao zhan	75
+十条站	shi tiao zhan	145
+竹田站	zhu tian zhan	145
+太秦天神川	tai qin tian shen chuan	145
+太秦天神川站	tai qin tian shen chuan zhan	145
+西大路御池	xi da lu yu chi	145
+西大路御池站	xi da lu yu chi zhan	145
+二条站	er tiao zhan	145
+二条城前	er tiao cheng qian	145
+二条城前站	er tiao cheng qian zhan	145
+京都市役所	jing du shi yi suo	145
+京都市役所前	jing du shi yi suo qian	145
+京都市役所前站	jing du shi yi suo qian zhan	145
+东山站	dong shan zhan	45
+蹴上站	cu shang zhan	75
+山科站	shan ke zhan	145
+御陵站	yu ling zhan	75
+椥辻站	zhi shi zhan	75
+小野站	xiao ye zhan	145
+醍醐站	ti hu zhan	145
+六地藏站	liu di zang zhan	145
+京都御苑	jing du yu yuan	145
+京都御所	jing du yu suo	145
+京都府厅	jing du fu ting	145
+京都府警	jing du fu jing	145
+京都府立植物园	jing du fu li zhi wu yuan	145
+今出川校区	jin chu chuan xiao qu	145
+京都大学吉田校区	jing du da xue ji tian xiao qu	145
+百万遍	bai wan bian	145
+出町柳	chu ting liu	145
+出町柳站	chu ting liu zhan	145
+下鸭神社	xia ya shen she	145
+上贺茂神社	shang he mao shen she	145
+鸭川三角洲	ya chuan san jiao zhou	145
+鸭川纳凉床	ya chuan na liang chuang	145
+京都鸭川	jing du ya chuan	145
+高濑川	gao lai chuan	145
+贺茂川	he mao chuan	145
+河原町通	he yuan ting tong	145
+木屋町通	mu wu ting tong	145
+先斗町	xian dou ting	145
+新京极	xin jing ji	115
+新京极商店街	xin jing ji shang dian jie	145
+寺町京极	si ting jing ji	145
+锦市场	jin shi chang	75
+锦天满宫	jin tian man gong	145
+大丸京都店	da wan jing du dian	145
+京都高岛屋	jing du gao dao wu	145
+京都伊势丹	jing du yi shi dan	145
+京都站前地下街	jing du zhan qian di xia jie	145
+京都水族馆	jing du shui zu guan	145
+京都铁道博物馆	jing du tie dao bo wu guan	145
+梅小路公园	mei xiao lu gong yuan	145
+梅小路京都西站	mei xiao lu jing du xi zhan	145
+京都国际漫画博物馆	jing du guo ji man hua bo wu guan	145
+京都国立博物馆	jing du guo li bo wu guan	145
+西院春日神社	xi yuan chun ri shen she	145
+西大路四条	xi da lu si tiao	145
+西大路五条	xi da lu wu tiao	145
+西大路三条	xi da lu san tiao	145
+四条西小路	si tiao xi xiao lu	145
+四条葛野大路	si tiao ge ye da lu	145
+四条天神川	si tiao tian shen chuan	145
+四条西洞院	si tiao xi dong yuan	145
+四条堀川	si tiao ku chuan	145
+四条大宫	si tiao da gong	145
+四条大宫站	si tiao da gong zhan	145
+大宫站	da gong zhan	75
+西京极站	xi jing ji zhan	145
+西京极运动公园	xi jing ji yun dong gong yuan	145
+桂站	gui zhan	45
+桂川站	gui chuan zhan	145
+洛西口站	luo xi kou zhan	145
+东向日站	dong xiang ri zhan	145
+西向日站	xi xiang ri zhan	145
+长冈天神站	chang gang tian shen zhan	145
+大山崎站	da shan qi zhan	145
+京都外大前	jing du wai da qian	145
+京都外大西高中	jing du wai da xi gao zhong	145
+京都外国语短期大学	jing du wai guo yu duan qi da xue	145
+京都先端科学大学	jing du xian duan ke xue da xue	145
+京都光华女子大学	jing du guang hua nv zi da xue	145
+京都产业大学	jing du chan ye da xue	145
+京都精华大学	jing du jing hua da xue	145
+京都艺术大学	jing du yi shu da xue	145
+京都女子大学	jing du nv zi da xue	145
+京都橘大学	jing du ju da xue	145
+京都府立大学	jing du fu li da xue	145
+衣笠校区	yi li xiao qu	145
+同志社女子大学	tong zhi she nv zi da xue	145
+龙谷大学	long gu da xue	145
+佛教大学	fo jiao da xue	145
+花园大学	hua yuan da xue	145
+嵯峨美术大学	cuo e mei shu da xue	145
+京都工艺纤维大学	jing du gong yi xian wei da xue	145
+京都市立艺术大学	jing du shi li yi shu da xue	145
+京都站前校区	jing du zhan qian xiao qu	145
+岚电	lan dian	45
+岚电天神川	lan dian tian shen chuan	145
+岚电天神川站	lan dian tian shen chuan zhan	145
+岚电西院站	lan dian xi yuan zhan	145
+京福电铁	jing fu dian tie	145
+岚山本线	lan shan ben xian	145
+北野线	bei ye xian	145
+西大路三条站	xi da lu san tiao zhan	145
+山之内站	shan zhi nei zhan	145
+蚕之社	can zhi she	145
+太秦广隆寺	tai qin guang long si	145
+帷子之辻	wei zi zhi shi	145
+车折神社	che zhe shen she	145
+鹿王院	lu wang yuan	145
+岚电嵯峨	lan dian cuo e	145
+岚山站	lan shan zhan	75
+阪急岚山站	ban ji lan shan zhan	145
+嵯峨岚山站	cuo e lan shan zhan	145
+岚山小火车	lan shan xiao huo che	145
+小火车嵯峨站	xiao huo che cuo e zhan	145
+小火车岚山站	xiao huo che lan shan zhan	145
+小火车龟冈站	xiao huo che gui gang zhan	145
+嵯峨野观光铁道	cuo e ye guan guang tie dao	145
+嵯峨野线	cuo e ye xian	145
+竹林小径	zhu lin xiao jing	145
+岚山竹林	lan shan zhu lin	145
+宝严院	bao yan yuan	145
+常寂光寺	chang ji guang si	145
+二尊院	er zun yuan	145
+祇王寺	qi wang si	75
+野宫神社	ye gong shen she	145
+岚山公园	lan shan gong yuan	145
+岚山猴子公园	lan shan hou zi gong yuan	145
+保津川	bao jin chuan	145
+保津川漂流	bao jin chuan piao liu	145
+桂离宫	gui li gong	145
+松尾大社	song wei da she	145
+铃虫寺	ling chong si	145
+仁和寺	ren he si	45
+等持院	deng chi yuan	145
+妙心寺	miao xin si	145
+北野天满宫	bei ye tian man gong	145
+平野神社	ping ye shen she	145
+金阁寺道	jin ge si dao	145
+金阁寺前	jin ge si qian	145
+东寺站	dong si zhan	45
+弘法市	hong fa shi	145
+西本愿寺	xi ben yuan si	145
+东本愿寺	dong ben yuan si	145
+三十三间堂	san shi san jian tang	145
+智积院	zhi ji yuan	75
+泉涌寺	quan yong si	145
+建仁寺	jian ren si	145
+知恩院	zhi en yuan	145
+圆山公园	yuan shan gong yuan	145
+青莲院	qing lian yuan	145
+京都市京瓷美术馆	jing du shi jing ci mei shu guan	145
+冈崎公园	gang qi gong yuan	145
+京都市动物园	jing du shi dong wu yuan	145
+蹴上铁道	cu shang tie dao	145
+水路阁	shui lu ge	145
+永观堂	yong guan tang	90
+哲学之道	zhe xue zhi dao	145
+银阁寺道	yin ge si dao	145
+吉田神社	ji tian shen she	145
+真如堂	zhen ru tang	145
+吉田山	ji tian shan	45
+贵船神社	gui chuan shen she	145
+鞍马寺	an ma si	75
+叡山电铁	rui shan dian tie	145
+叡山本线	rui shan ben xian	145
+大原三千院	da yuan san qian yuan	145
+岚山花灯路	lan shan hua deng lu	145
+京都五山送火	jing du wu shan song huo	145
+五山送火	wu shan song huo	145
+祇园祭	qi yuan ji	45
+山鉾巡行	shan mou xun xing	145
+宵山	xiao shan	45
+葵祭	kui ji	90
+时代祭	shi dai ji	145
+川床料理	chuan chuang liao li	145
+赏枫季	shang feng ji	75
+枫叶季	feng ye ji	145
+赏樱季	shang ying ji	145
+夜间特别参拜	ye jian te bie can bai	145
+特别拜观	te bie bai guan	145
+御朱印帐	yu zhu yin zhang	145
+绘马	hui ma	45
+神社巡礼	shen she xun li	145
+寺社巡礼	si she xun li	145
+京都一周步道	jing du yi zhou bu dao	145
+京都拉面	jing du la mian	145
+汤豆腐	tang dou fu	145
+京料理	jing liao li	75
+京野菜	jing ye cai	145
+京友禅	jing you chan	145
+西阵织	xi zhen zhi	145
+宇治桥	yu zhi qiao	45
+宇治上神社	yu zhi shang shen she	145
+京阪宇治站	jing ban yu zhi zhan	145
+宇治站	yu zhi zhan	45
+宇治川	yu zhi chuan	145
+宇治线	yu zhi xian	45
+茶道体验	cha dao ti yan	145
+天桥立站	tian qiao li zhan	145
+伊根舟屋	yi gen zhou wu	145
+海之京都	hai zhi jing du	145
+京都丹后铁道	jing du dan hou tie dao	145
+舞鹤港	wu he gang	75
+福知山站	fu zhi shan zhan	145
+美山茅草屋之乡	mei shan mao cao wu zhi xiang	145
+阪急电铁	ban ji dian tie	145
+阪急京都本线	ban ji jing du ben xian	145
+阪急岚山线	ban ji lan shan xian	145
+阪急神户线	ban ji shen hu xian	145
+阪急宝冢线	ban ji bao zhong xian	145
+阪急大阪梅田站	ban ji da ban mei tian zhan	145
+阪急梅田站	ban ji mei tian zhan	145
+大阪梅田站	da ban mei tian zhan	145
+新大阪站	xin da ban zhan	145
+大阪难波站	da ban nan bo zhan	145
+难波站	nan bo zhan	45
+南海难波站	nan hai nan bo zhan	145
+天王寺站	tian wang si zhan	145
+大阪阿部野桥站	da ban a bu ye qiao zhan	145
+京桥站	jing qiao zhan	45
+十三站	shi san zhan	75
+高槻站	gao gui zhan	145
+高槻市站	gao gui shi zhan	145
+茨木市站	ci mu shi zhan	145
+淡路站	dan lu zhan	75
+南方站	nan fang zhan	145
+太秦站	tai qin zhan	145
+圆町站	yuan ting zhan	145
+京都线	jing du xian	75
+琵琶湖线	pi pa hu xian	145
+奈良线	nai liang xian	75
+湖西线	hu xi xian	75
+关西机场线	guan xi ji chang xian	145
+大阪环状线	da ban huan zhuang xian	145
+近铁京都线	jin tie jing du xian	145
+近铁奈良线	jin tie nai liang xian	145
+京阪电车	jing ban dian che	145
+京阪本线	jing ban ben xian	145
+京阪三条站	jing ban san tiao zhan	145
+京阪京桥站	jing ban jing qiao zhan	145
+淀屋桥站	dian wu qiao zhan	145
+北滨站	bei bin zhan	145
+枚方市站	mei fang shi zhan	145
+樟叶站	zhang ye zhan	90
+叡山电车	rui shan dian che	145
+南海电铁	nan hai dian tie	145
+南海本线	nan hai ben xian	145
+机场急行	ji chang ji xing	145
+关空快速	guan kong kuai su	145
+关空特急	guan kong te ji	145
+遥号特急	yao hao te ji	145
+关西机场站	guan xi ji chang zhan	145
+关西空港站	guan xi kong gang zhan	145
+关西空港	guan xi kong gang	145
+大阪国际机场	da ban guo ji ji chang	145
+伊丹机场	yi dan ji chang	145
+神户机场	shen hu ji chang	145
+神户三宫站	shen hu san gong zhan	145
+新神户站	xin shen hu zhan	145
+大阪港站	da ban gang zhan	145
+京都到大阪	jing du dao da ban	145
+大阪到京都	da ban dao jing du	145
+京都到东京	jing du dao dong jing	145
+大阪到东京	da ban dao dong jing	145
+大阪地铁	da ban di tie	145
+御堂筋线	yu tang jin xian	145
+谷町线	gu ting xian	145
+四桥线	si qiao xian	45
+千日前线	qian ri qian xian	145
+堺筋线	jie jin xian	145
+长堀鹤见绿地线	chang ku he jian lv di xian	145
+今里筋线	jin li jin xian	145
+梅田站	mei tian zhan	75
+东梅田站	dong mei tian zhan	145
+西梅田站	xi mei tian zhan	145
+梅田蓝天大厦	mei tian lan tian da sha	145
+梅田地下街	mei tian di xia jie	145
+梅田空中庭园	mei tian kong zhong ting yuan	145
+心斋桥站	xin zhai qiao zhan	145
+心斋桥筋	xin zhai qiao jin	145
+戎桥	rong qiao	45
+格力高广告牌	ge li gao guang gao pai	145
+大阪日本桥	da ban ri ben qiao	145
+日本桥站	ri ben qiao zhan	145
+难波八阪神社	nan bo ba ban shen she	145
+美国村	mei guo cun	145
+新世界商店街	xin shi jie shang dian jie	145
+天王寺公园	tian wang si gong yuan	145
+阿倍野展望台	a bei ye zhan wang tai	145
+大阪城天守阁	da ban cheng tian shou ge	145
+大阪历史博物馆	da ban li shi bo wu guan	145
+中之岛	zhong zhi dao	45
+大阪天满宫	da ban tian man gong	145
+天神桥筋商店街	tian shen qiao jin shang dian jie	145
+环球影城站	huan qiu ying cheng zhan	145
+海游馆	hai you guan	145
+天保山摩天轮	tian bao shan mo tian lun	145
+大阪湾区	da ban wan qu	145
+大阪万博纪念公园	da ban wan bo ji nian gong yuan	145
+太阳之塔	tai yang zhi ta	145
+神户港塔	shen hu gang ta	145
+北野异人馆	bei ye yi ren guan	145
+南京町	nan jing ting	145
+摩耶山	mo ye shan	145
+姬路站	ji lu zhan	90
+明石海峡大桥	ming shi hai xia da qiao	145
+近铁奈良站	jin tie nai liang zhan	145
+奈良站	nai liang zhan	75
+若草山	ruo cao shan	90
+奈良小鹿	nai liang xiao lu	145
+大津站	da jin zhan	75
+近江八幡	jin jiang ba fan	145
+琵琶湖大桥	pi pa hu da qiao	145
+和歌山站	he ge shan zhan	75
+白滨温泉	bai bin wen quan	145
+熊野古道	xiong ye gu dao	145
+东京站八重洲口	dong jing zhan ba chong zhou kou	145
+丸之内口	wan zhi nei kou	145
+新宿西口	xin su xi kou	145
+涩谷十字路口	se gu shi zi lu kou	145
+原宿站	yuan su zhan	45
+表参道站	biao can dao zhan	145
+代代木公园	dai dai mu gong yuan	145
+浅草站	qian cao zhan	75
+雷门	lei men	145
+东京天空树	dong jing tian kong shu	145
+六本木之丘	liu ben mu zhi qiu	145
+秋叶原站	qiu ye yuan zhan	145
+银座站	yin zuo zhan	145
+有乐町站	you le ting zhan	145
+舞滨站	wu bin zhan	145
+台场海滨公园	tai chang hai bin gong yuan	145
+丰洲市场	feng zhou shi chang	145
+中央总武线	zhong yang zong wu xian	145
+京滨东北线	jing bin dong bei xian	145
+京成本线	jing cheng ben xian	145
+成田特快	cheng tian te kuai	145
+羽田国际机场	yu tian guo ji ji chang	145
+东京单轨电车	dong jing dan gui dian che	145
+横滨站	heng bin zhan	145
+横滨中华街	heng bin zhong hua jie	145
+镰仓站	lian cang zhan	145
+镰仓高校前	lian cang gao xiao qian	145
+江之电	jiang zhi dian	145
+箱根汤本站	xiang gen tang ben zhan	145
+河口湖站	he kou hu zhan	145
+富士河口湖	fu shi he kou hu	145
+富士急乐园	fu shi ji le yuan	145
+中部国际机场	zhong bu guo ji ji chang	145
+金泽站	jin ze zhan	45
+飞驒高山	fei tuo gao shan	145
+广岛站	guang dao zhan	75
+广岛和平纪念公园	guang dao he ping ji nian gong yuan	145
+宫岛口站	gong dao kou zhan	145
+太宰府天满宫	tai zai fu tian man gong	145
+小仓站	xiao cang zhan	145
+由布院	you bu yuan	75
+别府温泉	bie fu wen quan	145
+熊本站	xiong ben zhan	75
+冲绳美丽海水族馆	chong sheng mei li hai shui zu guan	145
+函馆山	han guan shan	145
+旭川站	xu chuan zhan	45
+仙台站	xian tai zhan	145
+仙台机场	xian tai ji chang	145
+秋保大瀑布	qiu bao da pu bu	145
+秋保温泉乡	qiu bao wen quan xiang	145
+秋保大泷	qiu bao da long	145
+磊磊峡	lei lei xia	145
+松岛海岸	song dao hai an	145
+藏王温泉	zang wang wen quan	145
