@@ -4,7 +4,7 @@ patch:
   melt_eng/enable_completion: false
   cn_en/enable_completion: false
   translator/max_sentences: 3
-  translator/sentence_cutoff_threshold: 0.10
+  translator/sentence_cutoff_threshold: 0.20
   # The grammar model, once the app has downloaded it: hare_grammar.yaml is
   # written beside it then, and while it is absent this include does nothing.
   __include: hare_grammar:/patch?
@@ -29,3 +29,13 @@ patch:
     - abbrev/^([jqx])iong$/$1og/
     - abbrev/^(g|k|h|zh|ch|sh)uang$/$1uag/
     - abbrev/^(g|k|h|ch|sh)uang$/$1ung/
+
+  # Full pinyin only. Keep the model name and learning database under app control.
+  grammar/collocation_max_length: 6
+  grammar/collocation_min_length: 2
+  grammar/collocation_penalty: -22
+  grammar/non_collocation_penalty: -12
+  grammar/weak_collocation_penalty: -100
+  grammar/rear_penalty: -25
+  translator/contextual_suggestions: true
+  translator/max_homophones: 2

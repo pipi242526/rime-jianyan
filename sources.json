@@ -120,6 +120,10 @@
       "sha256": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
       "url": "https://raw.githubusercontent.com/amzxyz/rime-wanxiang/5d9b3a973c8ed64465bafb2154d6dc4f919315cf/LICENSE"
     },
+    "wanxiang-hare.gram": {
+      "sha256": "1bd3db7b8fd2dc89f8f51c391265b370da12b5aef575d60596ce5eedfce4a4bf",
+      "url": "https://hareime.com/downloads/grammar/wanxiang-hare.gram"
+    },
     "wanxiang-lts-zh-hans.gram": {
       "sha256": "f524299e34277883f36068ec2cd036bac91d16656c39f66279c91408aa0a742b",
       "url": "https://github.com/amzxyz/rime-wanxiang-data/releases/download/LTS/wanxiang-lts-zh-hans.gram"
@@ -128,7 +132,7 @@
   "refs": {
     "aime": "6dc3b90e9936c6d87ea9c9297565f42c6b98f7c1",
     "base": "31ab2d1b4d0b12e94ec7346d9994998c4b02ff25",
-    "builder": "0cd40d52f5eff7ba57f2e9ec6d0adb909647ee5a",
+    "builder": "c2a3b5286b8a974edd1e604b45320769904e48d0",
     "dict": "dict-17be16fc",
     "essay": "231c194e114d0cdd33cb8efb436d31faac55b8bc",
     "frost": "8458c692b85ceb466de7d87a6cda93c25ff28182",
