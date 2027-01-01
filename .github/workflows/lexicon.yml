@@ -71,6 +71,7 @@ jobs:
           python3 scripts/sources.py fetch
           python3 scripts/build.py
           python3 -u scripts/test.py
+          python3 -u scripts/spoken_test.py
           ALLOW_LARGE_DELTA="${{ inputs.allow_large_delta }}" python3 scripts/package.py
           cat out/CHANGELOG.md >> "$GITHUB_STEP_SUMMARY"
           tar -czf packages.tgz out build/release

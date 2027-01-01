@@ -38,6 +38,13 @@ def package():
     report = json.loads((B / "report.json").read_text())
     assert all(report["checks"]["layouts"]["learning"].values())
     assert "wanxiang" in report
+    spoken = json.loads((B / "spoken.json").read_text())
+    for label in ("current", "compat"):
+        assert spoken[label]["t9"]["short"][1] == report["phone"]["short"][0]
+        assert spoken[label]["rime_ice"]["numbers"][1] == len(
+            list(lines("tests/numbers.tsv"))
+        )
+    report["hare_chat"] = spoken
     version = os.environ.get(
         "VERSION", "v" + dt.datetime.now(dt.timezone.utc).strftime("%Y.%m.%d") + ".1"
     )
@@ -297,7 +304,7 @@ def package():
 
 紫毫完整方案另有九键简拼 {stats["chat_codes"]["initial"]:,} 码，少按一至两键或音节的补全 {len(codes) - stats["chat_codes"]["initial"]:,} 码。九键同音候选上限 3，模型由紫毫管理。
 
-本版紫毫九键和 26 键共用一张中文主词表，各自保留排序和输入规则。学习库留在设备上。九键最多生成三个整句候选。混输中的数字用拼音输入，试打 `ipvsipeizhi`、`ipvliuqingqiu`、`xiaomisuqi`。Mac 采用独立词频，提供手动安装、手动更新和 Plum 配方，无需后台任务。旧版定时任务的移除方法见 README。
+紫毫只需导入一份完整方案，九键与 26 键共用中文主表和设备内的学习库。建议在「方案 → 语法模型」选择「紫毫口语」标准版。两种布局分别调整同音候选和搭配评分。两种布局都开启上下文建议，最多生成三个整句候选。混输中的数字用拼音输入，试打 `ipvsipeizhi`、`ipvliuqingqiu`、`xiaomisuqi`。Mac 采用独立词频，提供手动安装、手动更新和 Plum 配方，无需后台任务。旧版定时任务的移除方法见 README。
 
 {detail} 结果来自 Rime 引擎回归测试，未模拟 iPhone 界面或个人学习记录。
 

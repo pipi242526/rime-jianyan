@@ -24,7 +24,14 @@ repos = dict(
     ling="github-linguist/linguist",
 )
 MODEL = "wanxiang-lts-zh-hans.gram"
+HARE_MODEL = "wanxiang-hare.gram"
 pins = {
+    # Observed HTTPS payload (not the differing digest in Hare's README).
+    # Test-only data. Never auto-accept a changed payload.
+    HARE_MODEL: (
+        "https://hareime.com/downloads/grammar/" + HARE_MODEL,
+        "1bd3db7b8fd2dc89f8f51c391265b370da12b5aef575d60596ce5eedfce4a4bf",
+    ),
     "rime117.tar.bz2": (
         "https://github.com/rime/librime/releases/download/1.17.0/rime-33e7814-macOS-universal.tar.bz2",
         "11d8dc663c6ec06d5ccb6111ba664a9e7b631b703ac6acd07cffbac664021850",

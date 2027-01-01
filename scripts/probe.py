@@ -6,19 +6,26 @@ from sources import C, MODEL, pins
 import hashlib
 
 
-def stage(name="phone", grammar=False, reference=False, deployer=deploy):
+def stage(
+    name="phone",
+    grammar=False,
+    reference=False,
+    deployer=deploy,
+    model_file=MODEL,
+    source=H,
+):
     d = B / name
     if d.exists():
         shutil.rmtree(d)
-    shutil.copytree(H, d)
+    shutil.copytree(source, d)
     if grammar:
-        model = C / MODEL
+        model = C / model_file
         with model.open("rb") as f:
-            assert hashlib.file_digest(f, "sha256").hexdigest() == pins[MODEL][1]
-        (d / MODEL).symlink_to(model)
+            assert hashlib.file_digest(f, "sha256").hexdigest() == pins[model_file][1]
+        (d / model_file).symlink_to(model)
         write(
             d / "hare_grammar.yaml",
-            "patch:\n  grammar:\n    language: wanxiang-lts-zh-hans\n    collocation_max_length: 5\n    collocation_min_length: 2\n  translator/contextual_suggestions: true\n",
+            f"patch:\n  grammar:\n    language: {model.stem}\n    collocation_max_length: 5\n    collocation_min_length: 2\n  translator/contextual_suggestions: true\n",
         )
     if reference:
         assert grammar

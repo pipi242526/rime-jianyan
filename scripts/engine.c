@@ -15,12 +15,13 @@ int main(int argc, char **argv) {
   char id[160];
   if(!api->get_current_schema(s,id,sizeof(id)) || strcmp(argv[1],id))return 3;
   fprintf(stderr,"librime %s %s\n",api->get_version(),id);
+  int pair = argc > 2 && !strcmp(argv[2],"pair");
   char keys[240];
   while(scanf("%235s",keys)==1) {
     api->clear_composition(s);
     if(argc>2){for(char *p=keys;*p;p++)api->process_key(s,*p,0);}
     else if(!api->set_input(s,keys))return 4;
-    if(argc>2 && !strcmp(argv[2],"teach")) {
+    if(pair || (argc>2 && !strcmp(argv[2],"teach"))) {
       char word[240];
       if(scanf("%235s",word)!=1) return 5;
       // Build a new expression from ordinary candidates in a throwaway profile.
@@ -46,8 +47,13 @@ int main(int argc, char **argv) {
       int ok=commit.text && !strcmp(commit.text,word);
       api->free_commit(&commit);
       if(!ok) return 8;
-      puts("committed");
-      continue;
+      if(!pair) {
+        puts("committed");
+        continue;
+      }
+      // Type the continuation in the same session, after a verified commit.
+      if(scanf("%235s",keys)!=1) return 9;
+      for(char *p=keys;*p;p++) api->process_key(s,*p,0);
     }
     printf("%s",keys);
     RimeCandidateListIterator it;

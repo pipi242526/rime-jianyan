@@ -607,7 +607,15 @@ jy_full:
 """,
     )
     patch = H / "rime_ice.custom.yaml"
-    write(patch, correction_patch(patch.read_text()))
+    alter(
+        patch,
+        "  translator/sentence_cutoff_threshold: 0.10",
+        "  translator/sentence_cutoff_threshold: 0.20",
+    )
+    write(
+        patch,
+        correction_patch(patch.read_text()) + Path("data/full.patch.yaml").read_text(),
+    )
     counts = build_chat(lines, num)
     alter(
         H / "t9.schema.yaml",

@@ -13,11 +13,10 @@ from runtime import B, C, H, O, query
 from sources import pins
 
 
-def modern():
+def modern(root=B / "modern"):
     archive = C / "rime117.tar.bz2"
     with archive.open("rb") as src:
         assert hashlib.file_digest(src, "sha256").hexdigest() == pins[archive.name][1]
-    root = B / "modern"
     if root.exists():
         shutil.rmtree(root)
     root.mkdir()

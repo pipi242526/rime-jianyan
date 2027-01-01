@@ -1,0 +1,10 @@
+
+  # Full pinyin only. Keep the model name and learning database under app control.
+  grammar/collocation_max_length: 6
+  grammar/collocation_min_length: 2
+  grammar/collocation_penalty: -22
+  grammar/non_collocation_penalty: -12
+  grammar/weak_collocation_penalty: -100
+  grammar/rear_penalty: -25
+  translator/contextual_suggestions: true
+  translator/max_homophones: 2
