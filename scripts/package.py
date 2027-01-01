@@ -116,13 +116,7 @@ def package():
         aime_cn="AIME 智能与开发",
         tech_cn="技术与服务器",
         frost_select="白霜精选",
-        kyoto_study="京都校园",
-        jp_life="日本生活",
-        jp_travel="关西出行",
-        jp_study="大学与求职",
-        jp_cities="日本地名",
-        post="日本邮便增量",
-        themes="观光、求职与技术",
+        themes="AI、开发与效率",
         ninan_live="Ninan 口语更新",
         ninan_delta="Ninan 综合增量",
         wan_live="万象精选",
@@ -196,6 +190,14 @@ def package():
         + format(stats["mac_rows"], ",")
         + " 条，按需手动更新。"
     )
+    perf = json.loads((O / "performance.json").read_text())
+    perf_text = (
+        f"实测峰值内存：九键 {perf['t9']['typing']['peak_mib']} MiB · "
+        f"全拼 {perf['full']['typing']['peak_mib']} MiB · "
+        f"Mac {perf['mac']['typing']['peak_mib']} MiB；"
+        f"编译耗时：紫毫 {perf['t9']['compile']['seconds']}s · "
+        f"Mac {perf['mac']['compile']['seconds']}s"
+    )
     for k, v in dict(
         VERSION=version,
         COUNT=f"{len(cn):,}",
@@ -203,6 +205,7 @@ def package():
         MIX=f"{len(mixed):,}",
         EN=f"{len(en):,}",
         QA=detail,
+        PERF=perf_text,
         OTHER=js(others),
         DATA=js(files),
         READINGS=js(readings),
@@ -274,8 +277,7 @@ def package():
         "Jianyan-Mac.zip",
         {p.name: p for p in (O / "mac").glob("*")}
         | docs
-        | {"mac.py": Path("scripts/mac.py"), "README.md": O / "README.md"}
-        | {p.name: p for p in Path("scripts").glob("*.command")},
+        | {"mac.py": Path("scripts/mac.py"), "README.md": O / "README.md"},
     )
     archive(
         "Jianyan-CN.zip",
@@ -306,7 +308,7 @@ def package():
 
 紫毫完整方案另有九键简拼 {stats["chat_codes"]["initial"]:,} 码，少按一至两键或音节的补全 {len(codes) - stats["chat_codes"]["initial"]:,} 码。九键同音候选上限 3，模型由紫毫管理。
 
-紫毫只需导入一份完整方案，九键与 26 键共用中文主表和设备内的学习库。建议在「方案 → 语法模型」选择「紫毫口语」标准版。两种布局分别调整同音候选和搭配评分。两种布局都开启上下文建议，最多生成三个整句候选。混输中的数字用拼音输入，试打 `ipvsipeizhi`、`ipvliuqingqiu`、`xiaomisuqi`。Mac 采用独立词频，提供手动安装、手动更新和 Plum 配方，无需后台任务。旧版定时任务的移除方法见 README。
+紫毫只需导入一份完整方案，九键与 26 键共用中文主表和设备内的学习库。建议在「方案 → 语法模型」选择「紫毫口语」标准版。两种布局分别调整同音候选和搭配评分。两种布局都开启上下文建议，最多生成三个整句候选。混输中的数字用拼音输入，试打 `ipvsipeizhi`、`ipvliuqingqiu`、`xiaomisuqi`。Mac 采用独立词频，提供命令行、macOS 快捷指令一键更新和 Plum 配方，无需后台任务。旧版定时任务的移除方法见 README。
 
 {detail} 结果来自 Rime 引擎回归测试，未模拟 iPhone 界面或个人学习记录。
 

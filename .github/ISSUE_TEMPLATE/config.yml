@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 在线查词与分包下载
+    url: https://pipi242526.github.io/rime-jianyan/
+    about: 先确认目标词条是否已在当前稳定版扩展包中
+  - name: 数据来源与开源许可
+    url: https://github.com/pipi242526/rime-jianyan/blob/main/SOURCES.md
+    about: 查看各上游词库来源、许可与修改说明

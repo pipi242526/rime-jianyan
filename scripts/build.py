@@ -1,17 +1,13 @@
 from enhance import versions, letters, spell, CN
 from mac import correction_patch
 import collections as co
-import csv
 import hashlib
-import io
 import json
 import re
 import shutil
 import unicodedata as ud
-import zipfile
 from pathlib import Path
 
-from opencc import OpenCC
 from pypinyin import lazy_pinyin
 from runtime import B, C, H, O, base, write
 
@@ -75,93 +71,6 @@ def chinese(w):
     return re.fullmatch("[一-鿿㐀-䶿]+", w)
 
 
-def post():
-    import opencc
-
-    cc = OpenCC("t2s")
-    conv = {
-        b: a
-        for a, b in (
-            l.strip().split("\t")
-            for l in open(Path(opencc.__file__).parent / "dictionary/JPVariants.txt")
-            if "\t" in l
-        )
-        if len(b) == 1
-    }
-    mapping = str.maketrans(
-        {
-            **conv,
-            "沢": "泽",
-            "浜": "滨",
-            "広": "广",
-            "塩": "盐",
-            "駅": "站",
-            "県": "县",
-            "埼": "埼",
-            "ヶ": "之",
-            "ケ": "之",
-            "ノ": "之",
-            "ツ": "津",
-            "島": "岛",
-            "関": "关",
-            "戸": "户",
-            "阪": "阪",
-            "栃": "栃",
-            "桜": "樱",
-            "竜": "龙",
-            "郷": "乡",
-            "豊": "丰",
-            "糸": "丝",
-            "発": "发",
-            "黒": "黑",
-            "区": "区",
-            "坂": "坂",
-            "巻": "卷",
-            "栄": "荣",
-            "気": "气",
-            "対": "对",
-            "台": "台",
-            "堺": "堺",
-            "東": "东",
-            "芸": "艺",
-            "亀": "龟",
-            "緑": "绿",
-            "宮": "宫",
-            "渋": "涩",
-            "茨": "茨",
-            "沖": "冲",
-            "崎": "崎",
-            "恵": "惠",
-            "徳": "德",
-            "釧": "钏",
-            "冨": "富",
-            "泉": "泉",
-            "福": "福",
-        }
-    )
-
-    def simp(x):
-        return (
-            cc.convert(x.translate(mapping))
-            .replace("姫", "姬")
-            .replace("筿", "筱")
-            .replace("氷", "冰")
-            .replace("嶋", "岛")
-            .replace("韮", "韭")
-            .replace("騨", "驒")
-            .replace("野々", "野野")
-            .replace("脇", "胁")
-            .replace("栃木", "栃木")
-            .replace("龙之崎", "龙崎")
-        )
-
-    with zipfile.ZipFile(C / "post.zip") as z:
-        with io.TextIOWrapper(z.open("utf_ken_all.csv"), encoding="utf-8-sig") as f:
-            cities = {row[7] for row in csv.reader(f) if row[7].endswith(("区", "市"))}
-    assert len(cities) > 700
-    return sorted(set(simp(w) for w in cities))
-
-
 def lexicon(layout):
     seed = Path("data/seed")
     data = {}
@@ -175,7 +84,7 @@ def lexicon(layout):
             continue
         for w, p, n in rows(f):
             data[w] = (p, int(n), m)
-    assert len(data) >= 19000 and len(short) >= 400
+    assert len(data) >= 17000 and len(short) >= 400
     assert len({k for _, k, _ in short}) == len(short)
     taboo = set(
         l.strip()
@@ -248,9 +157,6 @@ def lexicon(layout):
     del live
     for w in Path("data/themes.txt").read_text().split():
         add(w, py(w), 135, "themes")
-    for w in post():
-        if all(sy[x] for x in w):
-            add(w, py(w), 15, "post")
     for f in ("chat", "daily"):
         for w, n, p, *_ in lines(C / f):
             add(w, p, 180, "ninan_live")
@@ -270,7 +176,7 @@ def lexicon(layout):
         if w not in known and w not in data and chinese(w) and all(sy[x] for x in w):
             add(w, py(w), 35, "ninan_delta")
     # Only trusted types of online slang, with a bounded lifetime after removal.
-    month = json.loads((C / "refs.json").read_text())["post"]
+    month = json.loads((C / "refs.json").read_text())["month"]
     current = int(month[:4]) * 12 + int(month[-2:])
     prev = (
         json.loads((C / "prior.json").read_text())

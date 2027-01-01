@@ -75,7 +75,7 @@ def resolve():
         for r in api(repos["ninan"] + "/releases?per_page=50")
         if not r["prerelease"] and re.fullmatch("dict-[a-f0-9]+", r["tag_name"])
     )
-    refs["post"] = dt.date.today().isoformat()[:7]
+    refs["month"] = dt.date.today().isoformat()[:7]
     refs["base"] = ICE
     refs["builder"] = os.getenv("GITHUB_SHA", "local")
     return refs
@@ -123,10 +123,6 @@ def fetch(refs):
         raw("live_" + name, "ice", "cn_dicts/" + name + ".dict.yaml")
     raw("live_mix", "ice", "en_dicts/cn_en.txt")
     raw("live_en", "ice", "en_dicts/en_ext.dict.yaml")
-    jobs["post.zip"] = (
-        "https://www.post.japanpost.jp/service/search/zipcode/download/utf/zip/utf_ken_all.zip",
-        None,
-    )
 
     def one(pair):
         key, (url, expected) = pair
@@ -136,11 +132,7 @@ def fetch(refs):
             target.exists()
             and (
                 expected
-                or (
-                    info.exists()
-                    and info.read_text()
-                    == url + str(refs["post"] if key == "post.zip" else "")
-                )
+                or (info.exists() and info.read_text() == url)
             )
         ):
             with tempfile.NamedTemporaryFile(dir=C, delete=False) as tmp:
@@ -190,7 +182,7 @@ def fetch(refs):
                     f"{key}: expected {expected}, got {new_sha}. Review pinned assets per README before release."
                 )
             Path(tmp.name).replace(target)
-            info.write_text(url + str(refs["post"] if key == "post.zip" else ""))
+            info.write_text(url)
         with target.open("rb") as stream:
             sha = hashlib.file_digest(stream, "sha256").hexdigest()
         if expected and sha != expected:

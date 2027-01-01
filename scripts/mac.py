@@ -520,11 +520,58 @@ def persist_self():
         put(dst, src.read_bytes())
 
 
+def fetch_version():
+    try:
+        out = subprocess.check_output(
+            [
+                "/usr/bin/curl",
+                "--proto",
+                "=https",
+                "--proto-redir",
+                "=https",
+                "-fsSL",
+                "--max-time",
+                "15",
+                "https://raw.githubusercontent.com/" + REPO + "/stable/VERSION",
+            ],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+        return out if re.fullmatch(r"v[0-9.]+", out) else ""
+    except Exception:
+        return ""
+
+
+def row_count(path):
+    if not path.is_file():
+        return 0
+    text = path.read_text(encoding="utf-8-sig")
+    body = text.split("\n...\n", 1)[1] if "\n...\n" in text else text
+    return sum(1 for l in body.splitlines() if "\t" in l and not l.startswith("#"))
+
+
+def status():
+    cur = STATE / "current"
+    backup_name = Path(cur.read_text().strip()).name if cur.is_file() else "无"
+    print(f"中文扩展 jy_cn：{row_count(ROOT / 'cn_dicts/jy_cn.dict.yaml'):,} 条")
+    print(f"英文扩展 jy_en：{row_count(ROOT / 'en_dicts/jy_en.dict.yaml'):,} 条")
+    print(f"中英混输 jy_mix：{row_count(ROOT / 'en_dicts/jy_mix.txt'):,} 条")
+    print(f"技术缩写 jy_tech：{row_count(ROOT / 'en_dicts/jy_tech.txt'):,} 条")
+    print(f"编译校验：{'正常' if compiled(ROOT) else '待部署/异常'}")
+    print(f"持久化脚本：{'已就绪' if (STATE / 'mac.py').is_file() else '未保存'}")
+    print(f"最近备份：{backup_name}")
+
+
 def main():
     os.umask(0o077)
     operation = sys.argv[1] if len(sys.argv) > 1 else "help"
-    if operation not in ("install", "check", "update", "rollback"):
-        sys.exit("mac.py install [folder] | check [folder] | update | rollback")
+    if operation not in ("install", "check", "update", "status", "rollback"):
+        sys.exit(
+            "mac.py install [folder] | check [folder] | update | status | rollback"
+        )
+    if operation == "status":
+        status()
+        return
     STATE.mkdir(parents=True, exist_ok=True)
     with (STATE / "lock").open("w") as lock, tempfile.TemporaryDirectory() as z:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -540,6 +587,7 @@ def main():
         folder = (
             Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().parent
         )
+        ver = fetch_version() if operation == "update" else ""
         files = download(tmp) if operation == "update" else verified_package(folder)
         old = snapshot(ROOT)
         d = tmp / "profile"
@@ -547,7 +595,7 @@ def main():
         integrate(d, files)
         if snapshot(d) == old and operation != "check":
             persist_self()
-            print("词库已是当前版本。")
+            print(f"词库已是最新版（{ver}）。" if ver else "词库已是最新版。")
             return
         print("正在隔离编译并验证…", flush=True)
         checkstage(d)
@@ -558,7 +606,11 @@ def main():
             raise RuntimeError("本机文件已变动，请重新运行。")
         commit(d)
         persist_self()
-        print("已部署。备份保存在", (STATE / "current").read_text())
+        backup_name = Path((STATE / "current").read_text().strip()).name
+        if ver:
+            print(f"已更新至 {ver} 并部署完成。\n备份：{backup_name}")
+        else:
+            print(f"已部署完成。\n备份：{backup_name}")
 
 
 if __name__ == "__main__":

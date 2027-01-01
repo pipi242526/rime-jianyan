@@ -1,8 +1,30 @@
 # 简言拼音 · Jianyan
 
-面向紫毫九宫格、26 键全拼和 macOS 鼠须管的雾凇扩展。中文点按优先，支持中英混合候选和独立英文词表。共享词库在 GitHub 构建，设备保留个人学习记录。
+[![Release](https://img.shields.io/github/v/release/pipi242526/rime-jianyan?label=stable&color=146355)](https://github.com/pipi242526/rime-jianyan/releases/latest)
+[![CI](https://github.com/pipi242526/rime-jianyan/actions/workflows/lexicon.yml/badge.svg)](https://github.com/pipi242526/rime-jianyan/actions/workflows/lexicon.yml)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
+[![Lookup](https://img.shields.io/badge/查词与分包-GitHub_Pages-146355)](https://pipi242526.github.io/rime-jianyan/)
 
-[查词与分包](https://pipi242526.github.io/rime-jianyan/) · [下载稳定版](https://github.com/pipi242526/rime-jianyan/releases/latest) · [更新检查](https://github.com/pipi242526/rime-jianyan/actions) · [数据来源](SOURCES.md) · [测试报告](https://github.com/pipi242526/rime-jianyan/blob/stable/tests.json)
+面向 **紫毫输入法（九键 + 26 键全拼）** 与 **macOS 鼠须管** 的雾凇拼音克制扩展。聚焦通用日常口语、高频技术与中英混输，坚持**防撞码、低内存、不碰个人数据、每次发布均经真实 Rime 引擎回归验证**。
+
+[查词与分包](https://pipi242526.github.io/rime-jianyan/) · [下载稳定版](https://github.com/pipi242526/rime-jianyan/releases/latest) · [构建状态](https://github.com/pipi242526/rime-jianyan/actions) · [数据来源](SOURCES.md) · [贡献指南](CONTRIBUTING.md) · [测试报告](https://github.com/pipi242526/rime-jianyan/blob/stable/tests.json)
+
+## 为什么做简言
+
+- **九键安全简拼与只读 `mmap` 编译词表**：五键起简拼和少键补全在构建时先经隔离 Rime 引擎试打，剔除覆盖自然组句的冲突码；独立 `jy_chat.dict.yaml` 编译为只读二进制表，不写学习库、降低冷启动与峰值内存。
+- **双布局同表共学、分参精调**：紫毫只需导入一次，九键与 26 键共用中文主表与设备内 `rime_ice` 学习库，分别调优同音候选上限与搭配惩罚，每次发版均做双布局双向学习回归。
+- **Mac 零后台增量安装器**：不修改原版雾凇词典文件，自动让本地 `user_local` / `custom_phrase` / `cn_en_local` 优先；先隔离编译通过再部署，支持命令行、`macOS 快捷指令` 一键更新、状态查询与安全回退。
+- **全公开、可复现的真引擎门禁**：CI 在 macOS 15 上运行真实 `librime 1.16 / 1.17`，校验短码零退化、`lost_first` 门禁、40 条书面语防过拟合护栏与真实内存测量。
+
+## 怎么选包
+
+| 使用场景 | 推荐方式 | 说明 |
+|---|---|---|
+| **紫毫（iPhone / iPad）** | 远程导入 `pipi242526/rime-jianyan` / `stable` / `hare` | 含完整九键与 26 键配置、安全简拼、混输与自动更新跟踪 |
+| **只想叠加纯中文词库** | 在线[自选模块下载](https://pipi242526.github.io/rime-jianyan/)或 `Jianyan-CN.zip` | 供内置雾凇使用，按需勾选模块 |
+| **macOS 鼠须管** | `Jianyan-Mac.zip` + 命令行 / 快捷指令 / Plum | 外壳隔离、独立词频、零后台常驻 |
+
+> 个人地域、校园、专业等定制词汇不纳入公共词库，请按文末「私人词库」方式仅保存在本机。
 
 ## 安装
 
@@ -74,21 +96,30 @@
 
 ### Mac
 
-适用于已部署雾凇全拼的鼠须管，使用标准用户目录和 macOS 可用的 Python 3.9 以上环境。先备份 ~/Library/Rime。解压 [Mac 包](https://github.com/pipi242526/rime-jianyan/releases/latest/download/Jianyan-Mac.zip)，保留整个文件夹。
+适用于已部署雾凇全拼的鼠须管，使用标准用户目录和 macOS 自带的 Python 3.9 以上环境。先备份 `~/Library/Rime`。解压 [Jianyan-Mac.zip](https://github.com/pipi242526/rime-jianyan/releases/latest/download/Jianyan-Mac.zip)，在终端进入解压目录执行首次安装（安装/更新时会自动将 `mac.py` 持久化到 `~/Library/Application Support/JianyanManual/mac.py`，之后即可删掉解压包）：
 
-- 双击「安装简言.command」安装下载包里的词库，支持离线安装。首次打开若被 macOS 拦截，请右键选择「打开」。安装或更新时会自动把 `mac.py` 同步到 `~/Library/Application Support/JianyanManual/mac.py`。
-- 以后双击「更新简言.command」从 stable 拉取三份数据并校验。安装器只在手动操作时运行，不注册定时任务。
-- **更简单的一键更新（macOS 快捷指令）**：打开「快捷指令」App → 新建快捷指令并命名为「更新简言」→ 添加「运行 Shell 脚本」动作（输入 `/usr/bin/python3 -B "$HOME/Library/Application Support/JianyanManual/mac.py" update`）→ 可固定到菜单栏或程序坞，点一下即可完成下载、校验、隔离编译与部署。
-- 手动更新器只下载清单和数据文件，不下载执行远程脚本。更新器自身升级时需换用新版 Mac 包。
-- 个人短语、本地混输码和 user_local 词条优先。已有拼写策略会保留。旧 Ninan、AIME 同名扩展挂载由简言接管，原词表文件保留。
-- 安装前会在临时目录编译，安装后等待鼠须管编译表与验证版一致。备份位于 ~/Library/Application Support/JianyanManual/backups。回退前会核对本地文件，发现改动时停止覆盖。
-
-也可以在解压目录内按需使用命令行。四个操作相互独立。
-
-    /usr/bin/python3 -B mac.py check
     /usr/bin/python3 -B mac.py install
-    /usr/bin/python3 -B mac.py update
-    /usr/bin/python3 -B mac.py rollback
+
+日常维护提供五个独立命令行操作（零后台驻留、不下载执行远程脚本）：
+
+    /usr/bin/python3 -B "$HOME/Library/Application Support/JianyanManual/mac.py" status
+    /usr/bin/python3 -B "$HOME/Library/Application Support/JianyanManual/mac.py" update
+    /usr/bin/python3 -B "$HOME/Library/Application Support/JianyanManual/mac.py" check
+    /usr/bin/python3 -B "$HOME/Library/Application Support/JianyanManual/mac.py" rollback
+
+#### 使用 macOS「快捷指令」一键更新（推荐）
+
+1. 打开系统自带 **「快捷指令」** App，新建并命名为 **「简言输入法更新」**。
+2. 添加 **「运行 Shell 脚本」** 动作，填入以下命令，并确保 **取消勾选「以管理员身份运行」**：
+
+    /usr/bin/python3 -B "$HOME/Library/Application Support/JianyanManual/mac.py" update
+
+3. 在下方添加 **「显示通知」** 动作，正文保持绑定 **`Shell 脚本结果`**，标题可填 `简言输入法更新`。
+4. 启动方式（macOS 26）：开启详细信息里的 **「在“聚焦”中显示」** 后按 `⌘ + Space` 输入名称即可运行；也可在菜单栏选 **「文件 → 添加到程序坞」**，或通过控制中心添加。
+
+- 更新器只下载 `stable/mac/` 清单和数据文件并校验 SHA-256，不下载执行远程脚本；更新器自身升级时需换用新版 `Jianyan-Mac.zip` 重新执行一次 `install`。
+- 个人短语、本地混输码和 `user_local` / `jy_private` 词条优先。已有拼写策略会保留。旧 Ninan、AIME 同名扩展挂载由简言接管，原词表文件保留。
+- 安装前会在临时目录隔离编译，安装后等待鼠须管编译表与验证版一致。备份位于 `~/Library/Application Support/JianyanManual/backups`。回退前会核对本地文件，发现改动时停止覆盖。
 
 **旧版迁移**　曾经运行旧版定时安装器的用户可先执行以下命令，仅卸载简言自己的后台任务，保留已安装词库和历史备份。已经移除的设备可跳过此步。
 
@@ -138,7 +169,7 @@
 - 词库按词面去重，口语、专业词和地名采用不同权重。保留原有拼音与九键快捷码，动态热词按月衰减，消失超过三个月移出动态表。经过人工筛选的固定种子保留。可在 data/exclude.txt 中逐行排除误收词条。
 - 每次构建比较最新雾凇五份中文表与紫毫底库（含口语表）。comparison.json 仅记录词面数量，data/bridge.tsv 控制手选补词。data/protected.tsv 维护聊天词的读音和最低词频。tests.json 的 checks 记录聊天、技术缩写、拼写纠错、前缀和型号的逐键结果。previous 记录上一版在同一组用例上的成绩。对照上一稳定版时，常用话和快捷码不允许原首选丢失，五千高频词和两千聊天样本分别容许至多五个和三个原首选变化。
 - 执行原生 Rime 候选回归、逐键试打、Mac 备份恢复演练、格式和压缩包检查。tests.json 中的三项数组分别表示样本数、首选命中、前八命中。prefix 表示测试串数、首选变化数、短码变化数。样本可能重叠。holdout 为另列的 100 条日常长句，stress 为 900 条组合句。混输测试使用本项目支持的词表样本，初版筛除了车牌等无关缩写。swipe 测的是字母进入九键引擎后的结果。测试没有模拟触屏、实际耗电或个人学习历史。
-- 为保持兼容性，雾凇基础方案、Hare 改动与执行脚本使用校验锁定的版本。最新雾凇扩展、Ninan、万象、白霜、AIME、Essay 和 Linguist 独立取数。日本邮便按月检查。重大上游格式、许可和引擎变化需要人工处理。仓库无活动过久时 GitHub 可能暂停排程，可手动重启。
+- 为保持兼容性，雾凇基础方案、Hare 改动与执行脚本使用校验锁定的版本。最新雾凇扩展、Ninan、万象、白霜、AIME、Essay 和 Linguist 独立取数。重大上游格式、许可和引擎变化需要人工处理。仓库无活动过久时 GitHub 可能暂停排程，可手动重启。
 - 构建要求 macOS、Python 3.12、Node.js、gh、Xcode 命令行工具。安装 requirements.txt 后依次运行 `python3 scripts/sources.py`、`python3 scripts/sources.py fetch`、`python3 scripts/build.py`、`python3 scripts/test.py`、`python3 scripts/package.py`。仅构建过程使用联网和临时编译目录。产物在 out 和 build/release，个人用户目录不会进入打包路径。
 
 ### 如何核验上游变化
@@ -162,6 +193,9 @@
 
 个人词表与快捷码放在仓库以外。紫毫可在当前方案的「自定义词库」中叠加本地词典。若已使用个人九键短语文件，先合并并检查同码，再部署。Mac 可沿用本机词典外壳挂载的私人表。公共更新不分发私人词库，changes.tsv 只列新增项，移除项仅提供数量。旧版公开历史仍然可查。
 
-## 项目边界
+## 开源协议、署名与边界
 
-基于 [雾凇拼音](https://github.com/iDvel/rime-ice) 和 [紫毫公开配置](https://hareime.com/rime-ice) 的独立项目。原始来源、许可证和修改说明见 [SOURCES.md](SOURCES.md)。不要提交个人词库、私密短语、用户数据库或账号信息。
+- **项目许可**：本仓库构建脚本、配置补丁、测试集与整合发布遵循 [GPL-3.0](LICENSE)。
+- **上游许可与署名**：各上游词库保留原始版权与许可声明（归档于 `licenses/`），完整引用、提交 SHA、下载地址及改动说明见 [SOURCES.md](SOURCES.md) 与各稳定版的 `sources.json`。二次分发时请完整保留相关署名与许可文件。
+- **非隶属声明**：本项目基于 [雾凇拼音](https://github.com/iDvel/rime-ice) 和 [紫毫公开配置](https://hareime.com/rime-ice) 独立维护，与雾凇、紫毫、万象、Ninan、AIME、白霜等上游作者无隶属或背书关系。
+- **隐私红线**：严禁向仓库、Issue 或 PR 提交个人词库、私密短语、用户数据库（`userdb`）、`installation.yaml` 或任何账号信息。详情见 [CONTRIBUTING.md](CONTRIBUTING.md)。

@@ -25,7 +25,6 @@ def batches():
         for r in lines(f)
     ]
     en = list(lines(O / "mac/jy_en.dict.yaml"))
-    jp = [r for f in sorted((O / "cn").glob("jp_*")) for r in lines(f)]
     chat = [
         r
         for f in sorted((O / "cn").glob("ninan_*.dict.yaml"))
@@ -83,7 +82,6 @@ def batches():
         "frequent": controls,
         "chat": [(w, num(p)) for w, p, _ in picked],
         "initials": abbr,
-        "jp": [(w, num(p)) for w, p, n in rng.sample(jp, 1000)],
         "tech": tech,
         "holdout": lng[:100],
         "stress": lng[100:],

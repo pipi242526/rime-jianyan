@@ -86,6 +86,7 @@ def mac_lab():
     assert order[order.index("table_translator@jy_mix") + 1] == "lua_translator@*force_gc"
     assert "comment_format:" in compiled.split("\njy_mix:\n")[1].split("db_class:")[0]
     assert "comment_format:" in compiled.split("\njy_tech:\n")[1].split("db_class:")[0]
+    assert callable(mac.status) and callable(mac.fetch_version)
     return d
 
 

@@ -8,14 +8,16 @@ a{color:#106257;font-weight:550;text-decoration-thickness:1px;text-underline-off
 .links{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
 .brand{display:flex;align-items:center;gap:16px}.stamp{width:60px;height:60px;display:grid;place-items:center;background:#105548;color:white;border-radius:16px;font:36px Georgia,serif}
 .tag{font-size:13px}.demo{background:#edf5ee;padding:12px 15px;border-radius:9px;color:#23483f;font-size:14px}.demo button{margin:3px 4px 3px 0;padding:2px 8px;font-size:14px;min-height:32px}
+.import-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0;padding:12px 14px;background:#edf5ee;border-radius:12px;font-size:14px}.import-item{display:flex;align-items:center;gap:6px}.import-item code{font-size:14px;background:white;padding:3px 7px;border-radius:6px;border:1px solid #cde0d8}.copy{min-height:30px;padding:2px 9px;font-size:13px}
 </style>
 <main>
 <header class="brand"><div class="stamp">言</div><div><div class="tag">简言拼音　／　__VERSION__</div><h1>查词与下载</h1></div></header>
 <p>__COUNT__ 条中文 · __SHORT__ 个快捷码 · __MIX__ 条中英混输 · __EN__ 条英文扩展</p>
 <div class="links"><a href="https://github.com/pipi242526/rime-jianyan#安装">安装说明</a><a href="https://github.com/pipi242526/rime-jianyan/releases/latest/download/Jianyan-Hare.zip">紫毫完整方案</a><a href="https://github.com/pipi242526/rime-jianyan/releases/latest/download/Jianyan-Mac.zip">Mac 增量包</a><a href="https://github.com/pipi242526/rime-jianyan/releases">更新记录</a><a href="https://github.com/pipi242526/rime-jianyan/actions">构建状态</a></div>
+<div class="import-bar" aria-label="紫毫远程导入参数"><b>紫毫远程导入</b><span class="import-item">仓库 <code>pipi242526/rime-jianyan</code><button class="copy" data-copy="pipi242526/rime-jianyan" type="button">复制</button></span><span class="import-item">分支 <code>stable</code><button class="copy" data-copy="stable" type="button">复制</button></span><span class="import-item">目录 <code>hare</code><button class="copy" data-copy="hare" type="button">复制</button></span></div>
 <section>
 <div class="row"><input id="q" type="search" placeholder="中文、拼音、英文或九键数字" aria-label="查词" autocomplete="off"><select id="filter" aria-label="筛选词库"><option value="">所有扩展</option></select><button id="reset">重置</button></div>
-<p class="demo">试一试　<button>749697</button><button>我不知道</button><button>GitHub仓库</button><button>京都</button></p>
+<p class="demo">试一试　<button>749697</button><button>我不知道</button><button>GitHub仓库</button><button>你在干嘛呀</button></p>
 <div id="total" aria-live="polite"></div><div id="results"></div>
 <nav class="row"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></nav>
 </section>
@@ -24,7 +26,7 @@ a{color:#106257;font-weight:550;text-decoration-thickness:1px;text-underline-off
 <div id="modules"></div>
 <div class="row"><button id="save">下载所选词库</button><button id="all">全部选中</button><button id="none">全部取消</button><small id="status"></small></div>
 </details>
-<details><summary>本版测试与数据来源</summary><p>__QA__</p><p>在 macOS 隔离环境中用真实 Rime 引擎试打。设备学习记录、模型版本可能改变候选顺序。</p><div class="links"><a href="https://github.com/pipi242526/rime-jianyan/blob/stable/tests.json">完整报告</a><a href="https://github.com/pipi242526/rime-jianyan/blob/stable/performance.json">资源测量</a><a href="https://github.com/pipi242526/rime-jianyan/blob/stable/sources.json">上游版本</a><a href="https://github.com/pipi242526/rime-jianyan/blob/main/SOURCES.md">来源与许可</a></div></details>
+<details><summary>本版测试与数据来源</summary><p>__QA__</p><p>__PERF__</p><p>在 macOS 隔离环境中用真实 Rime 引擎试打。设备学习记录、模型版本可能改变候选顺序。</p><div class="links"><a href="https://github.com/pipi242526/rime-jianyan/blob/stable/tests.json">完整报告</a><a href="https://github.com/pipi242526/rime-jianyan/blob/stable/performance.json">资源测量</a><a href="https://github.com/pipi242526/rime-jianyan/blob/stable/sources.json">上游版本</a><a href="https://github.com/pipi242526/rime-jianyan/blob/main/SOURCES.md">来源与许可</a></div></details>
 <p>中文分包对应独立九键扩展，查词不含雾凇底库。Mac 与紫毫按各自底库去重。中文触发词优先显示中文。技术缩写和前缀补全适用于 Mac 和 26 键。搜索与分包在浏览器本地完成。</p>
 </main>
 <script>
@@ -72,6 +74,7 @@ const $=id=>document.getElementById(id);
 function add(parent,tag,s){let item=document.createElement(tag);item.textContent=s;parent.append(item);return item}
 for(let [id,name] of [['mixed','中英混输'],['en','英文扩展'],['trigger','九键中文触发'],['chat','九键简拼与补全']])add($('filter'),'option',name).value=id;
 for(let e of document.querySelectorAll('.demo button'))e.onclick=()=>{$('filter').value='';$('q').value=e.textContent;search()};
+for(let e of document.querySelectorAll('.copy'))e.onclick=async()=>{try{await navigator.clipboard.writeText(e.dataset.copy);let old=e.textContent;e.textContent='已复制';setTimeout(()=>e.textContent=old,1200)}catch(_){e.textContent='手动复制'}};
 function picked(){return files.filter(f=>$(f.id).checked)}
 function update(){let list=picked();$('status').textContent='已选 '+list.length+' 个模块，共 '+list.reduce((t,f)=>t+f.count,0)+' 行';$('save').disabled=!list.length}
 for(let f of files){

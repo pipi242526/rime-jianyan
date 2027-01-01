@@ -1,0 +1,50 @@
+name: 词条 / 编码 / 回归反馈
+description: 报告错音、撞码、候选退化，或建议增删通用公开词条
+title: "[词库] "
+labels: ["dict"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **隐私提醒**：请勿粘贴个人 `userdb`、私密短语、`installation.yaml`、本地用户名路径或任何个人敏感信息。
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 发生平台
+      options:
+        - 紫毫 · 九宫格
+        - 紫毫 · 26 键全拼
+        - macOS 鼠须管
+        - 在线查词页 / 打包脚本
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 反馈类型
+      options:
+        - 错音 / 错误编码
+        - 九键撞码 / 覆盖自然组句
+        - 误收词条建议排除（data/exclude.txt）
+        - 建议新增通用公开词条
+        - 候选顺序退化 / 其他
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 简言版本
+      placeholder: 例如 v2027.01.01.9.1
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 按键序列、当前结果与预期
+      placeholder: |
+        输入按键：
+        当前首选 / 候选：
+        预期结果：
+        说明（如适用，注明公开来源）：
+    validations:
+      required: true
