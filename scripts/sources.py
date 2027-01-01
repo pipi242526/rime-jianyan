@@ -25,6 +25,7 @@ repos = dict(
 )
 MODEL = "wanxiang-lts-zh-hans.gram"
 HARE_MODEL = "wanxiang-hare.gram"
+TEST_ONLY_MODELS = {MODEL, HARE_MODEL}
 pins = {
     # Observed HTTPS payload (not the differing digest in Hare's README).
     # Test-only data. Never auto-accept a changed payload.
@@ -166,11 +167,48 @@ def fetch(refs):
                 < Path(tmp.name).stat().st_size
                 < (500000000 if key == MODEL else 105000000)
             ), key
+            with open(tmp.name, "rb") as stream:
+                new_sha = hashlib.file_digest(stream, "sha256").hexdigest()
+            if expected and new_sha != expected:
+                allow_drift = key in TEST_ONLY_MODELS and (
+                    os.getenv("GITHUB_EVENT_NAME") == "schedule"
+                    or os.getenv("ALLOW_MODEL_DRIFT") == "true"
+                )
+                Path(tmp.name).unlink(missing_ok=True)
+                if allow_drift:
+                    print(
+                        f"::warning::{key} SHA-256 drifted (expected {expected}, got {new_sha}); skipping test-only model.",
+                        flush=True,
+                    )
+                    target.unlink(missing_ok=True)
+                    info.unlink(missing_ok=True)
+                    return (
+                        key,
+                        dict(url=url, sha256=new_sha, skipped="upstream_model_drift"),
+                    )
+                raise ValueError(
+                    f"{key}: expected {expected}, got {new_sha}. Review pinned assets per README before release."
+                )
             Path(tmp.name).replace(target)
             info.write_text(url + str(refs["post"] if key == "post.zip" else ""))
         with target.open("rb") as stream:
             sha = hashlib.file_digest(stream, "sha256").hexdigest()
         if expected and sha != expected:
+            allow_drift = key in TEST_ONLY_MODELS and (
+                os.getenv("GITHUB_EVENT_NAME") == "schedule"
+                or os.getenv("ALLOW_MODEL_DRIFT") == "true"
+            )
+            if allow_drift:
+                print(
+                    f"::warning::{key} SHA-256 drifted (expected {expected}, got {sha}); skipping test-only model.",
+                    flush=True,
+                )
+                target.unlink(missing_ok=True)
+                info.unlink(missing_ok=True)
+                return (
+                    key,
+                    dict(url=url, sha256=sha, skipped="upstream_model_drift"),
+                )
             raise ValueError(
                 f"{key}: expected {expected}, got {sha}. Review pinned assets per README before release."
             )
@@ -179,6 +217,8 @@ def fetch(refs):
 
     with cf.ThreadPoolExecutor(5) as e:
         files = dict(e.map(one, jobs.items()))
+    skipped = sorted(k for k, v in files.items() if v.get("skipped"))
+    (C / "skipped_models.json").write_text(json.dumps(skipped, indent=2))
     (C / "sources.json").write_text(
         json.dumps(dict(refs=refs, files=files), indent=2, sort_keys=True)
     )

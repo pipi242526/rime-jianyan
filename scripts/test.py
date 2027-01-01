@@ -10,6 +10,7 @@ from pathlib import Path
 from mac_test import mac_lab
 from probe import stage
 from runtime import B, C, H, O, base, deploy, query, runtime, write
+from sources import MODEL
 
 from build import extend, lines, num, py
 
@@ -355,8 +356,18 @@ def run(reuse=False):
         assert result["phone"][m][1] >= result["v2"][m][1] - (
             {"frequent": 5, "chat": 3, "holdout": 2, "stress": 3, "common": 0}.get(m, 1)
         ), m
-    result["wanxiang"] = grammar_test(t9, result["phone"])
-    result["wanxiang_reference"] = grammar_test(t9, result["phone"], reference=True)
+    skipped_path = C / "skipped_models.json"
+    skipped = (
+        set(json.loads(skipped_path.read_text())) if skipped_path.exists() else set()
+    )
+    if MODEL in skipped:
+        result["wanxiang"] = {"skipped": "upstream_model_drift"}
+        result["wanxiang_reference"] = {"skipped": "upstream_model_drift"}
+    else:
+        result["wanxiang"] = grammar_test(t9, result["phone"])
+        result["wanxiang_reference"] = grammar_test(
+            t9, result["phone"], reference=True
+        )
     result["checks"] = safeguards(phone, desktop, t9, b)
     from chat_test import evaluate
 

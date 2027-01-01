@@ -39,11 +39,12 @@ def package():
     assert all(report["checks"]["layouts"]["learning"].values())
     assert "wanxiang" in report
     spoken = json.loads((B / "spoken.json").read_text())
-    for label in ("current", "compat"):
-        assert spoken[label]["t9"]["short"][1] == report["phone"]["short"][0]
-        assert spoken[label]["rime_ice"]["numbers"][1] == len(
-            list(lines("tests/numbers.tsv"))
-        )
+    if "skipped" not in spoken:
+        for label in ("current", "compat"):
+            assert spoken[label]["t9"]["short"][1] == report["phone"]["short"][0]
+            assert spoken[label]["rime_ice"]["numbers"][1] == len(
+                list(lines("tests/numbers.tsv"))
+            )
     report["hare_chat"] = spoken
     version = os.environ.get(
         "VERSION", "v" + dt.datetime.now(dt.timezone.utc).strftime("%Y.%m.%d") + ".1"
@@ -144,7 +145,8 @@ def package():
     ]
     codes = json.loads((B / "chat.json").read_text())
     assert len(codes) == sum(stats["chat_codes"].values())
-    assert report["conversation"]["lts117"]["short"] == [len(shorts)] * 3
+    if "skipped" not in report["conversation"]["lts117"]:
+        assert report["conversation"]["lts117"]["short"] == [len(shorts)] * 3
     hints = {
         "initial": "逐字首字母",
         "minus1": "少一键",

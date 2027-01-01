@@ -10,7 +10,7 @@ from pathlib import Path
 from build import lines, num, py
 from probe import stage
 from runtime import B, C, H, O, query
-from sources import pins
+from sources import MODEL, pins
 
 
 def modern(root=B / "modern"):
@@ -103,7 +103,7 @@ def samples(t9):
 def evaluate(t9, stats):
     cases = samples(t9)
     codes = json.loads((B / "chat.json").read_text())
-    assert len(codes) == len(list(lines(H / "jy_chat.txt")))
+    assert len(codes) == len(list(lines(H / "jy_chat.dict.yaml")))
     assert all(len(k) >= 5 and set(k) <= set("23456789") for k in codes)
     answers = {}
 
@@ -140,7 +140,15 @@ def evaluate(t9, stats):
     groups = cases | {
         k: t9[k] for k in ("short", "common", "chat", "holdout", "stress", "frequent")
     }
+    skipped_path = C / "skipped_models.json"
+    skipped = (
+        set(json.loads(skipped_path.read_text())) if skipped_path.exists() else set()
+    )
     for name in ("bare117", "lts117"):
+        if name == "lts117" and MODEL in skipped:
+            result[name] = {"skipped": "upstream_model_drift"}
+            result[name + "_step"] = {"skipped": "upstream_model_drift"}
+            continue
         d = stage(name, grammar=name == "lts117", deployer=compile_profile)
         schema = (d / "build/t9.schema.yaml").read_text()
         assert "max_homophones: 3" in schema
@@ -159,6 +167,8 @@ def evaluate(t9, stats):
         )
         result[name + "_step"] = stepped
     for label in ("current", "bare117", "lts117"):
+        if "skipped" in result[label]:
+            continue
         for group, minimum in {"initial": 0.43, "digit1": 0.85, "digit2": 0.74}.items():
             n, first, _ = result[label][group]
             assert n and first >= minimum * n, (label, group, first, n)

@@ -90,9 +90,24 @@ def pairs(d, schema, engine, encode):
 
 
 def run():
+    skipped_path = C / "skipped_models.json"
+    skipped = (
+        set(json.loads(skipped_path.read_text())) if skipped_path.exists() else set()
+    )
+    if HARE_MODEL in skipped:
+        write(
+            B / "spoken.json",
+            json.dumps({"skipped": "upstream_model_drift"}, indent=1),
+        )
+        return
     engine, compiler = modern(B / "spoken-engine")
     t9, _, mix = batches()
     tests = phrases()
+    formal_words = [
+        line.strip()
+        for line in Path("tests/formal.txt").read_text().splitlines()
+        if line.strip() and not line.strip().startswith("#")
+    ]
     part = samples(t9)
     result = {}
     previous = {}
@@ -132,6 +147,7 @@ def run():
                 return num(reading(w)) if nine else reading(w)
 
             g = {k: [(w, encode(w)) for w in v] for k, v in tests.items()}
+            g["formal"] = [(w, encode(w)) for w in formal_words]
             g["ambiguity"] = [(w, encode(w)) for w, _ in part["ambiguity"]]
             g["stress"] = [(w, encode(w)) for w, _ in t9["stress"]]
             if nine:
@@ -227,6 +243,9 @@ def run():
                     assert summary[m][2] == len(g[m]), m
             if label == "current":
                 assert summary["unseen"][1] >= (115 if nine else 147)
+                assert summary["formal"][2] >= int(
+                    len(formal_words) * (0.65 if nine else 0.80)
+                ), (schema, summary["formal"])
                 if "previous" in result:
                     prior = result["previous"][schema]
                     for k in ("unseen", "聊天", "歧义"):

@@ -70,11 +70,22 @@ def mac_lab():
     deploy(d)
     assert mac.compiled(d)
     assert not (d / "build/rime_ice.table.bin").exists()
+    tech_rows = {
+        r
+        for r in (d / "en_dicts/jy_tech.txt").read_text().splitlines()
+        if "\t" in r and not r.startswith("#")
+    }
+    mix_rows = {
+        r
+        for r in (d / "en_dicts/jy_mix.txt").read_text().splitlines()
+        if "\t" in r and not r.startswith("#")
+    }
+    assert tech_rows and not (tech_rows & mix_rows)
     compiled = (d / "build/rime_ice.schema.yaml").read_text()
-    assert compiled.index("table_translator@jy_mix") < compiled.index(
-        "lua_translator@*force_gc"
-    )
+    order = mac.translator_order(d)
+    assert order[order.index("table_translator@jy_mix") + 1] == "lua_translator@*force_gc"
     assert "comment_format:" in compiled.split("\njy_mix:\n")[1].split("db_class:")[0]
+    assert "comment_format:" in compiled.split("\njy_tech:\n")[1].split("db_class:")[0]
     return d
 
 

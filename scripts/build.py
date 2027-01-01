@@ -604,6 +604,7 @@ jy_full:
   enable_completion: false
   enable_sentence: false
   initial_quality: 9
+  comment_format: ["xform/^.+$//"]
 """,
     )
     patch = H / "rime_ice.custom.yaml"
@@ -619,17 +620,24 @@ jy_full:
     counts = build_chat(lines, num)
     alter(
         H / "t9.schema.yaml",
+        "  dependencies:\n",
+        "  dependencies:\n    - jy_chat\n",
+    )
+    alter(
+        H / "t9.schema.yaml",
         "    - table_translator@jy_mixed",
         "    - table_translator@jy_mixed\n    - table_translator@jy_chat",
     )
     with (H / "t9.schema.yaml").open("a") as f:
         f.write("""
 jy_chat:
-  dictionary: ""
-  user_dict: jy_chat
-  db_class: stabledb
+  dictionary: jy_chat
+  prism: jy_chat
+  enable_user_dict: false
   enable_completion: false
   enable_sentence: false
+  enable_encoder: false
+  encode_commit_history: false
   initial_quality: 2
   comment_format: ["xform/^.+$//"]
 """)

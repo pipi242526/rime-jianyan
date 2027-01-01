@@ -59,7 +59,7 @@ def verify(files):
         pattern = {
             "jy_cn.dict.yaml": "[一-鿿㐀-䶿]{1,40}\\t[a-z ]+\\t[0-9]{1,6}",
             "jy_en.dict.yaml": "[a-zA-Z][a-zA-Z0-9 .+#'&_-]{1,55}\\t[a-z][a-z0-9]+\\t[0-9]{1,6}",
-            "jy_mix.tsv": "[一-鿿a-zA-Z0-9 .+_&'-]{2,60}\\t[a-z][a-z0-9]+",
+            "jy_mix.tsv": "[一-鿿a-zA-Z0-9 .+_&'-]{2,60}\\t[a-z]+",
         }[n]
         if any(not re.fullmatch(pattern, l) for l in s.splitlines()):
             raise ValueError(n + " invalid rows")
@@ -208,6 +208,19 @@ def patch_config(text, settings, schema="", tech=False):
             body = body.replace(legacy, "", 1).rstrip("\n")
             keys.pop("jy_mix")
         code = "\n".join(l.split("#", 1)[0] for l in body.splitlines())
+        if tech and "table_translator@jy_tech" not in code:
+            if "engine/translators/@before 1" in keys or "jy_tech" in keys:
+                raise ValueError("Conflicting translator order")
+            extra.append("""  # 简言拼音 · 仅完整技术缩写
+  "engine/translators/@before 1": table_translator@jy_tech
+  jy_tech:
+    dictionary: ""
+    user_dict: en_dicts/jy_tech
+    db_class: stabledb
+    enable_completion: false
+    enable_sentence: false
+    comment_format: ["xform/^.+$//"]
+    initial_quality: 9""")
         if "table_translator@jy_mix" not in code:
             if "jy_mix" in keys or "engine/translators" in keys or "engine" in keys:
                 raise ValueError("Conflicting translator patch")
@@ -217,9 +230,8 @@ def patch_config(text, settings, schema="", tech=False):
             items = re.findall(r"(?m)^    - ([^ #\n]+)", block)
             if "lua_translator@*force_gc" not in items:
                 raise ValueError("Expected Rime Ice translator layout")
-            slot = "engine/translators/@before " + str(
-                items.index("lua_translator@*force_gc")
-            )
+            gc_index = items.index("lua_translator@*force_gc") + (1 if tech else 0)
+            slot = "engine/translators/@before " + str(gc_index)
             if slot in keys:
                 raise ValueError("Conflicting translator order")
             extra.append(f'''  # 简言拼音 · 精确匹配中英混输
@@ -234,18 +246,6 @@ def patch_config(text, settings, schema="", tech=False):
     initial_quality: 1.15''')
         if not any(k == "speller" or k.startswith("speller/algebra") for k in keys):
             extra.append(correction_patch("").strip("\n"))
-        if tech and "table_translator@jy_tech" not in code:
-            if "engine/translators/@before 1" in keys or "jy_tech" in keys:
-                raise ValueError("Conflicting translator order")
-            extra.append("""  # 简言拼音 · 仅完整技术缩写
-  "engine/translators/@before 1": table_translator@jy_tech
-  jy_tech:
-    dictionary: ""
-    user_dict: en_dicts/jy_tech
-    db_class: stabledb
-    enable_completion: false
-    enable_sentence: false
-    initial_quality: 9""")
     if not extra:
         return text
     return (
@@ -279,10 +279,16 @@ def integrate(d, files):
             d / CHANGES[7],
             "# Rime table\n#@/db_name\tjy_tech.txt\n#@/db_type\ttabledb\n",
         )
+    tech_set = set(tech)
     for name, file in zip(CHANGES[:3], FILES):
         body = files[file]
         if file.endswith("tsv"):
-            body = "# Rime table\n#@/db_name\tjy_mix.txt\n#@/db_type\ttabledb\n" + body
+            mix_rows = [r for r in body.splitlines() if r not in tech_set]
+            body = (
+                "# Rime table\n#@/db_name\tjy_mix.txt\n#@/db_type\ttabledb\n"
+                + "\n".join(mix_rows)
+                + "\n"
+            )
         put(d / name, body)
     for name, orig, extra, remove in [
         (
@@ -507,6 +513,13 @@ def verified_package(folder):
     return files
 
 
+def persist_self():
+    src = Path(__file__).resolve()
+    dst = STATE / "mac.py"
+    if src != dst.resolve():
+        put(dst, src.read_bytes())
+
+
 def main():
     os.umask(0o077)
     operation = sys.argv[1] if len(sys.argv) > 1 else "help"
@@ -533,6 +546,7 @@ def main():
         stage(d)
         integrate(d, files)
         if snapshot(d) == old and operation != "check":
+            persist_self()
             print("词库已是当前版本。")
             return
         print("正在隔离编译并验证…", flush=True)
@@ -543,6 +557,7 @@ def main():
         if snapshot(ROOT) != old:
             raise RuntimeError("本机文件已变动，请重新运行。")
         commit(d)
+        persist_self()
         print("已部署。备份保存在", (STATE / "current").read_text())
 
 

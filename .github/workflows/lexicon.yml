@@ -6,6 +6,10 @@ on:
         description: '已人工核验词量变化，仅本次允许超过 20% 的波动'
         type: boolean
         default: false
+      allow_model_drift:
+        description: '仅跳过摘要发生变化的测试用语法模型（不放宽正式词库校验）'
+        type: boolean
+        default: false
   schedule:
     - cron: '23 19 * * *'
 concurrency:
@@ -68,7 +72,7 @@ jobs:
           fi
           export VERSION="v$(date -u +%Y.%m.%d).$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT"
           python3 -m pip install -r requirements.txt
-          python3 scripts/sources.py fetch
+          ALLOW_MODEL_DRIFT="${{ inputs.allow_model_drift }}" python3 scripts/sources.py fetch
           python3 scripts/build.py
           python3 -u scripts/test.py
           python3 -u scripts/spoken_test.py

@@ -1,5 +1,6 @@
 """Generate exact T9 aliases outside the shared pinyin/prism and learning tables."""
 
+import hashlib
 import json
 import re
 import shutil
@@ -125,10 +126,43 @@ def build_chat(lines, num):
     # A complete code always wins over a partially typed phrase.
     assert not reserved.intersection(choices)
     assert len(rows) >= 5000
+    body = "".join(f"{w}\t{k}\t{n}\n" for k, (w, kind, n) in rows)
+    version = "1." + hashlib.sha256(body.encode()).hexdigest()[:12]
     write(
-        H / "jy_chat.txt",
-        "# Rime table\n#@/db_name\tjy_chat.txt\n#@/db_type\ttabledb\n"
-        + "".join(f"{w}\t{k}\t{n}\n" for k, (w, kind, n) in rows),
+        H / "jy_chat.dict.yaml",
+        "# Rime dictionary\n"
+        "# encoding: utf-8\n"
+        "# Jianyan T9 chat aliases (compiled read-only, excluded from userdb).\n"
+        "---\n"
+        "name: jy_chat\n"
+        f'version: "{version}"\n'
+        "sort: by_weight\n"
+        "use_preset_vocabulary: false\n"
+        "...\n"
+        + body,
+    )
+    write(
+        H / "jy_chat.schema.yaml",
+        "# Rime schema\n"
+        "# encoding: utf-8\n"
+        "# Dependency-only schema to compile jy_chat into mmap binary tables.\n"
+        "schema:\n"
+        "  schema_id: jy_chat\n"
+        "  name: 简言九键补全\n"
+        '  version: "1"\n'
+        "\n"
+        "speller:\n"
+        '  alphabet: "23456789"\n'
+        '  delimiter: " "\n'
+        "\n"
+        "translator:\n"
+        "  dictionary: jy_chat\n"
+        "  prism: jy_chat\n"
+        "  enable_user_dict: false\n"
+        "  enable_completion: false\n"
+        "  enable_sentence: false\n"
+        "  enable_encoder: false\n"
+        "  encode_commit_history: false\n",
     )
     write(B / "chat.json", json.dumps(choices, ensure_ascii=False, sort_keys=True))
     return {

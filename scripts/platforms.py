@@ -87,6 +87,7 @@ def regression(phone, desktop, t9, old_phone):
     assert set(p.name for p in (phone / "build").glob("*.table.bin")) == {
         "rime_ice.table.bin",
         "melt_eng.table.bin",
+        "jy_chat.table.bin",
     }
     for p in [O / "mac/jy_cn.dict.yaml", H / "jy_full_cn.dict.yaml"]:
         weights = {w: int(n) for w, k, n in lines(p)}
