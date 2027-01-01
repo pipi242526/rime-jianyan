@@ -3,23 +3,11 @@
 # Jianyan • GPL-3.0. See SOURCES.md and licenses/ for credits and changes.
 ---
 name: themes
-version: "1.4e4b5aacf788"
+version: "1.6d9ee151c747"
 sort: by_weight
 use_preset_vocabulary: false
 ...
-旅游目的地营销	lv you mu di di ying xiao	135
-旅游消费额	lv you xiao fei e	135
-观光客流量	guan guang ke liu liang	135
-文化景观保护	wen hua jing guan bao hu	135
-非物质文化遗产保护	fei wu zhi wen hua yi chan bao hu	135
-修学旅行团	xiu xue lv xing tuan	135
-京都观光	jing du guan guang	135
-区域观光	qu yu guan guang	135
-旅游淡旺季	lv you dan wang ji	135
-淡旺季差异	dan wang ji cha yi	135
-地方旅游局	di fang lv you ju	135
-选考流程	xuan kao liu cheng	135
-留学生招聘	liu xue sheng zhao pin	135
+人工智能顾问	ren gong zhi neng gu wen	135
 生成式人工智能咨询	sheng cheng shi ren gong zhi neng zi xun	135
 大语言模型应用	da yu yan mo xing ying yong	135
 工具调用协议	gong ju diao yong xie yi	135
@@ -37,5 +25,6 @@ use_preset_vocabulary: false
 非破坏性编辑	fei po huai xing bian ji	135
 缺失字体	que shi zi ti	135
 课题提交	ke ti ti jiao	135
+课堂发表	ke tang fa biao	135
 报告字数	bao gao zi shu	135
 讲义资料	jiang yi zi liao	135

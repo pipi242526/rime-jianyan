@@ -1093,8 +1093,6 @@ Excel表格	excelbiaoge
 Word文档	wordwendang
 IT咨询	itzixun
 IT企业	itqiye
-JR京都站	jrjingduzhan
-JR大阪站	jrdabanzhan
 IC卡	icka
 N1考试	nyikaoshi
 ChatGPT账号	chatgptzhanghao

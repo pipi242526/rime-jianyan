@@ -1,38 +1,38 @@
 {
   "mac": {
     "compile": {
-      "seconds": 17.3,
-      "peak_mib": 1187.28
+      "seconds": 13.68,
+      "peak_mib": 1191.31
     },
     "typing": {
-      "seconds": 6.75,
-      "peak_mib": 45.69
+      "seconds": 5.16,
+      "peak_mib": 45.78
     },
     "unique_inputs": 463,
-    "compiled_bytes": 79060552
+    "compiled_bytes": 78990944
   },
   "full": {
     "compile": {
-      "seconds": 14.6,
-      "peak_mib": 1168.8
+      "seconds": 13.13,
+      "peak_mib": 1131.59
     },
     "typing": {
-      "seconds": 6.2,
-      "peak_mib": 45.47
+      "seconds": 5.04,
+      "peak_mib": 45.23
     },
     "unique_inputs": 463,
-    "compiled_bytes": 70399596
+    "compiled_bytes": 70330084
   },
   "t9": {
     "compile": {
-      "seconds": 14.6,
-      "peak_mib": 1168.8
+      "seconds": 13.13,
+      "peak_mib": 1131.59
     },
     "typing": {
-      "seconds": 7.2,
-      "peak_mib": 79.17
+      "seconds": 6.59,
+      "peak_mib": 78.17
     },
     "unique_inputs": 463,
-    "compiled_bytes": 70399596
+    "compiled_bytes": 70330084
   }
 }

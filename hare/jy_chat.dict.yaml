@@ -3,7 +3,7 @@
 # Jianyan T9 chat aliases (compiled read-only, excluded from userdb).
 ---
 name: jy_chat
-version: "1.f20dfb326caf"
+version: "1.fbf860f43879"
 sort: by_weight
 use_preset_vocabulary: false
 ...
@@ -11876,9 +11876,9 @@ use_preset_vocabulary: false
 过会儿再说	44397	110
 火锅好吃吗	44426	345
 黄瓜还有吗	44496	290
-换个角度看看	445355	155
 换个空袋子	44539	450
 火锅鸡好吃吗	445426	270
+该换空调滤网	445859	100
 刚刚晾衣服	44593	180
 刚刚没回你	44646	180
 刚刚没听清	44687	180
@@ -33054,6 +33054,7 @@ use_preset_vocabulary: false
 去坐班车了	79225	100
 上学迟到了	79235	105
 上一班地铁	79238	450
+让我处理一下	792599	100
 让我安排一下	792799	195
 啥也不用干	79294	300
 让我查一下	79299	260

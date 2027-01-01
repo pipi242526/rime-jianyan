@@ -3,7 +3,7 @@
 # Jianyan • GPL-3.0. See SOURCES.md and licenses/ for credits and changes.
 ---
 name: ninan_delta
-version: "1.afceb7baaf9b"
+version: "1.8ee952f35803"
 sort: by_weight
 use_preset_vocabulary: false
 ...
@@ -6818,6 +6818,7 @@ use_preset_vocabulary: false
 备货仓	bei huo cang	23
 入仓单	ru cang dan	23
 退仓单	tui cang dan	23
+到付件	dao fu jian	35
 代驾费	dai jia fei	23
 无痕贴	wu hen tie	23
 纳米胶	na mi jiao	22
@@ -7690,6 +7691,7 @@ use_preset_vocabulary: false
 服务代码	fu wu dai ma	12
 独立主格	du li zhu ge	24
 电放保函	dian fang bao han	12
+自来水费	zi lai shui fei	12
 蛛网模型	zhu wang mo xing	12
 见费出单	jian fei chu dan	24
 设备台账	she bei tai zhang	24
@@ -13010,6 +13012,7 @@ use_preset_vocabulary: false
 能不能一起吃饭	neng bu neng yi qi chi fan	12
 能不能提前过来	neng bu neng ti qian guo lai	12
 能不能晚点过来	neng bu neng wan dian guo lai	12
+表格标题	biao ge biao ti	12
 要改地址	yao gai di zhi	12
 记得存草稿	ji de cun cao gao	12
 记得建个群	ji de jian ge qun	12
@@ -13237,6 +13240,7 @@ use_preset_vocabulary: false
 上门维修时间	shang men wei xiu shi jian	12
 东西落车上了	dong xi la che shang le	12
 临时寄存	lin shi ji cun	12
+乘车记录	cheng che ji lu	12
 你先付	ni xian fu	12
 你先带	ni xian dai	24
 你先过	ni xian guo	24
@@ -29963,6 +29967,7 @@ use_preset_vocabulary: false
 写得比较快	xie de bi jiao kuai	12
 写得比较慢	xie de bi jiao man	12
 出去喝	chu qu he	12
+出站以后	chu zhan yi hou	41
 刚洗了	gang xi le	24
 包裹已签收	bao guo yi qian shou	15
 医生吗	yi sheng ma	12

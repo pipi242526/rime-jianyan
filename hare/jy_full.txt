@@ -111,8 +111,6 @@ Word文档	wordwenda
 IT咨询	itzixu
 IT行业	ithangy
 IT行业	ithang
-JR京都站	jrjingduzh
-JR大阪站	jrdabanzh
 N1考试	nyikaosh
 N1考试	nyikaos
 ChatGPT账号	chatgptzhangh

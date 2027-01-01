@@ -100,10 +100,6 @@
       "sha256": "babdec551ae0de7b80221c660b63b4be58bf55ebe97d46bfef9dbd69407c789a",
       "url": "https://raw.githubusercontent.com/2ouf3i/rime-hotwords-dict/a262ba97684659a8b3b8788da83c4b9dbcd2124f/NOTICE.md"
     },
-    "post.zip": {
-      "sha256": "814d70ebebab69d4c62fd03f5ec04e113716310fa9d04ec73c9172a639f13376",
-      "url": "https://www.post.japanpost.jp/service/search/zipcode/download/utf/zip/utf_ken_all.zip"
-    },
     "rime117.tar.bz2": {
       "sha256": "11d8dc663c6ec06d5ccb6111ba664a9e7b631b703ac6acd07cffbac664021850",
       "url": "https://github.com/rime/librime/releases/download/1.17.0/rime-33e7814-macOS-universal.tar.bz2"
@@ -132,14 +128,14 @@
   "refs": {
     "aime": "6dc3b90e9936c6d87ea9c9297565f42c6b98f7c1",
     "base": "31ab2d1b4d0b12e94ec7346d9994998c4b02ff25",
-    "builder": "90150584eaea6d2dc840a0f3659cc8a13bf55649",
+    "builder": "246ed392306bdf0f37d548c26b86580527e1d41b",
     "dict": "dict-17be16fc",
     "essay": "231c194e114d0cdd33cb8efb436d31faac55b8bc",
     "frost": "8458c692b85ceb466de7d87a6cda93c25ff28182",
     "ice": "1b6b7d8f02889df9a7fb17e6597bcb4b3835c8f9",
     "ling": "ebda35ed17a8c60935e25f0a9845507b1417e479",
+    "month": "2027-01",
     "ninan": "a262ba97684659a8b3b8788da83c4b9dbcd2124f",
-    "post": "2027-01",
     "wan": "5d9b3a973c8ed64465bafb2154d6dc4f919315cf"
   }
 }
