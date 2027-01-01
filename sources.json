@@ -120,14 +120,14 @@
   "refs": {
     "aime": "6dc3b90e9936c6d87ea9c9297565f42c6b98f7c1",
     "base": "31ab2d1b4d0b12e94ec7346d9994998c4b02ff25",
-    "builder": "86c42caa9d9b8815c8ca9d049043a97f10e788c5",
+    "builder": "d2d789dff4dcdb7b694ed953ed70edc2d7306318",
     "dict": "dict-17be16fc",
     "essay": "231c194e114d0cdd33cb8efb436d31faac55b8bc",
     "frost": "cc4e98a43832c7ad69986d74b311767ea21211f4",
     "ice": "1b6b7d8f02889df9a7fb17e6597bcb4b3835c8f9",
     "ling": "ebda35ed17a8c60935e25f0a9845507b1417e479",
     "ninan": "a262ba97684659a8b3b8788da83c4b9dbcd2124f",
-    "post": "2026-12",
+    "post": "2027-01",
     "wan": "5d9b3a973c8ed64465bafb2154d6dc4f919315cf"
   }
 }

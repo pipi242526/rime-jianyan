@@ -101,8 +101,8 @@
   ],
   "initials": [
    1000,
-   476,
-   560
+   482,
+   585
   ],
   "jp": [
    1000,
@@ -198,7 +198,7 @@
  },
  "prefix": [
   6560,
-  160,
+  166,
   0
  ],
  "checks": {
@@ -299,6 +299,117 @@
     1986,
     2000
    ]
+  },
+  "layouts": {
+   "mac": {
+    "current": {
+     "frequent": [
+      5000,
+      4730,
+      5000
+     ],
+     "chat": [
+      2000,
+      1999,
+      2000
+     ],
+     "common": [
+      464,
+      462,
+      464
+     ],
+     "priority": [
+      58,
+      57,
+      58
+     ]
+    },
+    "previous": {
+     "frequent": [
+      5000,
+      4730,
+      5000
+     ],
+     "chat": [
+      2000,
+      1999,
+      2000
+     ],
+     "common": [
+      464,
+      462,
+      464
+     ],
+     "priority": [
+      58,
+      57,
+      58
+     ]
+    },
+    "lost": {
+     "frequent": 0,
+     "chat": 0,
+     "common": 0,
+     "priority": 0
+    }
+   },
+   "full": {
+    "current": {
+     "frequent": [
+      5000,
+      4730,
+      5000
+     ],
+     "chat": [
+      2000,
+      1999,
+      2000
+     ],
+     "common": [
+      464,
+      462,
+      464
+     ],
+     "priority": [
+      58,
+      57,
+      58
+     ]
+    },
+    "previous": {
+     "frequent": [
+      5000,
+      4730,
+      5000
+     ],
+     "chat": [
+      2000,
+      1999,
+      2000
+     ],
+     "common": [
+      464,
+      462,
+      464
+     ],
+     "priority": [
+      58,
+      57,
+      58
+     ]
+    },
+    "lost": {
+     "frequent": 0,
+     "chat": 0,
+     "common": 0,
+     "priority": 0
+    }
+   },
+   "learning": {
+    "rime_ice_to_t9": true,
+    "t9_to_rime_ice": true,
+    "previous_database": true
+   }
   }
  }
 }

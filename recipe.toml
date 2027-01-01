@@ -1,0 +1,5 @@
+[recipe]
+description = "简言拼音 · 鼠须管独立增量数据"
+
+[install]
+source = ["mac/jy_cn.dict.yaml", "mac/jy_en.dict.yaml", "mac/jy_mix.tsv", "mac/checksums.json"]

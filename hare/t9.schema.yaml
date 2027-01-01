@@ -72,6 +72,8 @@ recognizer:
     calculator: "^=.+"                 # 响应 lua_translator@*calc_translator，计算器。前缀设定项 calculator/prefix
 
 translator:
+  dictionary: rime_ice
+  user_dict: rime_ice
   prism: t9
   spelling_hints: 100
   comment_format: []

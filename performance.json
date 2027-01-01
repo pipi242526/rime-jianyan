@@ -1,0 +1,38 @@
+{
+  "mac": {
+    "compile": {
+      "seconds": 16.48,
+      "peak_mib": 1199.47
+    },
+    "typing": {
+      "seconds": 7.06,
+      "peak_mib": 45.48
+    },
+    "unique_inputs": 463,
+    "compiled_bytes": 79012944
+  },
+  "full": {
+    "compile": {
+      "seconds": 13.57,
+      "peak_mib": 1195.64
+    },
+    "typing": {
+      "seconds": 6.67,
+      "peak_mib": 45.17
+    },
+    "unique_inputs": 463,
+    "compiled_bytes": 67404220
+  },
+  "t9": {
+    "compile": {
+      "seconds": 13.57,
+      "peak_mib": 1195.64
+    },
+    "typing": {
+      "seconds": 7.76,
+      "peak_mib": 77.81
+    },
+    "unique_inputs": 463,
+    "compiled_bytes": 67404220
+  }
+}

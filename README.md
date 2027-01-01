@@ -56,25 +56,46 @@
 
 ### Mac
 
-适用于已安装鼠须管和雾凇全拼的标准 macOS 用户目录。需要系统可用的 Python 3.9 或更高版本。先备份 `~/Library/Rime`。下载 [Mac 包](https://github.com/pipi242526/rime-jianyan/releases/latest/download/Jianyan-Mac.zip)，解压后在该目录运行以下命令。安装前可查看 `mac.py`。
+适用于已部署雾凇全拼的鼠须管，使用标准用户目录和 macOS 可用的 Python 3.9 以上环境。先备份 ~/Library/Rime。解压 [Mac 包](https://github.com/pipi242526/rime-jianyan/releases/latest/download/Jianyan-Mac.zip)，保留整个文件夹。
 
-```bash
-/usr/bin/python3 mac.py check
-/usr/bin/python3 mac.py install
-```
+- 双击「安装简言.command」安装下载包里的词库，支持离线安装。
+- 以后双击「更新简言.command」从 stable 拉取三份数据并校验。安装器只在手动操作时运行，不注册定时任务。
+- 手动更新器只下载清单和数据文件，不下载执行远程脚本。更新器自身升级时需换用新版 Mac 包。
+- 个人短语、本地混输码和 user_local 词条优先。已有拼写策略会保留。旧 Ninan、AIME 同名扩展挂载由简言接管，原词表文件保留。
+- 安装前会在临时目录编译，安装后等待鼠须管编译表与验证版一致。备份位于 ~/Library/Application Support/JianyanManual/backups。回退前会核对本地文件，发现改动时停止覆盖。
 
-check 从 stable 下载数据到临时目录，验证后用鼠须管试编译。install 添加独立词库、生成或调整本地词典挂载、保留 rime_ice 学习库，备份后重新部署，并安装当前用户的定时任务。既有 Ninan 和 AIME 同名增量挂载会被替代，原文件留在原地。冲突的自定义设置会中止安装。更新只下载三份数据和摘要，不拉取可执行脚本。Mac 不需克隆仓库或登录 GitHub。下载失败不改配置。每小时短暂检查一次，仅在距上次成功检查超过七天且设备处于空闲时联网。
+也可以在解压目录内按需使用命令行。四个操作相互独立。
 
-```bash
-/usr/bin/python3 "$HOME/Library/Application Support/Jianyan/update.py" pause
-/usr/bin/python3 "$HOME/Library/Application Support/Jianyan/update.py" rollback
-```
+    /usr/bin/python3 -B mac.py check
+    /usr/bin/python3 -B mac.py install
+    /usr/bin/python3 -B mac.py update
+    /usr/bin/python3 -B mac.py rollback
 
-pause 暂停自动更新，rollback 暂停并回退最近一次词库变更。安装后的本地改动会阻止自动回退，备份保存在 `~/Library/Application Support/Jianyan/backups`。重新使用 install 可恢复自动更新。日志在同目录的 update.log。
+**旧版迁移**　曾经运行旧版定时安装器的用户可先执行以下命令，仅卸载简言自己的后台任务，保留已安装词库和历史备份。已经移除的设备可跳过此步。
 
-从首版升级时，重新运行一次新版 Mac 包的 install 才会加入独立缩写表和本地冲突过滤。以后由本机更新器拉取数据。现有的个人短语和本地混输编码会保留，公共增量会避开这些编码及 user_local 中的同名中文词。已有拼写规则时沿用原规则。用户学习、外观、模型、同步设置和其他自定义文件无需上传。
+    launchctl bootout "gui/$(id -u)/org.rime.jianyan.update"
+    mv "$HOME/Library/LaunchAgents/org.rime.jianyan.update.plist" "$HOME/Library/Application Support/Jianyan/retired.plist"
+
+### 可选的 Plum 配方
+
+已安装 [Plum 2 / rime-cli](https://github.com/rime/plum) 时，可以在新版 Mac 包的解压目录内使用下列两条命令。配方只把四份公共文件提取到独立工作区，第二步再按本机雾凇底库与个人自定义去重安装。请保留 @stable 分支名。
+
+    rime install --workspace "$HOME/Library/Caches/JianyanPlum" pipi242526/rime-jianyan@stable
+    /usr/bin/python3 -B mac.py install "$HOME/Library/Caches/JianyanPlum/src/mac"
+
+### 词表和隐私
+
+- 紫毫共用一张中文表，九键单独挂载 446 个数字快捷码和完整码排序。26 键独立处理拼写、缩写与混合前缀。桌面词表按雾凇重新生成，九键降权仅用于单独发布的纯中文扩展包。移动端中英混输按完整英文输入匹配，桌面沿用雾凇英文补全和个人配置。
+- 紫毫的两个布局分别使用不同的拼写索引，都指向设备内的 rime_ice 学习库。普通中文选词可以互相学习。固定快捷码、词表候选和学习记录是不同数据。实际继承还取决于紫毫是否在更新时保留原用户目录。同一设备请优先原地更新并保留原方案备份。
+- Mac 继续使用自己的本地学习库。简言没有跨设备学词同步功能。已有的个人同步设置由用户管理。构建时只使用公开词库与测试输入。自动化测试在一次性目录内验证双向学习、重启和旧版学习库兼容性，仅将检查结果写入报告。
+- 发布范围限定为生成的公开词库、说明、安装器和测试结果。学习库、个人短语、系统配置、同步目录和语法模型均排除在发布范围外。
+
 
 ## 更新与测试
+
+[分平台回归](https://github.com/pipi242526/rime-jianyan/blob/stable/tests.json) · [资源测量](https://github.com/pipi242526/rime-jianyan/blob/stable/performance.json)
+
+测试分别对照上版的 Mac、26 键与九键候选。资源报告记录 macOS 实际编译及逐键试打进程的耗时、峰值常驻内存和编译后二进制体积。两个紫毫布局共用一次部署，体积和编译用时只计一次。iPhone 真机表现须另测。
 
 - main 存放源文件。GitHub Actions 每日检查上游，每周对变更的来源重新构建，支持手动触发。stable 只存放通过测试的版本。出错时检查 Actions，历史稳定版本保留在 Releases。
 - 词库按词面去重，口语、专业词和地名采用不同权重。保留原有拼音与九键快捷码，动态热词按月衰减，消失超过三个月移出动态表。经过人工筛选的固定种子保留。可在 data/exclude.txt 中逐行排除误收词条。

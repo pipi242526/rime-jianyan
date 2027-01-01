@@ -24,24 +24,7 @@ import_tables:
   # 建议把扩展词库放到下面，有重复词条时，最上面的权重生效
   # - mydict1           # 挂载配置目录下的 mydict1.dict.yaml 词库文件
   # - cn_dicts/mydict2  # 挂载 cn_dicts 目录里的 mydict2.dict.yaml 词库文件
-  - jy/aime_cn
-  - jy/bridge
-  - jy/chat_daily
-  - jy/frost_select
-  - jy/hot_live
-  - jy/ice_live
-  - jy/jp_cities
-  - jy/jp_life
-  - jy/jp_study
-  - jy/jp_travel
-  - jy/kyoto_study
-  - jy/ninan_chat
-  - jy/ninan_delta
-  - jy/ninan_more
-  - jy/tech_cn
-  - jy/themes
-  - jy/wan_live
-  - jy/chat_short
+  - jy_full_cn
 ...
 
 # 按需启用：
