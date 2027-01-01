@@ -3,6 +3,7 @@
 set -euo pipefail
 version=$(cat out/VERSION)
 [[ "$version" =~ ^v[0-9.]+$ ]]
+python3 -B scripts/privacy.py
 test -s out/tests.json
 test -s out/hare/t9.schema.yaml
 test -s out/mac/checksums.json

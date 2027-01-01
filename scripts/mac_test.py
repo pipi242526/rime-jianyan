@@ -1,13 +1,13 @@
 import shutil
 
 import mac
-from runtime import B, O, base, deploy, query
+from runtime import B, O, mac_base, deploy, query
 
 
 def create(d):
     if d.exists():
         shutil.rmtree(d)
-    base(d, False)
+    mac_base(d)
 
 
 def mac_lab():

@@ -16,18 +16,23 @@ from build import extend, lines, num, py
 
 def batches():
     full = json.loads(Path("data/readings.json").read_text())
-    short = list(lines(H / "jy/chat_short.dict.yaml"))
-    cn = list(lines(O / "mac/jy_cn.dict.yaml"))
+    short = list(lines(O / "cn/chat_short.dict.yaml"))
+    cn = [
+        r
+        for f in sorted((O / "cn").glob("*.dict.yaml"))
+        if f.name != "chat_short.dict.yaml"
+        for r in lines(f)
+    ]
     en = list(lines(O / "mac/jy_en.dict.yaml"))
-    jp = [r for f in sorted((H / "jy").glob("jp_*")) for r in lines(f)]
+    jp = [r for f in sorted((O / "cn").glob("jp_*")) for r in lines(f)]
     chat = [
         r
-        for f in sorted((H / "jy").glob("ninan_*.dict.yaml"))
+        for f in sorted((O / "cn").glob("ninan_*.dict.yaml"))
         if "delta" not in f.name
         for r in lines(f)
     ]
-    tech = list(lines(H / "jy/tech_cn.dict.yaml")) + list(
-        lines(H / "jy/aime_cn.dict.yaml")
+    tech = list(lines(O / "cn/tech_cn.dict.yaml")) + list(
+        lines(O / "cn/aime_cn.dict.yaml")
     )
     tech += [
         r
@@ -185,6 +190,7 @@ def safeguards(phone, desktop, t9, current):
             miss = [(w, k, r[k][:2]) for w, k in cases if w not in r[k][:limit]]
             print(name, group, result[name][group], miss[:4], flush=True)
             assert not miss, group
+    old = None
     prev = C / "previous/hare"
     if prev.is_dir():
         old = B / "previous"
@@ -208,6 +214,9 @@ def safeguards(phone, desktop, t9, current):
                 for w, k in group
                 if w in prior[k] and name in ("short", "common")
             )
+    from platforms import regression
+
+    result["layouts"] = regression(phone, desktop, t9, old)
     return result
 
 

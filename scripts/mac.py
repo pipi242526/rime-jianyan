@@ -1,11 +1,10 @@
-"""Mac data-only updater for a Rime Ice profile. No network upload or remote code."""
+"""Manual Mac data installer for a Rime Ice profile. No network upload or remote code."""
 
 import datetime
 import fcntl
 import hashlib
 import json
 import os
-import plistlib
 import re
 import shutil
 import subprocess
@@ -16,8 +15,7 @@ from pathlib import Path
 
 APP = Path("/Library/Input Methods/Squirrel.app/Contents")
 ROOT = Path.home() / "Library/Rime"
-STATE = Path.home() / "Library/Application Support/Jianyan"
-LABEL = "org.rime.jianyan.update"
+STATE = Path.home() / "Library/Application Support/JianyanManual"
 REPO = "pipi242526/rime-jianyan"
 FILES = ["jy_cn.dict.yaml", "jy_en.dict.yaml", "jy_mix.tsv"]
 CHANGES = [
@@ -121,6 +119,23 @@ def personal(d, files):
         for w, k, *_ in rows(name)
     }
     # A user's explicit phrase or mixed code wins. Pinned candidates still need a source.
+    # Scan only installed public tables. Respect alternate pronunciations.
+    installed = {}
+    for w, p, _ in (
+        line.split("\t")
+        for line in files["jy_cn.dict.yaml"].split("\n...\n", 1)[1].splitlines()
+    ):
+        installed[w] = p
+    for name in ("8105", "base", "ext", "tencent", "others"):
+        f = d / ("cn_dicts/" + name + ".dict.yaml")
+        if f.is_file():
+            with f.open(encoding="utf-8-sig") as stream:
+                for line in stream:
+                    w, tab, tail = line.partition("\t")
+                    if tab and w in installed:
+                        code = tail.split("\t", 1)[0].strip()
+                        if code.isdigit() or installed[w] == code:
+                            words.add(w)
     result = files.copy()
     for n in FILES:
         head, sep, body = (
@@ -371,26 +386,34 @@ def reload():
     subprocess.run([APP / "MacOS/Squirrel", "--reload"], check=True, timeout=120)
 
 
-def idle():
-    out = subprocess.check_output(["/usr/sbin/ioreg", "-c", "IOHIDSystem"], text=True)
-    m = re.search(r'"HIDIdleTime" = (\d+)', out)
-    return bool(m and int(m[1]) > 90000000000)
-
-
 def commit(d):
-    save = STATE / "backups" / datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+    save = STATE / "backups" / datetime.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     backup(ROOT, save)
     try:
         for n in CHANGES:
             if digest(ROOT / n) != digest(d / n):
                 put(ROOT / n, (d / n).read_bytes())
         put(save / "after.json", json.dumps(snapshot(ROOT)))
-        stamp = time.time() - 1
+        # Squirrel returns before the asynchronous compilation has finished.
+        expected = {
+            n: digest(d / "build" / n)
+            for n in ("rime_ice_local.table.bin", "melt_eng_local.table.bin")
+        }
         reload()
-        for i in range(90):
+        for i in range(180):
             if (
                 compiled(ROOT)
-                and (ROOT / "build/rime_ice.schema.yaml").stat().st_mtime >= stamp
+                and all(digest(ROOT / "build" / n) == v for n, v in expected.items())
+                and (
+                    (
+                        "table_translator@jy_tech"
+                        in (ROOT / "build/rime_ice.schema.yaml").read_text()
+                    )
+                    == (
+                        "table_translator@jy_tech"
+                        in (d / "build/rime_ice.schema.yaml").read_text()
+                    )
+                )
             ):
                 break
             time.sleep(1)
@@ -403,79 +426,54 @@ def commit(d):
         raise
 
 
-def schedule():
-    agent = Path.home() / "Library/LaunchAgents" / (LABEL + ".plist")
-    script = STATE / "update.py"
-    put(script, Path(__file__).read_bytes())
-    spec = dict(
-        Label=LABEL,
-        ProgramArguments=["/usr/bin/python3", str(script), "auto"],
-        StartInterval=3600,
-        StandardOutPath=str(STATE / "update.log"),
-        StandardErrorPath=str(STATE / "update.log"),
-        RunAtLoad=False,
-    )
-    put(agent, plistlib.dumps(spec))
-    domain = "gui/" + str(os.getuid())
-    subprocess.run(
-        ["launchctl", "bootout", domain + "/" + LABEL], stderr=subprocess.DEVNULL
-    )
-    subprocess.run(["launchctl", "bootstrap", domain, agent], check=True)
+def verified_package(folder):
+    checks = json.loads((folder / "checksums.json").read_text())
+    if set(checks) != set(FILES) or not all(
+        digest(folder / n) == checks[n] for n in FILES
+    ):
+        raise ValueError("Package checksum mismatch")
+    files = local(folder)
+    verify(files)
+    return files
 
 
 def main():
     os.umask(0o077)
-    if sys.flags.optimize:
-        raise RuntimeError("run without -O")
     operation = sys.argv[1] if len(sys.argv) > 1 else "help"
-    if operation not in ["auto", "install", "check", "rollback", "pause"]:
-        sys.exit("mac.py install | check | pause | rollback")
+    if operation not in ("install", "check", "update", "rollback"):
+        sys.exit("mac.py install [folder] | check [folder] | update | rollback")
     STATE.mkdir(parents=True, exist_ok=True)
-    lock = open(STATE / "lock", "w")
-    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    if operation in ["pause", "rollback"]:
-        put(STATE / "paused", "1")
+    with (STATE / "lock").open("w") as lock, tempfile.TemporaryDirectory() as z:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if operation == "rollback":
             save = Path((STATE / "current").read_text())
             if snapshot(ROOT) != json.loads((save / "after.json").read_text()):
                 sys.exit("Local files changed, review backup first")
             restore(ROOT, save)
             reload()
-        return
-    last = STATE / "checked"
-    if operation == "auto" and not compiled(ROOT):
-        return
-    if operation == "auto" and (
-        (STATE / "paused").exists()
-        or (last.exists() and time.time() - last.stat().st_mtime < 7 * 86400)
-        or not idle()
-    ):
-        return
-    print(datetime.datetime.now(), operation, flush=True)
-    with tempfile.TemporaryDirectory() as z:
+            print("已恢复上次安装前的文件，鼠须管正在重新部署。")
+            return
         tmp = Path(z)
-        d = tmp / "profile"
-        files = download(tmp)
-        verify(files)
+        folder = (
+            Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().parent
+        )
+        files = download(tmp) if operation == "update" else verified_package(folder)
         old = snapshot(ROOT)
+        d = tmp / "profile"
         stage(d)
         integrate(d, files)
-        if snapshot(d) != old or operation == "check":
-            checkstage(d)
-            if operation == "check":
-                print("Offline validation passed")
-                return
-            if snapshot(ROOT) != old:
-                raise RuntimeError("Files changed")
-            if operation == "auto" and not idle():
-                return
-            commit(d)
-        put(last, datetime.datetime.now().isoformat())
-        if operation == "install":
-            schedule()
-            if (STATE / "paused").exists():
-                (STATE / "paused").unlink()
-    print("OK")
+        if snapshot(d) == old and operation != "check":
+            print("词库已是当前版本。")
+            return
+        print("正在隔离编译并验证…", flush=True)
+        checkstage(d)
+        if operation == "check":
+            print("隔离验证通过。")
+            return
+        if snapshot(ROOT) != old:
+            raise RuntimeError("本机文件已变动，请重新运行。")
+        commit(d)
+        print("已部署。备份保存在", (STATE / "current").read_text())
 
 
 if __name__ == "__main__":

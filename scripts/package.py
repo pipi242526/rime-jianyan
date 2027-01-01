@@ -9,26 +9,34 @@ import zipfile
 from pathlib import Path
 
 import mac
+from privacy import check_release, inspect_public
 from runtime import B, C, H, O, write
 
 from build import lines, num, py
 
 
 def package():
+    inspect_public(O)
     report = json.loads((B / "report.json").read_text())
+    assert all(report["checks"]["layouts"]["learning"].values())
     assert report["step"]["short"] == [446, 446, 446]
     version = os.environ.get(
         "VERSION", "v" + dt.datetime.now(dt.timezone.utc).strftime("%Y.%m.%d") + ".1"
     )
     assert re.fullmatch(r"v[0-9.]+", version)
     stats = json.loads((O / "state.json").read_text())["stats"]
-    cn = list(lines(O / "mac/jy_cn.dict.yaml"))
+    cn = [
+        r
+        for f in sorted((O / "cn").glob("*.dict.yaml"))
+        if f.name != "chat_short.dict.yaml"
+        for r in lines(f)
+    ]
     mixed = list(lines(O / "mac/jy_mix.tsv"))
     en = list(lines(O / "mac/jy_en.dict.yaml"))
     assert len(cn) == len({w for w, p, n in cn}) and len(mixed) == len(
         set(map(tuple, mixed))
     )
-    shorts = list(lines(H / "jy/chat_short.dict.yaml"))
+    shorts = list(lines(O / "cn/chat_short.dict.yaml"))
     abbrev = {k for w, k, n in shorts}
     assert len(abbrev) == 446 and not abbrev.intersection(num(p) for w, p, n in cn)
     assert not any(
@@ -59,6 +67,7 @@ def package():
     shutil.copyfile(C / "notice", O / "licenses/Ninan-current-NOTICE.md")
     for f in ["SOURCES.md", "LICENSE", "README.md"]:
         shutil.copyfile(f, O / f)
+    shutil.copyfile("recipe.toml", O / "recipe.toml")
     write(O / "VERSION", version + "\n")
     tags = dict(
         chat_short="快捷码",
@@ -85,11 +94,11 @@ def package():
         aime_live="AIME 增量",
     )
     files = [
-        dict(id=m, title=label, raw=(H / ("jy/" + m + ".dict.yaml")).read_text())
+        dict(id=m, title=label, raw=(O / ("cn/" + m + ".dict.yaml")).read_text())
         for m, label in tags.items()
-        if (H / ("jy/" + m + ".dict.yaml")).exists()
+        if (O / ("cn/" + m + ".dict.yaml")).exists()
     ]
-    assert len(files) == len(list((H / "jy").glob("*.yaml"))) - 1
+    assert len(files) == len(list((O / "cn").glob("*.yaml")))
     readings = json.loads(Path("data/readings.json").read_text())
     readings.update({w: p for w, p, n in cn})
     readings = {w: readings.get(w, py(w)) for w, k, n in shorts}
@@ -130,6 +139,11 @@ def package():
             report["mac"]["mixed"][2],
             report["full"]["mixed"][2],
         )
+    )
+    detail += (
+        " 紫毫两种布局共用中文表和本地学习库，合成词双向学习测试通过。Mac 独立中文扩展 "
+        + format(stats["mac_rows"], ",")
+        + " 条，按需手动更新。"
     )
     for k, v in dict(
         VERSION=version,
@@ -187,7 +201,14 @@ def package():
     docs.update(
         {
             n: O / n
-            for n in ["LICENSE", "SOURCES.md", "sources.json", "tests.json", "VERSION"]
+            for n in [
+                "LICENSE",
+                "SOURCES.md",
+                "sources.json",
+                "tests.json",
+                "performance.json",
+                "VERSION",
+            ]
         }
     )
     archive(
@@ -198,11 +219,12 @@ def package():
         "Jianyan-Mac.zip",
         {p.name: p for p in (O / "mac").glob("*")}
         | docs
-        | {"mac.py": Path("scripts/mac.py"), "README.md": O / "README.md"},
+        | {"mac.py": Path("scripts/mac.py"), "README.md": O / "README.md"}
+        | {p.name: p for p in Path("scripts").glob("*.command")},
     )
     archive(
         "Jianyan-CN.zip",
-        {f["id"] + ".dict.yaml": H / ("jy/" + f["id"] + ".dict.yaml") for f in files},
+        {f["id"] + ".dict.yaml": O / ("cn/" + f["id"] + ".dict.yaml") for f in files},
     )
     archive("Jianyan-Offline.zip", {"index.html": web / "index.html"} | docs)
     write(
@@ -224,9 +246,9 @@ def package():
     )
     log = f"""# 简言拼音 {version}
 
-中文扩展 {len(cn):,} 条，快捷码 446 条，英文扩展 {len(en):,} 条，中英混输 {len(mixed):,} 条。九键中文触发 {len(alias)} 组。混输编码包含全键盘专用的 {stats["technical"]} 个技术缩写和 {stats["prefixes"]} 个前缀。
+九键纯中文扩展 {len(cn):,} 条，快捷码 446 条，英文扩展 {len(en):,} 条，中英混输 {len(mixed):,} 条。九键中文触发 {len(alias)} 组。混输编码包含全键盘专用的 {stats["technical"]} 个技术缩写和 {stats["prefixes"]} 个前缀。
 
-本版支持型号读法、全拼纠错和聊天首选保护。试打 `xiaomisuqi`、`gptsidianyi` 和 `githubcang`。从最初版本升级的 Mac 用户请运行一次新版 Mac 安装器，启用本地冲突过滤与技术缩写。
+本版紫毫九键和 26 键共用一张中文主词表，各自保留排序和输入规则。学习库留在设备上。试打 `xiaomisuqi`、`gptsidianyi` 和 `githubcang`。Mac 采用独立词频，提供手动安装、手动更新和 Plum 配方，无需后台任务。旧版定时任务的移除方法见 README。
 
 {detail} 结果来自 Rime 引擎回归测试，未模拟 iPhone 界面或个人学习记录。
 
@@ -237,6 +259,7 @@ def package():
 [版本来源](https://github.com/pipi242526/rime-jianyan/blob/{version}/sources.json) · [词条变更](https://github.com/pipi242526/rime-jianyan/blob/{version}/changes.tsv) · [测试结果](https://github.com/pipi242526/rime-jianyan/blob/{version}/tests.json)
 """
     write(O / "CHANGELOG.md", log)
+    check_release(O, dist)
     print(log)
 
 

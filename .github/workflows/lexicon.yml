@@ -57,7 +57,7 @@ jobs:
         run: |
           if git show-ref --verify --quiet refs/remotes/origin/stable; then
             mkdir -p .cache/previous
-            git archive origin/stable hare | tar -xf - -C .cache/previous
+            git archive origin/stable hare mac | tar -xf - -C .cache/previous
             git show origin/stable:state.json > .cache/prior.json
             git show origin/stable:vocabulary.tsv > .cache/previous.tsv
           fi

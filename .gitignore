@@ -9,3 +9,11 @@ out/
 __pycache__/
 *.pyc
 .env*
+**/sync/
+**/user.yaml
+**/installation.yaml
+**/custom_phrase*.txt
+**/user_local.dict.yaml
+**/cn_en_local.txt
+*.userdb*/
+*.plist

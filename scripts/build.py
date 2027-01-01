@@ -162,12 +162,7 @@ def post():
     return sorted(set(simp(w) for w in cities))
 
 
-def build():
-    if (B / "report.json").exists():
-        (B / "report.json").unlink()
-    if O.exists():
-        shutil.rmtree(O)
-    base(H)
+def lexicon(layout):
     seed = Path("data/seed")
     data = {}
     mods = {}
@@ -187,31 +182,43 @@ def build():
         if not l.startswith("#")
     )
     used = {k for w, k, n in short}
+    numeric = layout == "t9"
     known = set()
     top = co.Counter()
-    for f in sorted((H / "cn_dicts").glob("*.yaml")) + [H / "hare_spoken.dict.yaml"]:
+    base_files = (
+        [C / ("live_" + name) for name in ("8105", "base", "cn", "others", "tencent")]
+        if layout == "mac"
+        else sorted((H / "cn_dicts").glob("*.yaml")) + [H / "hare_spoken.dict.yaml"]
+    )
+    for f in base_files:
         for r in lines(f):
             w = r[0]
             known.add(w)
             if len(w) == 1 and re.fullmatch("[a-z]+", r[1]):
                 sy[w].add(r[1])
-            if len(r) > 2 and r[2].isdigit() and int(r[2]) > 500:
+            if numeric and len(r) > 2 and r[2].isdigit() and int(r[2]) > 500:
                 top[num(r[1])] += int(r[2])
     assert len(known) > 1600000
 
-    live = {
-        r[0]
-        for name in ("8105", "base", "cn", "others", "tencent")
-        for r in lines(C / ("live_" + name))
-    }
-    comparison = dict(
-        ice=len(live),
-        hare=len(known),
-        ice_only=len(live - known),
-        hare_only=len(known - live),
-    )
-    print("base comparison", comparison)
-    write(O / "comparison.json", json.dumps(comparison, indent=2))
+    if not numeric:
+        data = {w: x for w, x in data.items() if w not in known}
+    if numeric:
+        live = {
+            r[0]
+            for name in ("8105", "base", "cn", "others", "tencent")
+            for r in lines(C / ("live_" + name))
+        }
+        comparison = dict(
+            ice=len(live),
+            hare=len(known),
+            ice_only=len(live - known),
+            hare_only=len(known - live),
+        )
+        print("base comparison", comparison)
+        write(O / "comparison.json", json.dumps(comparison, indent=2))
+
+    else:
+        live = set()
 
     def add(w, p, n, m):
         if (
@@ -225,17 +232,17 @@ def build():
         if (
             len(w) != len(p.split())
             or not re.fullmatch("[a-z]+( [a-z]+)*", p)
-            or num(p) in used
+            or (numeric and num(p) in used)
         ):
             return
-        if top[num(p)] > 500:
+        if numeric and top[num(p)] > 500:
             n = min(22, n)
-        if w == "你打给我":
+        if numeric and w == "你打给我":
             n = 2
         data[w] = (p, int(n), m)
 
     for w, p in lines("data/bridge.tsv"):
-        if w in live:
+        if layout != "mac" and (not numeric or w in live):
             add(w, p, 90, "bridge")
     del live
     for w in Path("data/themes.txt").read_text().split():
@@ -322,11 +329,18 @@ def build():
             continue
         if (
             m in ("wan_live", "ninan_delta")
-            and w != "你打给我"
+            and (not numeric or w != "你打给我")
             and (wan.get(w, 0) > 200 or essay.get(w, 0) > 700)
-            and not top[num(p)]
+            and (not numeric or not top[num(p)])
         ):
             n = min(200, n + 12)
+        # Layout-specific frequency adjustments happen before the explicit floors.
+        if layout == "full" and m in ("ninan_live", "chat_daily") and n >= 90:
+            n += 15
+        if layout == "mac" and m in ("aime_cn", "tech_cn", "aime_live") and n >= 40:
+            n += 20
+        if layout == "mac" and w == "查单":
+            n = max(n, 35)
         if w in protected:
             assert p == protected[w][0], w
             n = max(n, protected[w][1])
@@ -341,8 +355,26 @@ def build():
         len(essay),
         flush=True,
     )
+    if layout == "mac":
+        assert not known.intersection(w for rs in mods.values() for w, p, n in rs)
     known.clear()
     del wan, essay
+    return mods, data, short, protected, hot
+
+
+def build():
+    if (B / "report.json").exists():
+        (B / "report.json").unlink()
+    if O.exists():
+        shutil.rmtree(O)
+    base(H)
+
+    def flatten(modules):
+        return [r for m in sorted(modules) for r in modules[m]]
+
+    desktop = flatten(lexicon("mac")[0])
+    full_cn = flatten(lexicon("full")[0])
+    mods, data, short, protected, hot = lexicon("t9")
     # English and mixed outputs stay separate from digit-only queries.
     mixed = {}
     english = {}
@@ -443,10 +475,22 @@ def build():
     enrows = [(w, k, n) for (w, k), n in english.items()]
     assert len(mods["ninan_delta"]) > 20000 and 46000 < len(data) < 115000
     for m, rs in mods.items():
-        write(H / ("jy/" + m + ".dict.yaml"), table(m, rs))
-    write(H / "jy/chat_short.dict.yaml", table("chat_short", short))
+        write(O / ("cn/" + m + ".dict.yaml"), table(m, rs))
+    write(O / "cn/chat_short.dict.yaml", table("chat_short", short))
     write(H / "jy/jy_en.dict.yaml", table("jy_en", enrows))
-    extend(H, "rime_ice", ["jy/" + m for m in sorted(mods)] + ["jy/chat_short"])
+    # Preserve the existing rime_ice learning database for both layouts.
+    write(H / "jy_full_cn.dict.yaml", table("jy_full_cn", full_cn))
+    extend(H, "rime_ice", ["jy_full_cn"])
+    alter(
+        H / "rime_ice.schema.yaml",
+        "  dictionary: rime_ice",
+        "  user_dict: rime_ice\n  prism: rime_ice\n  dictionary: rime_ice",
+    )
+    alter(
+        H / "t9.schema.yaml",
+        "  prism: t9",
+        "  dictionary: rime_ice\n  user_dict: rime_ice\n  prism: t9",
+    )
     extend(H, "melt_eng", ["jy/jy_en"])
     mtxt = "".join(w + "\t" + k + "\n" for w, k in mixrows)
     q = H / "en_dicts/cn_en.txt"
@@ -491,17 +535,25 @@ cn_en:
             if w in {"早呀", "睡饱", "小时前"}
         ),
     )
+    # Stabledb matches the entire numeric input, keeping shortcuts out of the pinyin lexicon.
+    t9_table = H / "jy_mixed.txt"
+    entries = t9_table.read_text().splitlines()
+    entries += [f"{w}\t{k}\t100" for w, k, _ in short]
+    entries += [f"{w}\t{num(p)}\t50" for w, p in lines("data/t9_priority.tsv")]
+    write(t9_table, "\n".join(dict.fromkeys(entries)) + "\n")
     mac = O / "mac"
     write(
         mac / "jy_cn.dict.yaml",
-        table("jy_cn", [r for m in sorted(mods) for r in mods[m]]),
+        table("jy_cn", desktop),
     )
     write(mac / "jy_en.dict.yaml", table("jy_en", enrows))
     exact, prefixes = letters(lines, list(mixed) + list(orig))
     full = "".join(
         w + "\t" + k + "\n" for w, k in exact + prefixes if (w, k) not in mixed
     )
-    write(mac / "jy_mix.tsv", mtxt + full)
+    mac_orig = {(r[0], r[1]) for r in lines(C / "live_mix")}
+    mac_mixed = [(w, k) for w, k in mixed if (w, k) not in mac_orig]
+    write(mac / "jy_mix.tsv", "".join(w + "\t" + k + "\n" for w, k in mac_mixed) + full)
     write(
         B / "full.json",
         json.dumps(dict(exact=exact, prefixes=prefixes), ensure_ascii=False),
@@ -539,6 +591,9 @@ jy_full:
         prefixes=len(prefixes),
         technical=len(exact),
         aliases=len(alias),
+        mac_rows=len(desktop),
+        full_rows=len(full_cn),
+        t9_rows=len(data),
     )
     print(stats, flush=True)
     write(

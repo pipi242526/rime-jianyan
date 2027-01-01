@@ -102,11 +102,37 @@ def base(d, hare=True):
     )
 
 
+def mac_base(d):
+    base(d, False)
+    for n in ("8105", "base", "ext", "tencent", "others"):
+        src = "cn" if n == "ext" else n
+        write(d / f"cn_dicts/{n}.dict.yaml", (C / ("live_" + src)).read_bytes())
+    write(d / "en_dicts/cn_en.txt", (C / "live_mix").read_bytes())
+    write(d / "en_dicts/en_ext.dict.yaml", (C / "live_en").read_bytes())
+
+
+def timed(tag, command):
+    return ["/usr/bin/time", "-l", "-o", B / (tag + ".time"), *command]
+
+
+def measure(tag):
+    s = (B / (tag + ".time")).read_text()
+    return {
+        "seconds": float(s.split()[0]),
+        "peak_mib": round(
+            int(re.search(r"(\d+)\s+maximum resident set size", s)[1]) / 1048576, 2
+        ),
+    }
+
+
 def deploy(d):
     (d / "build").mkdir(exist_ok=True)
     with (B / (d.name + ".deploy.log")).open("w") as log:
         subprocess.run(
-            [app / "MacOS/rime_deployer", "--build", d, d, d / "build"],
+            timed(
+                d.name + ".deploy",
+                [app / "MacOS/rime_deployer", "--build", d, d, d / "build"],
+            ),
             cwd=d,
             check=True,
             stdout=log,
@@ -115,11 +141,12 @@ def deploy(d):
     assert (d / "build/rime_ice.schema.yaml").exists()
 
 
-def query(d, schema, keys, step=False):
+def query(d, schema, keys, step=False, metric=None):
     keys = list(dict.fromkeys(keys))
     with (B / (d.name + "." + schema + ".log")).open("a") as log:
+        args = [B / "engine", schema] + (["step"] if step else [])
         out = subprocess.run(
-            [B / "engine", schema] + (["step"] if step else []),
+            timed(metric, args) if metric else args,
             cwd=d,
             stderr=log,
             stdout=subprocess.PIPE,
