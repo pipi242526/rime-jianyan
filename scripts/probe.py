@@ -1,23 +1,28 @@
 import json
 import shutil
-from pathlib import Path
 
 from runtime import B, H, deploy, query, write
+from sources import C, MODEL, pins
+import hashlib
 
 
-def stage(name="phone", grammar=False):
+def stage(name="phone", grammar=False, reference=False):
     d = B / name
     if d.exists():
         shutil.rmtree(d)
     shutil.copytree(H, d)
     if grammar:
-        (d / "wanxiang-lts-zh-hans.gram").symlink_to(
-            Path.home() / "Library/Rime/wanxiang-lts-zh-hans.gram"
-        )
+        model = C / MODEL
+        with model.open("rb") as f:
+            assert hashlib.file_digest(f, "sha256").hexdigest() == pins[MODEL][1]
+        (d / MODEL).symlink_to(model)
         write(
             d / "hare_grammar.yaml",
             "patch:\n  grammar:\n    language: wanxiang-lts-zh-hans\n    collocation_max_length: 5\n    collocation_min_length: 2\n  translator/contextual_suggestions: true\n",
         )
+    if reference:
+        assert grammar and not (d / "t9.custom.yaml").exists()
+        shutil.copyfile("tests/wanxiang-t9.yaml", d / "t9.custom.yaml")
     deploy(d)
     return d
 

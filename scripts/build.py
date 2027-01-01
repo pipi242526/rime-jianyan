@@ -1,4 +1,4 @@
-from enhance import versions, letters
+from enhance import versions, letters, spell, CN
 from mac import correction_patch
 import collections as co
 import csv
@@ -175,7 +175,8 @@ def lexicon(layout):
             continue
         for w, p, n in rows(f):
             data[w] = (p, int(n), m)
-    assert len(data) == 20021 and len(short) == 446
+    assert len(data) >= 19000 and len(short) >= 400
+    assert len({k for _, k, _ in short}) == len(short)
     taboo = set(
         l.strip()
         for l in Path("data/exclude.txt").read_text().splitlines()
@@ -410,7 +411,12 @@ def build():
             and re.fullmatch("[一-鿿a-zA-Z0-9 .+_&'-]{2,60}", w)
             and re.fullmatch("[a-zA-Z][a-zA-Z0-9]{2,66}", k)
         ):
-            mixed.setdefault((w, k.lower()), None)
+            k = k.lower()
+            # stabledb reads literal keys. Keep model names intact, spell digits in the key.
+            for code in versions(w, k) or [
+                re.sub(r"[0-9]+", lambda m: spell(m[0], CN), k)
+            ]:
+                mixed.setdefault((w, code), None)
 
     mixed["栓Q", "shuanq"] = None
     for w, k in lines("data/versions.tsv"):
@@ -471,6 +477,7 @@ def build():
         if len(w) > 4 and " " not in w:
             en(w, w, 35)
     orig = {(r[0], r[1]) for r in lines(H / "en_dicts/cn_en.txt")}
+    assert all(re.fullmatch("[a-z]+", k) for w, k in mixed)
     mixrows = [(w, k) for w, k in mixed if (w, k) not in orig]
     enrows = [(w, k, n) for (w, k), n in english.items()]
     assert len(mods["ninan_delta"]) > 20000 and 46000 < len(data) < 115000
@@ -491,6 +498,7 @@ def build():
         "  prism: t9",
         "  dictionary: rime_ice\n  user_dict: rime_ice\n  prism: t9",
     )
+    alter(H / "t9.schema.yaml", "  max_sentences: 1", "  max_sentences: 3")
     extend(H, "melt_eng", ["jy/jy_en"])
     mtxt = "".join(w + "\t" + k + "\n" for w, k in mixrows)
     q = H / "en_dicts/cn_en.txt"

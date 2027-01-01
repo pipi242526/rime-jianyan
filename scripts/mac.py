@@ -161,6 +161,102 @@ def personal(d, files):
     return result
 
 
+def patch_config(text, settings, schema="", tech=False):
+    """Edit only a conventional block patch. Keep other YAML and comments verbatim."""
+    parts = list(re.finditer(r"(?m)^(?:patch|'patch'|\"patch\"):[ ]*(?:#.*)?$", text))
+    if len(parts) != 1:
+        raise ValueError("Expected a single block patch")
+    start = parts[0].end()
+    top = re.search(r"(?m)^[^ #\r\n]", text[start:])
+    end = start + top.start() if top else len(text)
+    body = text[start:end].strip("\n")
+    active = [
+        l for l in body.splitlines() if l.strip() and not l.lstrip().startswith("#")
+    ]
+    if any(not l.startswith("  ") for l in active) or (
+        active and min(len(l) - len(l.lstrip()) for l in active) != 2
+    ):
+        raise ValueError("Expected two-space Rime patch")
+    keys = {}
+    for line in active:
+        if line.startswith("   "):
+            continue
+        key, sep, value = line.strip().partition(":")
+        key = key.strip().strip("\"'")
+        if not sep or key in keys or key == "<<":
+            raise ValueError("Ambiguous Rime patch")
+        keys[key] = value.split("#", 1)[0].strip().strip("\"'")
+    extra = []
+    for k, v in settings.items():
+        if k in keys:
+            if keys[k] != v:
+                raise ValueError("Conflicting customization " + k)
+        elif k.split("/")[0] in keys:
+            raise ValueError("Review nested customization " + k)
+        else:
+            extra.append("  " + k + ": " + v)
+    if schema:
+        # Only migrate the exact legacy block written by this installer.
+        old = '  # 简言拼音 · 精确匹配中英混输\n  "engine/translators/+":\n    - table_translator@jy_mix\n'
+        legacy = (
+            old
+            + '  jy_mix:\n    dictionary: ""\n    user_dict: en_dicts/jy_mix\n    db_class: stabledb\n    enable_completion: false\n    enable_sentence: false\n    initial_quality: 1.15'
+        )
+        if legacy in body and re.search(
+            re.escape(legacy) + r"(?=\n(?:\n|  \S)|\Z)", body
+        ):
+            body = body.replace(legacy, "", 1).rstrip("\n")
+            keys.pop("jy_mix")
+        code = "\n".join(l.split("#", 1)[0] for l in body.splitlines())
+        if "table_translator@jy_mix" not in code:
+            if "jy_mix" in keys or "engine/translators" in keys or "engine" in keys:
+                raise ValueError("Conflicting translator patch")
+            # Insert before the original GC slot without consuming a user's @before last.
+            block = schema.partition("\n  translators:\n")[2]
+            block = re.split(r"(?m)^  [^ #\n]", block, 1)[0]
+            items = re.findall(r"(?m)^    - ([^ #\n]+)", block)
+            if "lua_translator@*force_gc" not in items:
+                raise ValueError("Expected Rime Ice translator layout")
+            slot = "engine/translators/@before " + str(
+                items.index("lua_translator@*force_gc")
+            )
+            if slot in keys:
+                raise ValueError("Conflicting translator order")
+            extra.append(f'''  # 简言拼音 · 精确匹配中英混输
+  "{slot}": table_translator@jy_mix
+  jy_mix:
+    dictionary: ""
+    user_dict: en_dicts/jy_mix
+    db_class: stabledb
+    enable_completion: false
+    enable_sentence: false
+    comment_format: ["xform/^.+$//"]
+    initial_quality: 1.15''')
+        if not any(k == "speller" or k.startswith("speller/algebra") for k in keys):
+            extra.append(correction_patch("").strip("\n"))
+        if tech and "table_translator@jy_tech" not in code:
+            if "engine/translators/@before 1" in keys or "jy_tech" in keys:
+                raise ValueError("Conflicting translator order")
+            extra.append("""  # 简言拼音 · 仅完整技术缩写
+  "engine/translators/@before 1": table_translator@jy_tech
+  jy_tech:
+    dictionary: ""
+    user_dict: en_dicts/jy_tech
+    db_class: stabledb
+    enable_completion: false
+    enable_sentence: false
+    initial_quality: 9""")
+    if not extra:
+        return text
+    return (
+        text[:start]
+        + "\n"
+        + "\n".join(filter(None, [body, *extra]))
+        + "\n"
+        + text[end:]
+    )
+
+
 def integrate(d, files):
     verify(files)
     files = personal(d, files)
@@ -229,6 +325,7 @@ def integrate(d, files):
             {
                 "translator/dictionary": "rime_ice_local",
                 "translator/user_dict": "rime_ice",
+                "radical_reverse_lookup/dictionary": "rime_ice_local",
                 "melt_eng/dictionary": "melt_eng_local",
             },
         ),
@@ -236,45 +333,8 @@ def integrate(d, files):
     ]:
         f = d / name
         s = f.read_text() if f.exists() else "patch:\n"
-        if not re.search(r"^patch:\s*$", s, re.M):
-            raise ValueError(name)
-        for k, v in settings.items():
-            if k + ":" in s:
-                if not re.search(re.escape(k) + r":\s*" + v + r"\b", s):
-                    raise ValueError("Conflicting customization " + k)
-            else:
-                s += "\n  " + k + ": " + v + "\n"
-        if name == CHANGES[5] and "table_translator@jy_mix" not in s:
-            if "engine/translators/+" in s:
-                raise ValueError("Conflicting translator patch")
-            s += """
-  # 简言拼音 · 精确匹配中英混输
-  "engine/translators/+":
-    - table_translator@jy_mix
-  jy_mix:
-    dictionary: ""
-    user_dict: en_dicts/jy_mix
-    db_class: stabledb
-    enable_completion: false
-    enable_sentence: false
-    initial_quality: 1.15
-"""
-        if name == CHANGES[5]:
-            s = correction_patch(s)
-            if tech and "table_translator@jy_tech" not in s:
-                if "engine/translators/@before 1" in s:
-                    raise ValueError("Conflicting translator order")
-                s += """
-  # 简言拼音 · 仅完整技术缩写
-  "engine/translators/@before 1": table_translator@jy_tech
-  jy_tech:
-    dictionary: ""
-    user_dict: en_dicts/jy_tech
-    db_class: stabledb
-    enable_completion: false
-    enable_sentence: false
-    initial_quality: 9
-"""
+        schema = (d / "rime_ice.schema.yaml").read_text() if name == CHANGES[5] else ""
+        s = patch_config(s, settings, schema, bool(tech))
         if not f.exists() or f.read_text() != s:
             put(f, s)
 
@@ -344,11 +404,30 @@ def checkstage(d):
         raise ValueError("Compilation failed")
 
 
+def translator_order(d):
+    text = (d / "build/rime_ice.schema.yaml").read_text()
+    block = text.partition("\n  translators:\n")[2]
+    return tuple(
+        re.findall(
+            r'(?m)^    - "?([^"\n]+)"?$', re.split(r"(?m)^  [^ \n]", block, 1)[0]
+        )
+    )
+
+
 def compiled(d):
     p = d / "build/rime_ice.schema.yaml"
+    if not p.is_file():
+        return False
+    schema = p.read_text()
     return (
-        p.exists()
-        and "table_translator@jy_mix" in p.read_text()
+        translator_order(d).count("table_translator@jy_mix") == 1
+        and all(
+            re.search(
+                rf'(?m)^{section}:\n(?:  .*\n)*?  dictionary: "?rime_ice_local"?$',
+                schema,
+            )
+            for section in ("translator", "radical_reverse_lookup")
+        )
         and all(
             (d / "build" / (n + ".table.bin")).exists()
             for n in ["rime_ice_local", "melt_eng_local"]
@@ -404,16 +483,7 @@ def commit(d):
             if (
                 compiled(ROOT)
                 and all(digest(ROOT / "build" / n) == v for n, v in expected.items())
-                and (
-                    (
-                        "table_translator@jy_tech"
-                        in (ROOT / "build/rime_ice.schema.yaml").read_text()
-                    )
-                    == (
-                        "table_translator@jy_tech"
-                        in (d / "build/rime_ice.schema.yaml").read_text()
-                    )
-                )
+                and translator_order(ROOT) == translator_order(d)
             ):
                 break
             time.sleep(1)

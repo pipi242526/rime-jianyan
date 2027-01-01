@@ -23,7 +23,12 @@ repos = dict(
     essay="rime/rime-essay",
     ling="github-linguist/linguist",
 )
+MODEL = "wanxiang-lts-zh-hans.gram"
 pins = {
+    MODEL: (
+        "https://github.com/amzxyz/rime-wanxiang-data/releases/download/LTS/" + MODEL,
+        "f524299e34277883f36068ec2cd036bac91d16656c39f66279c91408aa0a742b",
+    ),
     "ice.tar.gz": (
         "https://codeload.github.com/iDvel/rime-ice/tar.gz/" + ICE,
         "41e038550e3bde430b87855ea1f1c477422d6b557e7d1886e1297fc9d6168a52",
@@ -145,12 +150,19 @@ def fetch(refs):
                     ],
                     check=True,
                 )
-            assert 20 < Path(tmp.name).stat().st_size < 105000000, key
+            assert (
+                20
+                < Path(tmp.name).stat().st_size
+                < (500000000 if key == MODEL else 105000000)
+            ), key
             Path(tmp.name).replace(target)
             info.write_text(url + str(refs["post"] if key == "post.zip" else ""))
-        sha = hashlib.sha256(target.read_bytes()).hexdigest()
+        with target.open("rb") as stream:
+            sha = hashlib.file_digest(stream, "sha256").hexdigest()
         if expected and sha != expected:
-            raise ValueError(key + " pinned asset changed, review before release")
+            raise ValueError(
+                f"{key}: expected {expected}, got {sha}. Review pinned assets per README before release."
+            )
         print(key, target.stat().st_size, flush=True)
         return (key, dict(url=url, sha256=sha))
 

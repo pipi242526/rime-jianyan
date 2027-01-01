@@ -18,6 +18,7 @@ def private_name(name):
         part.startswith(".")
         or "userdb" in part
         or "custom_phrase" in part
+        or "private" in part
         or part
         in {
             "build",

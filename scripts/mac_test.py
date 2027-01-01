@@ -32,6 +32,32 @@ def mac_lab():
             mac.correction_patch('patch:\n  "speller/algebra/+": []\n')
             == 'patch:\n  "speller/algebra/+": []\n'
         )
+    schema = (d / "rime_ice.schema.yaml").read_text()
+    settings = {"translator/dictionary": "rime_ice_local"}
+    tail = "other:\n  tracker: true\n...\n"
+    example = (
+        'patch: # patch\n  # engine/translators/+ table_translator@jy_mix\n  "speller/algebra/+": []\n'
+        + tail
+    )
+    patched = mac.patch_config(example, settings, schema, True)
+    assert (
+        patched.endswith(tail)
+        and "  jy_mix:" in patched
+        and "简言全拼纠错" not in patched
+    )
+    assert mac.patch_config(patched, settings, schema, True) == patched
+    for bad in [
+        "patch: {}\n",
+        "patch:\npatch:\n",
+        "patch:\n  translator/dictionary: other\n",
+        "patch:\n  translator:\n    dictionary: other\n",
+    ]:
+        try:
+            mac.patch_config(bad, settings, schema)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Conflicting YAML accepted")
     mac.backup(d, B / "restore")
     orig = mac.snapshot(d)
     mac.integrate(d, files)
@@ -43,6 +69,12 @@ def mac_lab():
     mac.integrate(d, files)
     deploy(d)
     assert mac.compiled(d)
+    assert not (d / "build/rime_ice.table.bin").exists()
+    compiled = (d / "build/rime_ice.schema.yaml").read_text()
+    assert compiled.index("table_translator@jy_mix") < compiled.index(
+        "lua_translator@*force_gc"
+    )
+    assert "comment_format:" in compiled.split("\njy_mix:\n")[1].split("db_class:")[0]
     return d
 
 

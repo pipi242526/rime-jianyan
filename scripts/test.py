@@ -64,7 +64,9 @@ def batches():
     controls = [(w, k) for w, k, n in basewords[:5000]]
     picked = rng.sample(chat, 2000)
     init = lambda p: num("".join(a[0] for a in p.split()))
-    abbr = [(w, k) for w, k, _ in short] + [(w, init(p)) for w, p, n in picked[:554]]
+    abbr = [(w, k) for w, k, _ in short] + [
+        (w, init(p)) for w, p, n in picked[: max(0, 1000 - len(short))]
+    ]
     hold = Path("tests/holdout.txt").read_text().split()
     lng = [(w, num(py(w))) for w in hold]
     # Synthetic long-sentence stress tests, separate from untouched examples.
@@ -75,7 +77,7 @@ def batches():
         lng.append((prefix + suffix, num(py(prefix + suffix))))
     orig = json.loads(Path("tests/v2.json").read_text())
     t9 = {
-        "short": abbr[:446],
+        "short": abbr[: len(short)],
         "common": [(w, num(p)) for w, p in full.items()],
         "frequent": controls,
         "chat": [(w, num(p)) for w, p, _ in picked],
@@ -94,14 +96,18 @@ def batches():
         for i in (1, 2, 3):
             keys.add(num(p)[:-i])
     keys.discard("")
+    typed = list(lines(O / "mac/jy_mix.tsv"))
+    for rows in (typed, lines(H / "en_dicts/cn_en.txt"), lines(H / "jy_full.txt")):
+        for w, k, *_ in rows:
+            assert re.fullmatch("[a-zA-Z]+", k), (w, k)
     mixed = list(
         dict.fromkeys(
             [(w, k) for w, k, *_ in lines("data/mixed.tsv")]
-            + [(w, k) for w, k in lines(O / "mac/jy_mix.tsv") if k.isalpha()]
+            + [(w, k) for w, k in typed]
             + [
                 (r[0], r[1].lower())
                 for r in lines(H / "en_dicts/cn_en.txt")
-                if re.search("[一-鿿]", r[0]) and r[1].isalpha()
+                if re.search("[一-鿿]", r[0])
             ]
         )
     )[:1000]
@@ -164,6 +170,14 @@ def safeguards(phone, desktop, t9, current):
         ("问题", "wwnti"),
     ]
     tests["models"] = list(lines("tests/models.tsv"))
+    tests["number_keys"] = list(lines("tests/numbers.tsv"))
+    assert "chat_short" not in (H / "rime_ice.dict.yaml").read_text()
+    assert (
+        "table_translator@jy_mixed"
+        not in (phone / "build/rime_ice.schema.yaml").read_text()
+    )
+    assert "table_translator@jy_mixed" in (phone / "build/t9.schema.yaml").read_text()
+    assert "max_sentences: 3" in (phone / "build/t9.schema.yaml").read_text()
     tests["bridge"] = [(w, p.replace(" ", "")) for w, p in lines("data/bridge.tsv")]
     assert len(tests["exact"]) >= 44 and len(tests["prefixes"]) >= 60
     assert all(len(k) >= 6 for w, k in tests["prefixes"])
@@ -218,6 +232,28 @@ def safeguards(phone, desktop, t9, current):
 
     result["layouts"] = regression(phone, desktop, t9, old)
     return result
+
+
+def grammar_test(t9, bare, reference=False):
+    """Only output aggregate scores. Never package the model or a test profile."""
+    name = "wanxiang_reference" if reference else "wanxiang"
+    d = stage(name, grammar=True, reference=reference)
+    schema = (d / "build/t9.schema.yaml").read_text()
+    assert "max_sentences: 3" in schema and "wanxiang-lts-zh-hans" in schema
+    cases = {n: t9[n] for n in ("short", "common", "holdout", "stress", "chat")}
+    if reference:
+        assert "max_homophones: 8" in schema and "collocation_max_length: 6" in schema
+        assert "max_homophones: 8" not in (d / "build/rime_ice.schema.yaml").read_text()
+    log = B / (name + ".t9.log")
+    log.unlink(missing_ok=True)
+    r = query(d, "t9", [k for g in cases.values() for _, k in g])
+    assert "loading gram db:" in log.read_text()
+    model = stats(cases, r)
+    assert model["short"][1] == len(cases["short"])
+    assert model["common"][2] >= 458
+    assert any(model[k] != bare[k] for k in ("holdout", "stress")), "Model inactive"
+    print(name, model, flush=True)
+    return model
 
 
 def run(reuse=False):
@@ -301,12 +337,17 @@ def run(reuse=False):
             and result[i]["mixed"][2] >= 850
             and result[i]["english"][2] >= 1750
         )
-    assert result["step"]["short"][1] == 446 and result["step"]["common"][2] >= 458
+    assert (
+        result["step"]["short"][1] == len(t9["short"])
+        and result["step"]["common"][2] >= 458
+    )
     assert result["prefix"][2] == 0 and result["prefix"][1] < len(prefix) * 0.08
     for m in ("common", "frequent", "chat", "day", "holdout", "stress"):
         assert result["phone"][m][1] >= result["v2"][m][1] - (
             {"frequent": 5, "chat": 3, "holdout": 2, "stress": 3, "common": 0}.get(m, 1)
         ), m
+    result["wanxiang"] = grammar_test(t9, result["phone"])
+    result["wanxiang_reference"] = grammar_test(t9, result["phone"], reference=True)
     result["checks"] = safeguards(phone, desktop, t9, b)
     write(B / "report.json", json.dumps(result, ensure_ascii=False, indent=1))
     return result

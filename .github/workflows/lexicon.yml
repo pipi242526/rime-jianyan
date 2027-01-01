@@ -1,6 +1,11 @@
 name: Jianyan
 on:
   workflow_dispatch:
+    inputs:
+      allow_large_delta:
+        description: '已人工核验词量变化，仅本次允许超过 20% 的波动'
+        type: boolean
+        default: false
   schedule:
     - cron: '23 19 * * *'
 concurrency:
@@ -66,7 +71,7 @@ jobs:
           python3 scripts/sources.py fetch
           python3 scripts/build.py
           python3 -u scripts/test.py
-          python3 scripts/package.py
+          ALLOW_LARGE_DELTA="${{ inputs.allow_large_delta }}" python3 scripts/package.py
           cat out/CHANGELOG.md >> "$GITHUB_STEP_SUMMARY"
           tar -czf packages.tgz out build/release
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

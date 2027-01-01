@@ -15,11 +15,29 @@ from runtime import B, C, H, O, write
 from build import lines, num, py
 
 
+def check_collisions(abbrev, src, rows):
+    for w, p, *_ in rows:
+        if num(p) in abbrev:
+            raise ValueError(f"T9 shortcut collision in {src}: {w} {p} {num(p)}")
+
+
+def check_delta(stats, last):
+    for k in ["ninan_delta", "mixed", "english"]:
+        if not 0.8 <= stats[k] / last[k] <= 1.20:
+            msg = f"Unusual change {k}: {last[k]} -> {stats[k]}"
+            if (
+                os.getenv("GITHUB_EVENT_NAME") != "workflow_dispatch"
+                or os.getenv("ALLOW_LARGE_DELTA") != "true"
+            ):
+                raise RuntimeError(msg)
+            print("::warning::Manually approved. " + msg, flush=True)
+
+
 def package():
     inspect_public(O)
     report = json.loads((B / "report.json").read_text())
     assert all(report["checks"]["layouts"]["learning"].values())
-    assert report["step"]["short"] == [446, 446, 446]
+    assert "wanxiang" in report
     version = os.environ.get(
         "VERSION", "v" + dt.datetime.now(dt.timezone.utc).strftime("%Y.%m.%d") + ".1"
     )
@@ -38,7 +56,20 @@ def package():
     )
     shorts = list(lines(O / "cn/chat_short.dict.yaml"))
     abbrev = {k for w, k, n in shorts}
-    assert len(abbrev) == 446 and not abbrev.intersection(num(p) for w, p, n in cn)
+    assert len(abbrev) == len(shorts) == stats["chat_short"] >= 400
+    assert report["step"]["short"] == [len(shorts)] * 3
+    assert all(re.fullmatch("[a-z]+", k) for w, k in mixed)
+    for name in ("mac", "full"):
+        total, _, top = report["checks"][name]["number_keys"]
+        assert total == top and total > 0
+    for src, rows in [
+        ("cn", cn),
+        ("full", lines(H / "jy_full_cn.dict.yaml")),
+        ("base", lines(H / "cn_dicts/base.dict.yaml")),
+        ("spoken", lines(H / "hare_spoken.dict.yaml")),
+        ("latest base", lines(C / "live_base")),
+    ]:
+        check_collisions(abbrev, src, rows)
     assert not any(
         p.is_symlink()
         or p.name.endswith((".gram", ".bin", ".userdb", ".log"))
@@ -48,9 +79,7 @@ def package():
     )
     if (C / "prior.json").exists():
         last = json.loads((C / "prior.json").read_text())["stats"]
-        for k in ["ninan_delta", "mixed", "english"]:
-            if not 0.8 <= stats[k] / last[k] <= 1.20:
-                raise RuntimeError("Unusual change " + k)
+        check_delta(stats, last)
     mac.verify(mac.local(O / "mac"))
     write(
         O / "mac/checksums.json",
@@ -133,7 +162,7 @@ def package():
 
     site = Path("web/index.in").read_text()
     detail = (
-        "九键快捷码首选 446 / 446，常用话首选 %d / 464。中英混输前八命中，Mac %d / 1,000，全键盘 %d / 1,000。"
+        f"九键快捷码首选 {len(shorts)} / {len(shorts)}，常用话首选 %d / 464。中英混输前八命中，Mac %d / 1,000，全键盘 %d / 1,000。"
         % (
             report["step"]["common"][1],
             report["mac"]["mixed"][2],
@@ -148,6 +177,7 @@ def package():
     for k, v in dict(
         VERSION=version,
         COUNT=f"{len(cn):,}",
+        SHORT=str(len(shorts)),
         MIX=f"{len(mixed):,}",
         EN=f"{len(en):,}",
         QA=detail,
@@ -164,9 +194,10 @@ def package():
     write(
         B / "browser.cjs",
         code.split("const $=")[0]
+        + f"\nconst expectedShort = {len(shorts)};\n"
         + """
  const assert=require('node:assert/strict'),fs=require('node:fs');
- assert.equal(find('','chat_short').length,446);
+ assert.equal(find('','chat_short').length,expectedShort);
  for(let q of ['我不知道','wbzd','929326'])assert.equal(find(q,'')[0].word,'我不知道');
  assert.ok(find('749697','trigger').some(r=>r.word==='AI助手'));
  assert.ok(find('githubcangku','mixed').some(r=>r.word==='GitHub仓库'));
@@ -237,22 +268,22 @@ def package():
     prev = C / "previous.tsv"
     old = set(prev.read_text().splitlines()) if prev.exists() else set()
     vocab = {w + "\t" + p for w, p, *_ in cn + mixed + en + shorts}
+    # Do not republish retired words or keys from an older public snapshot.
     write(O / "vocabulary.tsv", "\n".join(sorted(vocab)) + "\n")
     write(
         O / "changes.tsv",
         "变更\t词条\t编码\n"
-        + "".join("新增\t" + r + "\n" for r in sorted(vocab - old))
-        + "".join("移除\t" + r + "\n" for r in sorted(old - vocab)),
+        + "".join("新增\t" + r + "\n" for r in sorted(vocab - old)),
     )
     log = f"""# 简言拼音 {version}
 
-九键纯中文扩展 {len(cn):,} 条，快捷码 446 条，英文扩展 {len(en):,} 条，中英混输 {len(mixed):,} 条。九键中文触发 {len(alias)} 组。混输编码包含全键盘专用的 {stats["technical"]} 个技术缩写和 {stats["prefixes"]} 个前缀。
+九键纯中文扩展 {len(cn):,} 条，快捷码 {len(shorts)} 条，英文扩展 {len(en):,} 条，中英混输 {len(mixed):,} 条。九键中文触发 {len(alias)} 组。混输编码包含全键盘专用的 {stats["technical"]} 个技术缩写和 {stats["prefixes"]} 个前缀。
 
-本版紫毫九键和 26 键共用一张中文主词表，各自保留排序和输入规则。学习库留在设备上。试打 `xiaomisuqi`、`gptsidianyi` 和 `githubcang`。Mac 采用独立词频，提供手动安装、手动更新和 Plum 配方，无需后台任务。旧版定时任务的移除方法见 README。
+本版紫毫九键和 26 键共用一张中文主词表，各自保留排序和输入规则。学习库留在设备上。九键最多生成三个整句候选。混输中的数字用拼音输入，试打 `ipvsipeizhi`、`ipvliuqingqiu`、`xiaomisuqi`。Mac 采用独立词频，提供手动安装、手动更新和 Plum 配方，无需后台任务。旧版定时任务的移除方法见 README。
 
 {detail} 结果来自 Rime 引擎回归测试，未模拟 iPhone 界面或个人学习记录。
 
-与上个版本相比，词条与编码组合新增 {len(vocab - old):,} 条，移除 {len(old - vocab):,} 条。首次发布按全部新增计。
+与上个版本相比，词条与编码组合新增 {len(vocab - old):,} 条，移除 {len(old - vocab):,} 条。变更表只列新增项，移除项只计数。首次发布按全部新增计。
 
 紫毫远程导入 `pipi242526/rime-jianyan`，分支 `stable`，目录 `hare`。Jianyan-Hare 是全方案，Jianyan-CN 是供内置雾凇使用的纯中文叠加词库，两者任选。Mac 使用 Jianyan-Mac，离线查词使用 Jianyan-Offline。
 

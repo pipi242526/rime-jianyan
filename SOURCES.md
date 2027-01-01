@@ -4,6 +4,7 @@
 
 - [雾凇拼音](https://github.com/iDvel/rime-ice/tree/31ab2d1b4d0b12e94ec7346d9994998c4b02ff25) 及 [Hare 改动](https://hareime.com/rime-ice) 按 GPL-3.0 发布。保留中文、英文、九键、Lua、符号表及 OpenCC 所需资源。简言调整了方案名称、方案列表、词典挂载、九键混输和快捷词。上游配置与代码包固定校验，另外跟踪最新 ext、en_ext 和 cn_en 的增量。
 - [Ninan](https://github.com/2ouf3i/rime-hotwords-dict) 的拼音主表与自动注音表按 GPL-3.0 提供。聊天表、日常短语的改动和 Apache-2.0 署名见种子文件与 licenses。原始声明包含 Tatoeba、THUOCL、jieba 等贡献来源，详见 [NOTICE](https://github.com/2ouf3i/rime-hotwords-dict/blob/main/NOTICE.md)。没有移植 Ninan 专用算法。
+- [万象 LTS 简体语言模型](https://github.com/amzxyz/rime-wanxiang-data/releases/tag/LTS) 只在隔离测试中加载，来源与 SHA-256 记录于 sources.json。发布包仅提供汇总测试结果。
 - [万象拼音](https://github.com/amzxyz/rime-wanxiang) 的基础、多音及混输表按 CC BY 4.0 署名。使用词频参考及精选词条，移除声调，转成雾凇兼容码。
 - [AIME / ZOOL · Luo Lei 及贡献者](https://github.com/zoolapp/aime-dicts) 的 AI 与开发、公司与产品、互联网三表按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 署名。筛选、合并并转换为多类简言扩展。
 - [白霜拼音](https://github.com/gaboolic/rime-frost) 的 exthot 网络词表按 GPL-3.0 使用。精选表单独维护，新增的动态热词以月份标记增减。

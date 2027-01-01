@@ -17,3 +17,5 @@ __pycache__/
 **/cn_en_local.txt
 *.userdb*/
 *.plist
+*private*.dict.yaml
+*private*.zip

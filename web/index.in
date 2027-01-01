@@ -11,7 +11,7 @@ a{color:#106257;font-weight:550;text-decoration-thickness:1px;text-underline-off
 </style>
 <main>
 <header class="brand"><div class="stamp">言</div><div><div class="tag">简言拼音　／　__VERSION__</div><h1>查词与下载</h1></div></header>
-<p>__COUNT__ 条中文 · 446 个快捷码 · __MIX__ 条中英混输 · __EN__ 条英文扩展</p>
+<p>__COUNT__ 条中文 · __SHORT__ 个快捷码 · __MIX__ 条中英混输 · __EN__ 条英文扩展</p>
 <div class="links"><a href="https://github.com/pipi242526/rime-jianyan#安装">安装说明</a><a href="https://github.com/pipi242526/rime-jianyan/releases/latest/download/Jianyan-Hare.zip">紫毫完整方案</a><a href="https://github.com/pipi242526/rime-jianyan/releases/latest/download/Jianyan-Mac.zip">Mac 增量包</a><a href="https://github.com/pipi242526/rime-jianyan/releases">更新记录</a><a href="https://github.com/pipi242526/rime-jianyan/actions">构建状态</a></div>
 <section>
 <div class="row"><input id="q" type="search" placeholder="中文、拼音、英文或九键数字" aria-label="查词" autocomplete="off"><select id="filter" aria-label="筛选词库"><option value="">所有扩展</option></select><button id="reset">重置</button></div>
