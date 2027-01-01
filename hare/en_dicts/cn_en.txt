@@ -1028,7 +1028,6 @@ Python 3.13	pythonthreepointonethree
 iPhone 17	iphoneyiqi
 iPhone 17	iphoneshiqi
 iPhone 17	iphoneoneseven
-华为Mate 90	huaweimate90
 华为Mate 90	huaweimatejiuling
 华为Mate 90	huaweimatejiushi
 AI助手	aizhushou
@@ -1219,10 +1218,8 @@ A2A	atwoa
 i人	iren
 e人	eren
 小米SU7	xiaomisuqi
-小米SU7	xiaomisu7
 华为Mate70	huaweimateqiling
 华为Mate70	huaweimateqishi
-华为Mate70	huaweimate70
 Pura70	puraqiling
 Pura70	puraqishi
 Pura70	purasevenzero
@@ -1245,11 +1242,9 @@ Mate 90 RS	matejiulingrs
 Mate 90 RS	matejiushirs
 Mate 90 RS	mateninezerors
 麒麟9050 Pro	qilinjiulingwulingpro
-麒麟9050 Pro	qilin9050pro
 麒麟9035	qilinjiulingsanwu
 小米18 Pro	xiaomiyibapro
 小米18 Pro	xiaomishibapro
-小米18 Pro	xiaomi18pro
 OPPO Find X10	oppofindxyiling
 OPPO Find X10	oppofindxshi
 OPPO Find X10	oppofindxonezero
@@ -2207,24 +2202,24 @@ UDP服务	udpfuwu
 UDP测试	udpceshi
 UDP故障	udpguzhang
 UDP错误	udpcuowu
-IPv4请求	ipv4qingqiu
-IPv4配置	ipv4peizhi
-IPv4连接	ipv4lianjie
-IPv4协议	ipv4xieyi
-IPv4设置	ipv4shezhi
-IPv4服务	ipv4fuwu
-IPv4测试	ipv4ceshi
-IPv4故障	ipv4guzhang
-IPv4错误	ipv4cuowu
-IPv6请求	ipv6qingqiu
-IPv6配置	ipv6peizhi
-IPv6连接	ipv6lianjie
-IPv6协议	ipv6xieyi
-IPv6设置	ipv6shezhi
-IPv6服务	ipv6fuwu
-IPv6测试	ipv6ceshi
-IPv6故障	ipv6guzhang
-IPv6错误	ipv6cuowu
+IPv4请求	ipvsiqingqiu
+IPv4配置	ipvsipeizhi
+IPv4连接	ipvsilianjie
+IPv4协议	ipvsixieyi
+IPv4设置	ipvsishezhi
+IPv4服务	ipvsifuwu
+IPv4测试	ipvsiceshi
+IPv4故障	ipvsiguzhang
+IPv4错误	ipvsicuowu
+IPv6请求	ipvliuqingqiu
+IPv6配置	ipvliupeizhi
+IPv6连接	ipvliulianjie
+IPv6协议	ipvliuxieyi
+IPv6设置	ipvliushezhi
+IPv6服务	ipvliufuwu
+IPv6测试	ipvliuceshi
+IPv6故障	ipvliuguzhang
+IPv6错误	ipvliucuowu
 VPN请求	vpnqingqiu
 VPN配置	vpnpeizhi
 VPN连接	vpnlianjie

@@ -30,7 +30,7 @@
     },
     "frost": {
       "sha256": "d1510996d669e303735933afbc3a81aafc501c468c9fa3cfb8767c4a9606da42",
-      "url": "https://raw.githubusercontent.com/gaboolic/rime-frost/cc4e98a43832c7ad69986d74b311767ea21211f4/cn_dicts_cell/exthot.dict.yaml"
+      "url": "https://raw.githubusercontent.com/gaboolic/rime-frost/8458c692b85ceb466de7d87a6cda93c25ff28182/cn_dicts_cell/exthot.dict.yaml"
     },
     "hare.zip": {
       "sha256": "4c870ecab5c84298d924ed7e46d9277b0710da63801739f35f15fd64acc0f703",
@@ -115,15 +115,19 @@
     "w-license": {
       "sha256": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
       "url": "https://raw.githubusercontent.com/amzxyz/rime-wanxiang/5d9b3a973c8ed64465bafb2154d6dc4f919315cf/LICENSE"
+    },
+    "wanxiang-lts-zh-hans.gram": {
+      "sha256": "f524299e34277883f36068ec2cd036bac91d16656c39f66279c91408aa0a742b",
+      "url": "https://github.com/amzxyz/rime-wanxiang-data/releases/download/LTS/wanxiang-lts-zh-hans.gram"
     }
   },
   "refs": {
     "aime": "6dc3b90e9936c6d87ea9c9297565f42c6b98f7c1",
     "base": "31ab2d1b4d0b12e94ec7346d9994998c4b02ff25",
-    "builder": "d2d789dff4dcdb7b694ed953ed70edc2d7306318",
+    "builder": "48d01efb51bc76790f6666cbcc8e391b562fccea",
     "dict": "dict-17be16fc",
     "essay": "231c194e114d0cdd33cb8efb436d31faac55b8bc",
-    "frost": "cc4e98a43832c7ad69986d74b311767ea21211f4",
+    "frost": "8458c692b85ceb466de7d87a6cda93c25ff28182",
     "ice": "1b6b7d8f02889df9a7fb17e6597bcb4b3835c8f9",
     "ling": "ebda35ed17a8c60935e25f0a9845507b1417e479",
     "ninan": "a262ba97684659a8b3b8788da83c4b9dbcd2124f",

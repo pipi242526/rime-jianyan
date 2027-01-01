@@ -1612,28 +1612,28 @@ IPv4	ipv4
 IPv4 address	ipv4address
 IPv4 network	ipv4network
 IPv4 routing	ipv4routing
-IPv4协议	ipv4xieyi
-IPv4故障	ipv4guzhang
-IPv4服务	ipv4fuwu
-IPv4测试	ipv4ceshi
-IPv4设置	ipv4shezhi
-IPv4请求	ipv4qingqiu
-IPv4连接	ipv4lianjie
-IPv4配置	ipv4peizhi
-IPv4错误	ipv4cuowu
+IPv4协议	ipvsixieyi
+IPv4故障	ipvsiguzhang
+IPv4服务	ipvsifuwu
+IPv4测试	ipvsiceshi
+IPv4设置	ipvsishezhi
+IPv4请求	ipvsiqingqiu
+IPv4连接	ipvsilianjie
+IPv4配置	ipvsipeizhi
+IPv4错误	ipvsicuowu
 IPv6	ipv6
 IPv6 address	ipv6address
 IPv6 network	ipv6network
 IPv6 routing	ipv6routing
-IPv6协议	ipv6xieyi
-IPv6故障	ipv6guzhang
-IPv6服务	ipv6fuwu
-IPv6测试	ipv6ceshi
-IPv6设置	ipv6shezhi
-IPv6请求	ipv6qingqiu
-IPv6连接	ipv6lianjie
-IPv6配置	ipv6peizhi
-IPv6错误	ipv6cuowu
+IPv6协议	ipvliuxieyi
+IPv6故障	ipvliuguzhang
+IPv6服务	ipvliufuwu
+IPv6测试	ipvliuceshi
+IPv6设置	ipvliushezhi
+IPv6请求	ipvliuqingqiu
+IPv6连接	ipvliulianjie
+IPv6配置	ipvliupeizhi
+IPv6错误	ipvliucuowu
 IP地址	ipdizh
 IP属地	ipshudi
 IQIYI	iqiyi
@@ -7338,14 +7338,6 @@ z逆变换	znibianhuan
 京都国际漫画博物馆	jing du guo ji man hua bo wu guan
 京都塔	jing du ta
 京都塔前	jing du ta qian
-京都外国语大学	5394939
-京都外国语大学	jing du wai guo yu da xue
-京都外国语短期大学	jing du wai guo yu duan qi da xue
-京都外大	jing du wai da
-京都外大前	53937
-京都外大前	jing du wai da qian
-京都外大西高中	5393949
-京都外大西高中	jing du wai da xi gao zhong
 京都大学吉田校区	jing du da xue ji tian xiao qu
 京都女子大学	jing du nv zi da xue
 京都工艺纤维大学	jing du gong yi xian wei da xue
@@ -16724,10 +16716,8 @@ z逆变换	znibianhuan
 半高柜	ban gao gui
 华严	hua yan
 华丰	hua feng
-华为Mate 90	huaweimate90
 华为Mate 90	huaweimatejiuling
 华为Mate 90	huaweimatejiushi
-华为Mate70	huaweimate70
 华为Mate70	huaweimateqiling
 华为Mate70	huaweimateqishi
 华丽人生	hua li ren sheng
@@ -23758,10 +23748,8 @@ z逆变换	znibianhuan
 小矢部市	xiao shi bu shi
 小票号	xiao piao hao
 小票找不到了	xiao piao zhao bu dao le
-小米18 Pro	xiaomi18pro
 小米18 Pro	xiaomishibapro
 小米18 Pro	xiaomiyibapro
-小米SU7	xiaomisu7
 小米SU7	xiaomisuqi
 小米YU7	xiaomiyuqi
 小组分工	xiao zu fen gong
@@ -57164,7 +57152,6 @@ z逆变换	znibianhuan
 鹿王院	lu wang yuan
 鹿角市	lu jiao shi
 麒麟9035	qilinjiulingsanwu
-麒麟9050 Pro	qilin9050pro
 麒麟9050 Pro	qilinjiulingwulingpro
 麓谷	lu gu
 麟游	lin you
