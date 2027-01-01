@@ -617,6 +617,10 @@ Clash for Android	clashforandroid
 ClashX	clashx
 ClashX Pro	clashxpro
 Claude	claude
+Claude 4.5	claude45
+Claude 4.5	claudefourpointfive
+Claude 4.5	claudesidianwu
+Claude 4.5	claudesiwu
 Claude Code	claudecode
 Claude Fable	claudefable
 Claude Fable 5	claudefable5
@@ -908,6 +912,12 @@ December	december
 DeepL	deepl
 DeepMind	deepmind
 DeepSeek	deepseek
+DeepSeek R1	deepseekr1
+DeepSeek R1	deepseekrone
+DeepSeek R1	deepseekryi
+DeepSeek V3	deepseekv3
+DeepSeek V3	deepseekvsan
+DeepSeek V3	deepseekvthree
 DeepSeek-R1	deepseekr1
 DeepSeek-R1	deepseekrone
 DeepSeek-R1	deepseekryi
@@ -1329,6 +1339,13 @@ Gboard	gboard
 GeekNote	geeknote
 Geekbench	geekbench
 Gemini	gemini
+Gemini 2.5	gemini25
+Gemini 2.5	geminierdianwu
+Gemini 2.5	geminierwu
+Gemini 2.5	geminitwopointfive
+Gemini 3	gemini3
+Gemini 3	geminisan
+Gemini 3	geminithree
 Gemini 3.8 Flash	gemini38flash
 Gemini 3.8 Flash	geminisanbaflash
 Gemini 3.8 Flash	geminisandianbaflash
@@ -3002,6 +3019,9 @@ Quiver	quiver
 Quora	quora
 QwQ	qwq
 Qwen	qwen
+Qwen 3	qwen3
+Qwen 3	qwensan
+Qwen 3	qwenthree
 Qwen2.5	qwen25
 Qwen2.5	qwenerdianwu
 Qwen2.5	qwenerwu
@@ -3587,6 +3607,9 @@ USB 3.2	usb32
 USB 3.2	usbsandianer
 USB 3.2	usbsaner
 USB 3.2	usbthreepointtwo
+USB 4	usb4
+USB 4	usbfour
+USB 4	usbsi
 USB充电器	usbchongdianqi
 USB接口	usbjiek
 USB接口	usbjieko
@@ -3763,6 +3786,9 @@ What You See Is What You Get	wysiwyg
 WhatsApp	whatsapp
 Whiley	whiley
 Wi-Fi	wifi
+Wi-Fi 7	wifi7
+Wi-Fi 7	wifiqi
+Wi-Fi 7	wifiseven
 Wi-Fi密码	wifimi
 Wi-Fi密码	wifimim
 Wi-Fi密码	wijianfimima

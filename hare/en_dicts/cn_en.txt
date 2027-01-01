@@ -1047,6 +1047,24 @@ GPT-5.5	gptfivepointfive
 USB 3.2	usbsaner
 USB 3.2	usbsandianer
 USB 3.2	usbthreepointtwo
+Claude 4.5	claudesiwu
+Claude 4.5	claudesidianwu
+Claude 4.5	claudefourpointfive
+Gemini 2.5	geminierwu
+Gemini 2.5	geminierdianwu
+Gemini 2.5	geminitwopointfive
+Gemini 3	geminisan
+Gemini 3	geminithree
+Qwen 3	qwensan
+Qwen 3	qwenthree
+DeepSeek R1	deepseekryi
+DeepSeek R1	deepseekrone
+DeepSeek V3	deepseekvsan
+DeepSeek V3	deepseekvthree
+Wi-Fi 7	wifiqi
+Wi-Fi 7	wifiseven
+USB 4	usbsi
+USB 4	usbfour
 AI助手	aizhushou
 AI绘画	aihuihua
 AI模型	aimoxing
