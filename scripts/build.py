@@ -287,10 +287,24 @@ def lexicon(layout):
             )
             and chinese(r[0])
         ):
-            hot[r[0]] = [r[1], current, hot.get(r[0], [0, 0, current])[2]]
-    hot = {w: a for w, a in hot.items() if current - a[1] <= 3}
+            if int(r[2]) > 0 and not re.search("工作室$|^它真的$|^游戏明星计划$", r[0]):
+                hot[r[0]] = [r[1], current, hot.get(r[0], [0, 0, current])[2]]
+    hot = {
+        w: a
+        for w, a in hot.items()
+        if current - a[1] <= 3 and not re.search("工作室$|^它真的$|^游戏明星计划$", w)
+    }
     for w, (p, last, first) in sorted(hot.items()):
-        add(w, p, 10 if last != current else 45 if first == current else 70, "hot_live")
+        add(
+            w,
+            p,
+            max(5, 25 - 7 * (current - last))
+            if last != current
+            else 35
+            if first == current
+            else 65,
+            "hot_live",
+        )
     # Compare new entries to Wanxiang and Essay. Do not blend incompatible raw counts.
     wan = {}
     extra = []
@@ -549,6 +563,9 @@ cn_en:
     entries += [f"{w}\t{k}\t100" for w, k, _ in short]
     entries += [f"{w}\t{num(p)}\t50" for w, p in lines("data/t9_priority.tsv")]
     write(t9_table, "\n".join(dict.fromkeys(entries)) + "\n")
+    from chat import build_chat
+
+    shutil.copyfile("data/t9.custom.yaml", H / "t9.custom.yaml")
     mac = O / "mac"
     write(
         mac / "jy_cn.dict.yaml",
@@ -591,9 +608,27 @@ jy_full:
     )
     patch = H / "rime_ice.custom.yaml"
     write(patch, correction_patch(patch.read_text()))
+    counts = build_chat(lines, num)
+    alter(
+        H / "t9.schema.yaml",
+        "    - table_translator@jy_mixed",
+        "    - table_translator@jy_mixed\n    - table_translator@jy_chat",
+    )
+    with (H / "t9.schema.yaml").open("a") as f:
+        f.write("""
+jy_chat:
+  dictionary: ""
+  user_dict: jy_chat
+  db_class: stabledb
+  enable_completion: false
+  enable_sentence: false
+  initial_quality: 2
+  comment_format: ["xform/^.+$//"]
+""")
     stats = {m: len(rs) for m, rs in mods.items()}
     stats.update(
         chat_short=len(short),
+        chat_codes=counts,
         english=len(enrows),
         mixed=len(mixrows) + len(full.splitlines()),
         prefixes=len(prefixes),

@@ -88,6 +88,7 @@ def inspect_public(root):
                 raise ValueError("Unexpected Mac file")
             if f.name.endswith(".custom.yaml") and str(rel) not in (
                 "hare/rime_ice.custom.yaml",
+                "hare/t9.custom.yaml",
                 "hare/radical_pinyin.custom.yaml",
                 "hare/melt_eng.custom.yaml",
             ):

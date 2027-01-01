@@ -341,7 +341,16 @@ def run(reuse=False):
         result["step"]["short"][1] == len(t9["short"])
         and result["step"]["common"][2] >= 458
     )
-    assert result["prefix"][2] == 0 and result["prefix"][1] < len(prefix) * 0.08
+    chat_codes = json.loads((B / "chat.json").read_text())
+    unexpected = [
+        k for k in changes if k not in chat_codes or b[k][:1] != [chat_codes[k][0]]
+    ]
+    result["prefix_unrelated"] = len(unexpected)
+    assert result["prefix"][2] == 0 and len(unexpected) < len(prefix) * 0.08
+    assert (
+        "table_translator@jy_chat"
+        not in (phone / "build/rime_ice.schema.yaml").read_text()
+    )
     for m in ("common", "frequent", "chat", "day", "holdout", "stress"):
         assert result["phone"][m][1] >= result["v2"][m][1] - (
             {"frequent": 5, "chat": 3, "holdout": 2, "stress": 3, "common": 0}.get(m, 1)
@@ -349,6 +358,9 @@ def run(reuse=False):
     result["wanxiang"] = grammar_test(t9, result["phone"])
     result["wanxiang_reference"] = grammar_test(t9, result["phone"], reference=True)
     result["checks"] = safeguards(phone, desktop, t9, b)
+    from chat_test import evaluate
+
+    result["conversation"] = evaluate(t9, stats)
     write(B / "report.json", json.dumps(result, ensure_ascii=False, indent=1))
     return result
 

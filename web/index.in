@@ -70,7 +70,7 @@ function find(q,filter){
 }
 const $=id=>document.getElementById(id);
 function add(parent,tag,s){let item=document.createElement(tag);item.textContent=s;parent.append(item);return item}
-for(let [id,name] of [['mixed','中英混输'],['en','英文扩展'],['trigger','九键中文触发']])add($('filter'),'option',name).value=id;
+for(let [id,name] of [['mixed','中英混输'],['en','英文扩展'],['trigger','九键中文触发'],['chat','九键简拼与补全']])add($('filter'),'option',name).value=id;
 for(let e of document.querySelectorAll('.demo button'))e.onclick=()=>{$('filter').value='';$('q').value=e.textContent;search()};
 function picked(){return files.filter(f=>$(f.id).checked)}
 function update(){let list=picked();$('status').textContent='已选 '+list.length+' 个模块，共 '+list.reduce((t,f)=>t+f.count,0)+' 行';$('save').disabled=!list.length}

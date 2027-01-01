@@ -25,6 +25,10 @@ repos = dict(
 )
 MODEL = "wanxiang-lts-zh-hans.gram"
 pins = {
+    "rime117.tar.bz2": (
+        "https://github.com/rime/librime/releases/download/1.17.0/rime-33e7814-macOS-universal.tar.bz2",
+        "11d8dc663c6ec06d5ccb6111ba664a9e7b631b703ac6acd07cffbac664021850",
+    ),
     MODEL: (
         "https://github.com/amzxyz/rime-wanxiang-data/releases/download/LTS/" + MODEL,
         "f524299e34277883f36068ec2cd036bac91d16656c39f66279c91408aa0a742b",

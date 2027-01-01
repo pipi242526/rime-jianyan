@@ -135,6 +135,19 @@ def package():
     others = [
         [w.split("#")[0], k, "中文触发", "trigger", z] for w, (z, k) in alias.items()
     ]
+    codes = json.loads((B / "chat.json").read_text())
+    assert len(codes) == sum(stats["chat_codes"].values())
+    assert report["conversation"]["lts117"]["short"] == [len(shorts)] * 3
+    hints = {
+        "initial": "逐字首字母",
+        "minus1": "少一键",
+        "minus2": "少两键",
+        "syllable1": "少一个音节",
+        "syllable2": "少两个音节",
+    }
+    others.extend(
+        [w, k, "九键聊天", "chat", hints[kind]] for k, (w, kind, _) in codes.items()
+    )
     full = json.loads((B / "full.json").read_text())
     labels = {
         k: label
@@ -198,6 +211,8 @@ def package():
         + """
  const assert=require('node:assert/strict'),fs=require('node:fs');
  assert.equal(find('','chat_short').length,expectedShort);
+ assert.ok(find('','chat').length>=5000);
+ assert.ok(find('6626956','chat').some(r=>r.word==='你那边忙完了吗'));
  for(let q of ['我不知道','wbzd','929326'])assert.equal(find(q,'')[0].word,'我不知道');
  assert.ok(find('749697','trigger').some(r=>r.word==='AI助手'));
  assert.ok(find('githubcangku','mixed').some(r=>r.word==='GitHub仓库'));
@@ -268,6 +283,7 @@ def package():
     prev = C / "previous.tsv"
     old = set(prev.read_text().splitlines()) if prev.exists() else set()
     vocab = {w + "\t" + p for w, p, *_ in cn + mixed + en + shorts}
+    vocab.update(w + "\t" + k for k, (w, _, _) in codes.items())
     # Do not republish retired words or keys from an older public snapshot.
     write(O / "vocabulary.tsv", "\n".join(sorted(vocab)) + "\n")
     write(
@@ -278,6 +294,8 @@ def package():
     log = f"""# 简言拼音 {version}
 
 九键纯中文扩展 {len(cn):,} 条，快捷码 {len(shorts)} 条，英文扩展 {len(en):,} 条，中英混输 {len(mixed):,} 条。九键中文触发 {len(alias)} 组。混输编码包含全键盘专用的 {stats["technical"]} 个技术缩写和 {stats["prefixes"]} 个前缀。
+
+紫毫完整方案另有九键简拼 {stats["chat_codes"]["initial"]:,} 码，少按一至两键或音节的补全 {len(codes) - stats["chat_codes"]["initial"]:,} 码。九键同音候选上限 3，模型由紫毫管理。
 
 本版紫毫九键和 26 键共用一张中文主词表，各自保留排序和输入规则。学习库留在设备上。九键最多生成三个整句候选。混输中的数字用拼音输入，试打 `ipvsipeizhi`、`ipvliuqingqiu`、`xiaomisuqi`。Mac 采用独立词频，提供手动安装、手动更新和 Plum 配方，无需后台任务。旧版定时任务的移除方法见 README。
 

@@ -141,10 +141,10 @@ def deploy(d):
     assert (d / "build/rime_ice.schema.yaml").exists()
 
 
-def query(d, schema, keys, step=False, metric=None):
+def query(d, schema, keys, step=False, metric=None, engine=None):
     keys = list(dict.fromkeys(keys))
     with (B / (d.name + "." + schema + ".log")).open("a") as log:
-        args = [B / "engine", schema] + (["step"] if step else [])
+        args = [engine or B / "engine", schema] + (["step"] if step else [])
         out = subprocess.run(
             timed(metric, args) if metric else args,
             cwd=d,

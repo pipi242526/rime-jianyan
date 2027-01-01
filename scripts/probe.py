@@ -6,7 +6,7 @@ from sources import C, MODEL, pins
 import hashlib
 
 
-def stage(name="phone", grammar=False, reference=False):
+def stage(name="phone", grammar=False, reference=False, deployer=deploy):
     d = B / name
     if d.exists():
         shutil.rmtree(d)
@@ -21,9 +21,9 @@ def stage(name="phone", grammar=False, reference=False):
             "patch:\n  grammar:\n    language: wanxiang-lts-zh-hans\n    collocation_max_length: 5\n    collocation_min_length: 2\n  translator/contextual_suggestions: true\n",
         )
     if reference:
-        assert grammar and not (d / "t9.custom.yaml").exists()
+        assert grammar
         shutil.copyfile("tests/wanxiang-t9.yaml", d / "t9.custom.yaml")
-    deploy(d)
+    deployer(d)
     return d
 
 

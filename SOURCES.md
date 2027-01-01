@@ -12,6 +12,6 @@
 - [GitHub Linguist](https://github.com/github-linguist/linguist) 中的编程语言标准名称按 MIT 许可筛选使用，版权归 GitHub, Inc. 所有。
 - [日本邮便](https://www.post.japanpost.jp/service/search/zipcode/download/utf-zip.html) 行政区名称用于增补日本地名，转换汉字和中文读音。[数据说明](https://www.post.japanpost.jp/zipcode/dl/utf-readme.html)
 - [简言初始四表参考版本](https://github.com/2ouf3i/rime-hotwords-dict/tree/a262ba97684659a8b3b8788da83c4b9dbcd2124f/dict)、[AIME 初始版](https://github.com/zoolapp/aime-dicts/tree/6dc3b90e9936c6d87ea9c9297565f42c6b98f7c1/feeds)、[白霜初始版](https://github.com/gaboolic/rime-frost/blob/018656a2cc99f580acb108d0d1c7e7f742766a7e/cn_dicts_cell/exthot.dict.yaml)。初始版词条保留在 data/seed，另含简言编写的额外表达和快捷码。
-- [鼠须管](https://github.com/rime/squirrel) 与 [librime](https://github.com/rime/librime) 仅用于本地或 CI 编译验证。pypinyin 和 OpenCC 仅用于构建，安装依赖见 requirements.txt。
+- [鼠须管](https://github.com/rime/squirrel) 与 [librime](https://github.com/rime/librime) 仅用于本地或 CI 编译验证。另以校验锁定的 [librime 1.17.0](https://github.com/rime/librime/releases/tag/1.17.0) 在独立目录部署和试打。九键聊天数字编码由 Ninan 公开口语表和项目自编问句生成，采用原词读音并过滤冲突。pypinyin 和 OpenCC 仅用于构建，安装依赖见 requirements.txt。
 
 rime-selected 的第三方表未随包发布。已采用雾凇包含的现代汉语与技术词汇，并由上述来源补充。

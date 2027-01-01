@@ -8,3 +8,8 @@ macOS iOS iPadOS Windows Android Linux | 系统 升级 更新 兼容性 设备 �
 Excel Word PowerPoint PDF | 文件 格式 文档 模板 页面 导出 转换 打印 合并
 AI | 实习 岗位 服务 部署 时代 产品 咨询 顾问 创业 工具 软件 图片 视频 音频 绘图 画图 写作 生成 内容 课程 技术 研究 应用 产业 方案 成本 公司 搜索 翻译 助手 办公 总结 总结一下 报告 面试 分析 训练 推理 代理 平台 开发 插件 助理 编程 模型 算力 服务器 工作流 能力 提效
 DNS HTTP HTTPS SSH SSL TCP UDP IPv4 IPv6 VPN CDN API | 请求 配置 连接 协议 设置 服务 测试 故障 错误
+Codex Cursor Claude ChatGPT Gemini DeepSeek Copilot | 客户端 桌面版 终端 权限 工作区 上下文 智能体 代码审查 插件 使用量 配额
+MCP API SDK OAuth Docker Kubernetes GitHub GitLab Cloudflare | 配置文件 服务端 客户端 调试 日志 文档 接口 示例 请求 响应 错误
+OpenAI Anthropic Gemini DeepSeek | 访问令牌 接口密钥 模型列表 调用次数 计费 额度
+GitHub GitLab | 合并请求 代码审查 持续集成 部署 密钥 权限 远程仓库
+IPv4 IPv6 | 地址 路由 端口 网络 代理

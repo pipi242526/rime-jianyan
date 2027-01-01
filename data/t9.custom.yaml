@@ -1,0 +1,10 @@
+# Only tune T9 scoring. The app selects and manages the model.
+patch:
+  grammar/collocation_max_length: 6
+  grammar/collocation_min_length: 2
+  grammar/collocation_penalty: -14
+  grammar/non_collocation_penalty: -6
+  grammar/weak_collocation_penalty: -100
+  grammar/rear_penalty: -18
+  translator/contextual_suggestions: false
+  translator/max_homophones: 3
