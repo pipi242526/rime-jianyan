@@ -1,0 +1,20 @@
+# Rime schema
+# encoding: utf-8
+# Dependency-only schema to compile jy_chat into mmap binary tables.
+schema:
+  schema_id: jy_chat
+  name: 简言九键补全
+  version: "1"
+
+speller:
+  alphabet: "23456789"
+  delimiter: " "
+
+translator:
+  dictionary: jy_chat
+  prism: jy_chat
+  enable_user_dict: false
+  enable_completion: false
+  enable_sentence: false
+  enable_encoder: false
+  encode_commit_history: false

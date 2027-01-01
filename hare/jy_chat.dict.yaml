@@ -1,6 +1,12 @@
-# Rime table
-#@/db_name	jy_chat.txt
-#@/db_type	tabledb
+# Rime dictionary
+# encoding: utf-8
+# Jianyan T9 chat aliases (compiled read-only, excluded from userdb).
+---
+name: jy_chat
+version: "1.f20dfb326caf"
+sort: by_weight
+use_preset_vocabulary: false
+...
 把菜单发我	2222432632	9600
 把菜单发我	22224326329	9600
 爸爸回来了	22224845245	9600

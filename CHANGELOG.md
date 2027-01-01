@@ -1,4 +1,4 @@
-# 简言拼音 v2027.01.01.7.1
+# 简言拼音 v2027.01.01.9.1
 
 九键纯中文扩展 52,926 条，快捷码 443 条，英文扩展 2,518 条，中英混输 2,039 条。九键中文触发 40 组。混输编码包含全键盘专用的 44 个技术缩写和 74 个前缀。
 
@@ -12,4 +12,4 @@
 
 紫毫远程导入 `pipi242526/rime-jianyan`，分支 `stable`，目录 `hare`。Jianyan-Hare 是全方案，Jianyan-CN 是供内置雾凇使用的纯中文叠加词库，两者任选。Mac 使用 Jianyan-Mac，离线查词使用 Jianyan-Offline。
 
-[版本来源](https://github.com/pipi242526/rime-jianyan/blob/v2027.01.01.7.1/sources.json) · [词条变更](https://github.com/pipi242526/rime-jianyan/blob/v2027.01.01.7.1/changes.tsv) · [测试结果](https://github.com/pipi242526/rime-jianyan/blob/v2027.01.01.7.1/tests.json)
+[版本来源](https://github.com/pipi242526/rime-jianyan/blob/v2027.01.01.9.1/sources.json) · [词条变更](https://github.com/pipi242526/rime-jianyan/blob/v2027.01.01.9.1/changes.tsv) · [测试结果](https://github.com/pipi242526/rime-jianyan/blob/v2027.01.01.9.1/tests.json)

@@ -432,3 +432,4 @@ jy_full:
   enable_completion: false
   enable_sentence: false
   initial_quality: 9
+  comment_format: ["xform/^.+$//"]

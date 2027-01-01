@@ -27,6 +27,7 @@ schema:
   description: |
     中文九键 for 仓输入法 & 元书输入法
   dependencies:
+    - jy_chat
     - melt_eng     # 英文输入，作为次翻译器挂载到拼音方案（只认滑动划出的字母）
 
 engine:
@@ -152,10 +153,12 @@ cn_en:
   enable_completion: false
 
 jy_chat:
-  dictionary: ""
-  user_dict: jy_chat
-  db_class: stabledb
+  dictionary: jy_chat
+  prism: jy_chat
+  enable_user_dict: false
   enable_completion: false
   enable_sentence: false
-  initial_quality: 2
+  enable_encoder: false
+  encode_commit_history: false
+  initial_quality: 5
   comment_format: ["xform/^.+$//"]
