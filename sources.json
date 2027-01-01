@@ -104,6 +104,10 @@
       "sha256": "814d70ebebab69d4c62fd03f5ec04e113716310fa9d04ec73c9172a639f13376",
       "url": "https://www.post.japanpost.jp/service/search/zipcode/download/utf/zip/utf_ken_all.zip"
     },
+    "rime117.tar.bz2": {
+      "sha256": "11d8dc663c6ec06d5ccb6111ba664a9e7b631b703ac6acd07cffbac664021850",
+      "url": "https://github.com/rime/librime/releases/download/1.17.0/rime-33e7814-macOS-universal.tar.bz2"
+    },
     "rime_api.h": {
       "sha256": "6eb5629162c44761e7b878f1b122f464de5c8685bd3cd5ac1e8519badc6d6424",
       "url": "https://raw.githubusercontent.com/rime/librime/1.17.0/src/rime_api.h"
@@ -124,7 +128,7 @@
   "refs": {
     "aime": "6dc3b90e9936c6d87ea9c9297565f42c6b98f7c1",
     "base": "31ab2d1b4d0b12e94ec7346d9994998c4b02ff25",
-    "builder": "48d01efb51bc76790f6666cbcc8e391b562fccea",
+    "builder": "0cd40d52f5eff7ba57f2e9ec6d0adb909647ee5a",
     "dict": "dict-17be16fc",
     "essay": "231c194e114d0cdd33cb8efb436d31faac55b8bc",
     "frost": "8458c692b85ceb466de7d87a6cda93c25ff28182",

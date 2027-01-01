@@ -3,7 +3,7 @@
 # Jianyan • GPL-3.0. See SOURCES.md and licenses/ for credits and changes.
 ---
 name: jy_cn
-version: "1.64aa4361b288"
+version: "1.a7bddc7030f5"
 sort: by_weight
 use_preset_vocabulary: false
 ...
@@ -413,14 +413,11 @@ use_preset_vocabulary: false
 自己调	zi ji tiao	35
 尊嘟	zun du	25
 尊嘟吗	zun du ma	35
-党纪学习教育	dang ji xue xi jiao yu	70
-它真的	ta zhen de	70
-成毅工作室	cheng yi gong zuo shi	70
-手机爹	shou ji die	70
-旅游搭子	lv you da zi	70
-本来上班就烦	ben lai shang ban jiu fan	70
-游戏明星计划	you xi ming xing ji hua	70
-米家游戏	mi jia you xi	70
+党纪学习教育	dang ji xue xi jiao yu	65
+手机爹	shou ji die	65
+旅游搭子	lv you da zi	65
+本来上班就烦	ben lai shang ban jiu fan	65
+米家游戏	mi jia you xi	65
 龟山市	gui shan shi	55
 伊势市	yi shi shi	10
 伊贺市	yi he shi	10

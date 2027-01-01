@@ -3,7 +3,7 @@
 # Jianyan • GPL-3.0. See SOURCES.md and licenses/ for credits and changes.
 ---
 name: jy_en
-version: "1.e964d98c00e4"
+version: "1.b7d19254b6c3"
 sort: by_weight
 use_preset_vocabulary: false
 ...
@@ -13,6 +13,12 @@ Windows 11	windows11	75
 Python 3.12	python312	75
 Python 3.13	python313	75
 iPhone 17	iphone17	75
+Python 3.14	python314	75
+Python 3.15	python315	75
+HTTP 3	http3	75
+GPT-5.4	gpt54	75
+GPT-5.5	gpt55	75
+USB 3.2	usb32	75
 GitHub	github	120
 OpenAI	openai	120
 ChatGPT	chatgpt	120

@@ -53,6 +53,7 @@ engine:
     - lua_translator@*uuid          # UUID，与 26 键一致：划出 uuid 即生成一个
     - table_translator@cn_en
     - table_translator@jy_mixed
+    - table_translator@jy_chat
     - table_translator@melt_eng_letters # 英文输入：只认滑动划出的字母，点按的数字不查英文
     - lua_translator@*calc_translator    # 计算器
     - lua_translator@*force_gc           # 暴力 GC
@@ -149,3 +150,12 @@ jy_mixed:
   initial_quality: 10
 cn_en:
   enable_completion: false
+
+jy_chat:
+  dictionary: ""
+  user_dict: jy_chat
+  db_class: stabledb
+  enable_completion: false
+  enable_sentence: false
+  initial_quality: 2
+  comment_format: ["xform/^.+$//"]
