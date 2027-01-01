@@ -1,33 +1,129 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>简言拼音 · 查词与下载</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f6f2;color:#1d3535;font:16px/1.6 system-ui,sans-serif}main{max-width:990px;margin:auto;padding:32px 18px}small,p,#total{font-size:14px;color:#486461}h1{font-size:30px;margin:6px 0}section,details{margin:22px 0;background:white;border:1px solid #dce5df;border-radius:16px;padding:18px}summary,button,label{cursor:pointer}summary{font-weight:bold}input,button,select{accent-color:#146355;font:inherit;min-height:42px;border-radius:9px;padding:6px 12px;border:1px solid #b8cfca;color:inherit;background:white;max-width:100%}input[type=checkbox]{vertical-align:middle;margin:0 6px 0 0;min-height:0}button:hover{background:#dbeee3}button:disabled{opacity:.42;cursor:default}#save{background:#146355;color:white}.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}#q{flex:1;min-width:200px}#modules{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:10px;margin:18px 0}#total{margin:16px 0}article{display:grid;grid-template-columns:1.1fr 1fr .8fr;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #e1ebe5;overflow-wrap:anywhere}b{font-weight:600}small{display:block}code{font:600 17px/1.45 ui-monospace,monospace;color:#146355}nav{justify-content:center;margin:16px 0 0}.tag{color:#146355;letter-spacing:1px;font-size:14px}#toggle{min-height:auto}@media(max-width:620px){article{grid-template-columns:1fr 1fr}article>:last-child{grid-column:1/-1}main{padding:18px 12px}section,details{padding:14px}#q{flex-basis:100%}h1{font-size:25px}}
-
-a{color:#106257;font-weight:550;text-decoration-thickness:1px;text-underline-offset:4px}
-.links{display:flex;gap:16px;flex-wrap:wrap;font-size:15px}
-.brand{display:flex;align-items:center;gap:16px}.stamp{width:60px;height:60px;display:grid;place-items:center;background:#105548;color:white;border-radius:16px;font:36px Georgia,serif}
-.tag{font-size:13px}.demo{background:#edf5ee;padding:12px 15px;border-radius:9px;color:#23483f;font-size:14px}.demo button{margin:3px 4px 3px 0;padding:2px 8px;font-size:14px;min-height:32px}
-.import-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0;padding:12px 14px;background:#edf5ee;border-radius:12px;font-size:14px}.import-item{display:flex;align-items:center;gap:6px}.import-item code{font-size:14px;background:white;padding:3px 7px;border-radius:6px;border:1px solid #cde0d8}.copy{min-height:30px;padding:2px 9px;font-size:13px}
+:root{
+  --bg:#ffffff;--surface:#fafafa;--ink:#18181b;--muted:#6b7280;--line:#e5e7eb;--hover:#f4f4f5;--btn:#18181b;--btn-ink:#ffffff;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#111113;--surface:#18181b;--ink:#f4f4f5;--muted:#a1a1aa;--line:#27272a;--hover:#1f1f23;--btn:#f4f4f5;--btn-ink:#111113;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:760px;margin:0 auto;padding:48px 20px 64px}
+header{margin-bottom:28px}
+.title{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font-size:24px;font-weight:600;letter-spacing:-0.01em;margin:0}
+.ver{font:13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.meta{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+nav.links{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px;font-size:14px}
+a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px;transition:border-color .15s}
+a:hover{border-color:var(--ink)}
+.import{display:grid;grid-template-columns:1.8fr .8fr .7fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:24px 0 28px}
+.import button{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:2px;padding:12px 12px;transition:background .15s}
+.import button+button{border-left:1px solid var(--line)}
+.import button:hover{background:var(--surface)}
+.import span{font-size:12px;color:var(--muted)}
+.import code{font:13.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+.import button.copied span{color:var(--ink)}
+.search-bar{display:flex;gap:8px;flex-wrap:wrap}
+input[type=search],select,button.ui{font:inherit;font-size:14px;height:38px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);outline:none}
+input[type=search]{flex:1;min-width:190px}
+input[type=search]:focus,select:focus{border-color:var(--ink)}
+button.ui{cursor:pointer;background:var(--bg);white-space:nowrap}
+button.ui:hover:not(:disabled){background:var(--hover)}
+button.ui:disabled{opacity:.38;cursor:default}
+button#save{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+button#save:hover:not(:disabled){opacity:.88;background:var(--btn)}
+.demo{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:10px 0 0;font-size:13px;color:var(--muted)}
+.demo button{all:unset;cursor:pointer;color:var(--muted);border-bottom:1px dashed var(--line)}
+.demo button:hover{color:var(--ink);border-color:var(--ink)}
+#total{margin:18px 0 8px;font-size:13px;color:var(--muted)}
+#results article{display:grid;grid-template-columns:1.25fr 1fr .85fr;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#results b{font-weight:550;font-size:15px}
+#results small{display:block;font-size:12.5px;color:var(--muted)}
+#results code{font:14px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+#results article>:last-child{text-align:right}
+.pager{display:flex;justify-content:center;align-items:center;gap:12px;margin:20px 0 32px;font-size:13px;color:var(--muted)}
+details{border-top:1px solid var(--line);padding:16px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:550;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--muted);font-weight:400;font-size:18px;line-height:1}
+details[open] summary::after{content:"−"}
+details p{margin:10px 0;font-size:13.5px;color:var(--muted)}
+#modules{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:8px;margin:14px 0 16px}
+#modules label{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;cursor:pointer;background:var(--surface)}
+#modules input[type=checkbox]{accent-color:var(--ink);margin:0}
+#modules small{width:100%;padding-left:20px;font:12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--muted)}
+.mod-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#status{font-size:13px;color:var(--muted);margin-left:4px}
+footer{margin-top:28px;font-size:12.5px;color:var(--muted)}
+@media(max-width:600px){
+  main{padding:28px 16px 48px}
+  .import{grid-template-columns:1fr}
+  .import button+button{border-left:none;border-top:1px solid var(--line)}
+  #results article{grid-template-columns:1fr auto}
+  #results article>:last-child{grid-column:1/-1;text-align:left}
+  input[type=search]{flex-basis:100%}
+}
 </style>
 <main>
-<header class="brand"><div class="stamp">言</div><div><div class="tag">简言拼音　／　__VERSION__</div><h1>查词与下载</h1></div></header>
-<p>__COUNT__ 条中文 · __SHORT__ 个快捷码 · __MIX__ 条中英混输 · __EN__ 条英文扩展</p>
-<div class="links"><a href="https://github.com/pipi242526/rime-jianyan#安装">安装说明</a><a href="https://github.com/pipi242526/rime-jianyan/releases/latest/download/Jianyan-Hare.zip">紫毫完整方案</a><a href="https://github.com/pipi242526/rime-jianyan/releases/latest/download/Jianyan-Mac.zip">Mac 增量包</a><a href="https://github.com/pipi242526/rime-jianyan/releases">更新记录</a><a href="https://github.com/pipi242526/rime-jianyan/actions">构建状态</a></div>
-<div class="import-bar" aria-label="紫毫远程导入参数"><b>紫毫远程导入</b><span class="import-item">仓库 <code>pipi242526/rime-jianyan</code><button class="copy" data-copy="pipi242526/rime-jianyan" type="button">复制</button></span><span class="import-item">分支 <code>stable</code><button class="copy" data-copy="stable" type="button">复制</button></span><span class="import-item">目录 <code>hare</code><button class="copy" data-copy="hare" type="button">复制</button></span></div>
-<section>
-<div class="row"><input id="q" type="search" placeholder="中文、拼音、英文或九键数字" aria-label="查词" autocomplete="off"><select id="filter" aria-label="筛选词库"><option value="">所有扩展</option></select><button id="reset">重置</button></div>
-<p class="demo">试一试　<button>749697</button><button>我不知道</button><button>GitHub仓库</button><button>你在干嘛呀</button></p>
-<div id="total" aria-live="polite"></div><div id="results"></div>
-<nav class="row"><button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button></nav>
+<header>
+  <div class="title"><h1>简言拼音</h1><span class="ver">__VERSION__</span></div>
+  <p class="meta">__COUNT__ 条中文 · __SHORT__ 条快捷码 · __MIX__ 条混输 · __EN__ 条英文</p>
+  <nav class="links">
+    <a href="https://github.com/pipi242526/rime-jianyan#安装">安装说明</a>
+    <a href="https://github.com/pipi242526/rime-jianyan/releases/latest/download/Jianyan-Hare.zip">紫毫方案</a>
+    <a href="https://github.com/pipi242526/rime-jianyan/releases/latest/download/Jianyan-Mac.zip">Mac 增量包</a>
+    <a href="https://github.com/pipi242526/rime-jianyan/releases">更新记录</a>
+    <a href="https://github.com/pipi242526/rime-jianyan/actions">构建状态</a>
+  </nav>
+</header>
+
+<div class="import" aria-label="紫毫远程导入参数（点击复制）">
+  <button class="copy" data-copy="pipi242526/rime-jianyan" type="button"><span>仓库（点击复制）</span><code>pipi242526/rime-jianyan</code></button>
+  <button class="copy" data-copy="stable" type="button"><span>分支</span><code>stable</code></button>
+  <button class="copy" data-copy="hare" type="button"><span>目录</span><code>hare</code></button>
+</div>
+
+<section aria-label="词条检索">
+  <div class="search-bar">
+    <input id="q" type="search" placeholder="输入中文、拼音、英文或九键数字" aria-label="查词" autocomplete="off">
+    <select id="filter" aria-label="筛选词库"><option value="">全部扩展</option></select>
+    <button class="ui" id="reset" type="button">重置</button>
+  </div>
+  <div class="demo">示例<button type="button">749697</button><button type="button">我不知道</button><button type="button">GitHub仓库</button><button type="button">你在干嘛呀</button><button type="button">claudesidianwu</button></div>
+  <div id="total" aria-live="polite"></div>
+  <div id="results"></div>
+  <div class="pager"><button class="ui" id="prev" type="button">上一页</button><span id="page"></span><button class="ui" id="next" type="button">下一页</button></div>
 </section>
-<details><summary>按模块下载中文扩展词库</summary>
-<p>适用于内置雾凇的自定义词库。勾选只影响 ZIP 下载。若要自动更新、中文触发混合词及英文扩展，请按安装说明导入完整方案。</p>
-<div id="modules"></div>
-<div class="row"><button id="save">下载所选词库</button><button id="all">全部选中</button><button id="none">全部取消</button><small id="status"></small></div>
+
+<details>
+  <summary>按模块下载纯中文扩展</summary>
+  <p>供内置雾凇的自定义词库使用，勾选只在浏览器本地打包 ZIP。需要远程自动更新、中文触发混输与英文扩展时，请直接使用紫毫完整方案。</p>
+  <div id="modules"></div>
+  <div class="mod-actions"><button class="ui" id="save" type="button">下载所选 ZIP</button><button class="ui" id="all" type="button">全选</button><button class="ui" id="none" type="button">清空</button><span id="status"></span></div>
 </details>
-<details><summary>本版测试与数据来源</summary><p>__QA__</p><p>__PERF__</p><p>在 macOS 隔离环境中用真实 Rime 引擎试打。设备学习记录、模型版本可能改变候选顺序。</p><div class="links"><a href="https://github.com/pipi242526/rime-jianyan/blob/stable/tests.json">完整报告</a><a href="https://github.com/pipi242526/rime-jianyan/blob/stable/performance.json">资源测量</a><a href="https://github.com/pipi242526/rime-jianyan/blob/stable/sources.json">上游版本</a><a href="https://github.com/pipi242526/rime-jianyan/blob/main/SOURCES.md">来源与许可</a></div></details>
-<p>中文分包对应独立九键扩展，查词不含雾凇底库。Mac 与紫毫按各自底库去重。中文触发词优先显示中文。技术缩写和前缀补全适用于 Mac 和 26 键。搜索与分包在浏览器本地完成。</p>
+
+<details>
+  <summary>实测数据与构建来源</summary>
+  <p>__QA__</p>
+  <p>__PERF__</p>
+  <p>以上结果来自 macOS 隔离环境的真实 Rime 引擎回归，设备上的个人学词与模型选择会影响实际顺序。</p>
+  <nav class="links">
+    <a href="https://github.com/pipi242526/rime-jianyan/blob/stable/tests.json">tests.json</a>
+    <a href="https://github.com/pipi242526/rime-jianyan/blob/stable/performance.json">performance.json</a>
+    <a href="https://github.com/pipi242526/rime-jianyan/blob/stable/sources.json">sources.json</a>
+    <a href="https://github.com/pipi242526/rime-jianyan/blob/main/SOURCES.md">来源与许可</a>
+  </nav>
+</details>
+
+<footer>本页仅检索简言扩展词条，不含雾凇底库；搜索与打包均在浏览器本地完成。</footer>
 </main>
 <script>
 const files=__DATA__, readings=__READINGS__;
@@ -74,9 +170,13 @@ const $=id=>document.getElementById(id);
 function add(parent,tag,s){let item=document.createElement(tag);item.textContent=s;parent.append(item);return item}
 for(let [id,name] of [['mixed','中英混输'],['en','英文扩展'],['trigger','九键中文触发'],['chat','九键简拼与补全']])add($('filter'),'option',name).value=id;
 for(let e of document.querySelectorAll('.demo button'))e.onclick=()=>{$('filter').value='';$('q').value=e.textContent;search()};
-for(let e of document.querySelectorAll('.copy'))e.onclick=async()=>{try{await navigator.clipboard.writeText(e.dataset.copy);let old=e.textContent;e.textContent='已复制';setTimeout(()=>e.textContent=old,1200)}catch(_){e.textContent='手动复制'}};
+for(let e of document.querySelectorAll('.copy'))e.onclick=async()=>{
+ const label=e.querySelector('span'),orig=label.textContent;
+ try{await navigator.clipboard.writeText(e.dataset.copy);label.textContent='已复制';e.classList.add('copied');setTimeout(()=>{label.textContent=orig;e.classList.remove('copied')},1200)}
+ catch(_){label.textContent='请手动复制';setTimeout(()=>label.textContent=orig,1500)}
+};
 function picked(){return files.filter(f=>$(f.id).checked)}
-function update(){let list=picked();$('status').textContent='已选 '+list.length+' 个模块，共 '+list.reduce((t,f)=>t+f.count,0)+' 行';$('save').disabled=!list.length}
+function update(){let list=picked();$('status').textContent='已选 '+list.length+' 项 · '+list.reduce((t,f)=>t+f.count,0).toLocaleString()+' 行';$('save').disabled=!list.length}
 for(let f of files){
  let l=add($('modules'),'label',''),box=add(l,'input','');box.id=f.id;box.type='checkbox';box.checked=true;box.onchange=update;l.append(f.title+' · '+f.count);add(l,'small',f.id+'.dict.yaml');
  add($('filter'),'option',f.title).value=f.id;
@@ -86,15 +186,17 @@ $('save').onclick=()=>{let list=picked();if(!list.length)return;let url=URL.crea
 let page=0,selected=rows;
 function render(){
  let start=page*40,part=selected.slice(start,start+40),max=Math.ceil(selected.length/40);
- $('total').textContent=selected.length?'共 '+selected.length+' 条记录，当前显示第 '+(start+1)+' 至 '+(start+part.length)+' 条':'扩展包中没有匹配的条目。';
+ $('total').textContent=selected.length?selected.length.toLocaleString()+' 条结果（第 '+(start+1)+'–'+(start+part.length)+' 条）':'扩展包中没有匹配条目。';
  $('results').replaceChildren();
  for(let r of part){
   let a=add($('results'),'article',''),w=add(a,'div','');add(w,'b',r.word);add(w,'small',r.py);
-  let key=add(a,'div','');add(key,'code',r.key);add(key,'small',r.kind|| (r.short?'快捷码':'完整拼音'));add(a,'small',r.id==='en'?'AIME · 万象 · 雾凇 · Linguist':r.id==='mixed'?'简言 · 万象 · AIME · 雾凇':r.id==='trigger'?'简言中文优先':r.title);
+  let key=add(a,'div','');add(key,'code',r.key);add(key,'small',r.kind||(r.short?'快捷码':'完整拼音'));
+  add(a,'small',r.id==='en'?'AIME · 万象 · 雾凇 · Linguist':r.id==='mixed'?'简言 · 万象 · AIME · 雾凇':r.id==='trigger'?'简言中文优先':r.title);
  }
  $('prev').disabled=page===0;$('next').disabled=page+1>=max;$('page').textContent=max?(page+1)+' / '+max:'0 / 0'
 }
 function search(){selected=find($('q').value,$('filter').value);page=0;render()}
 $('q').oninput=$('filter').onchange=search;$('prev').onclick=()=>{page--;render()};$('next').onclick=()=>{page++;render()};
 $('reset').onclick=()=>{$('q').value=$('filter').value='';search()};update();search();
-</script></html>
+</script>
+</html>

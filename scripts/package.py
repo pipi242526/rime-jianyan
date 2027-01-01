@@ -191,8 +191,11 @@ def package():
         + " 条，按需手动更新。"
     )
     perf = json.loads((O / "performance.json").read_text())
+    ks = report["conversation"]["keystrokes"]
+    saved = round((1 - ks["initial"] / ks["pinyin"]) * 100, 1) if ks["pinyin"] else 0.0
     perf_text = (
-        f"实测峰值内存：九键 {perf['t9']['typing']['peak_mib']} MiB · "
+        f"九键简拼实测平均省键 {saved}%（{ks['initial']:,} 键对比全拼 {ks['pinyin']:,} 键）；"
+        f"峰值内存：九键 {perf['t9']['typing']['peak_mib']} MiB · "
         f"全拼 {perf['full']['typing']['peak_mib']} MiB · "
         f"Mac {perf['mac']['typing']['peak_mib']} MiB；"
         f"编译耗时：紫毫 {perf['t9']['compile']['seconds']}s · "

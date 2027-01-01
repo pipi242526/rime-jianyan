@@ -1,0 +1,38 @@
+name: 安装 / 更新 / 跨端问题反馈
+description: 报告紫毫导入、鼠须管部署、mac.py、快捷指令或 Plum 安装问题
+title: "[问题] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **隐私提醒**：请勿粘贴 `installation.yaml`、`userdb`、个人短语或包含本机用户名的完整路径。Mac 用户可先运行 `mac.py doctor`（输出已隐藏用户路径）并附在下方。
+  - type: dropdown
+    id: env
+    attributes:
+      label: 使用方式
+      options:
+        - 紫毫远程导入（stable / hare）
+        - 紫毫手动叠加 Jianyan-CN.zip
+        - macOS 鼠须管 · 命令行（mac.py）
+        - macOS 鼠须管 · 快捷指令
+        - macOS 鼠须管 · Plum 配方
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 系统 / 客户端与简言版本
+      placeholder: 例如 macOS 26 / Squirrel 1.1.2 / 简言 v2027.01.01.10.1
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤与报错信息
+      placeholder: |
+        操作步骤：
+        实际现象或报错：
+        mac.py doctor 输出（如为 Mac）：
+    validations:
+      required: true

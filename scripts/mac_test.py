@@ -87,6 +87,15 @@ def mac_lab():
     assert "comment_format:" in compiled.split("\njy_mix:\n")[1].split("db_class:")[0]
     assert "comment_format:" in compiled.split("\njy_tech:\n")[1].split("db_class:")[0]
     assert callable(mac.status) and callable(mac.fetch_version)
+    assert mac.doctor(d, B / "doctor-state") is True
+    with TemporaryDirectory() as broken:
+        bd = Path(broken)
+        shutil.copytree(d, bd, dirs_exist_ok=True)
+        mac.put(
+            bd / "melt_eng_local.dict.yaml",
+            '---\nname: melt_eng_local\nversion: "1"\nimport_tables:\n  - melt_eng\n...\n',
+        )
+        assert mac.doctor(bd, B / "doctor-state") is False
     return d
 
 

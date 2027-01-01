@@ -562,16 +562,146 @@ def status():
     print(f"最近备份：{backup_name}")
 
 
+def doctor(root=ROOT, state=STATE):
+    """Read-only health check for a Mac Rime Ice + Jianyan profile. Never mutates files."""
+    errors = []
+    warnings = []
+
+    def ok(msg):
+        print("[OK] " + msg)
+
+    def warn(msg):
+        warnings.append(msg)
+        print("[WARN] " + msg)
+
+    def err(msg):
+        errors.append(msg)
+        print("[ERR] " + msg)
+
+    def tables_of(path):
+        if not path.is_file():
+            return None
+        return re.findall(r"(?m)^\s*-\s*([a-zA-Z0-9_/]+)", path.read_text(encoding="utf-8-sig"))
+
+    # 1. Flat wrapper dicts (librime does not recursively expand nested import_tables).
+    ice_wrap = tables_of(root / "rime_ice_local.dict.yaml")
+    if ice_wrap is None:
+        err("缺少 rime_ice_local.dict.yaml 外壳词典")
+    elif not {"cn_dicts/8105", "cn_dicts/base", "cn_dicts/jy_cn"} <= set(ice_wrap):
+        err("rime_ice_local.dict.yaml 未直接展开基础表或未挂载 cn_dicts/jy_cn")
+    else:
+        ok(f"rime_ice_local.dict.yaml 外壳正常（挂载 {len(ice_wrap)} 张表）")
+
+    eng_wrap = tables_of(root / "melt_eng_local.dict.yaml")
+    if eng_wrap is None:
+        err("缺少 melt_eng_local.dict.yaml 外壳词典")
+    elif "melt_eng" in eng_wrap or "en_dicts/en" not in eng_wrap or "en_dicts/jy_en" not in eng_wrap:
+        err("melt_eng_local.dict.yaml 存在嵌套引用或缺少 en_dicts/en / en_dicts/jy_en")
+    else:
+        ok(f"melt_eng_local.dict.yaml 外壳正常（挂载 {len(eng_wrap)} 张表）")
+
+    # 2. User dict and sync configuration (omit absolute home path for safe sharing).
+    cfg_path = root / "rime_ice.custom.yaml"
+    cfg_text = cfg_path.read_text(encoding="utf-8-sig") if cfg_path.is_file() else ""
+    if re.search(r'(?m)^\s*translator/user_dict:\s*"?rime_ice"?\s*(?:#.*)?$', cfg_text):
+        ok("translator/user_dict 已锁定为 rime_ice")
+    else:
+        err("rime_ice.custom.yaml 未锁定 translator/user_dict: rime_ice")
+
+    inst_path = root / "installation.yaml"
+    if inst_path.is_file():
+        m = re.search(r'(?m)^sync_dir:\s*"?([^"\n]+)"?\s*$', inst_path.read_text(encoding="utf-8-sig"))
+        if m:
+            exists = Path(m.group(1)).expanduser().is_dir()
+            ok(f"sync_dir 已配置（目录{'存在' if exists else '暂不可达'}）")
+        else:
+            ok("sync_dir 使用默认位置")
+
+    # 3. Compiled schema translator order & jy_tech / jy_mix deduplication.
+    if compiled(root):
+        order = translator_order(root)
+        mix_i = order.index("table_translator@jy_mix")
+        gc_i = order.index("lua_translator@*force_gc") if "lua_translator@*force_gc" in order else -1
+        if gc_i != -1 and mix_i < gc_i:
+            ok("jy_mix 槽位正常（位于 force_gc 之前）")
+        else:
+            err("jy_mix 未正确位于 force_gc 之前")
+    else:
+        err("build/rime_ice.schema.yaml 编译校验未通过，请重新部署鼠须管")
+
+    def row_set(path):
+        if not path.is_file():
+            return set()
+        return {
+            r
+            for r in path.read_text(encoding="utf-8-sig").splitlines()
+            if "\t" in r and not r.startswith("#")
+        }
+
+    tech_rows = row_set(root / "en_dicts/jy_tech.txt")
+    mix_rows = row_set(root / "en_dicts/jy_mix.txt")
+    overlap = tech_rows & mix_rows
+    if overlap:
+        err(f"jy_tech.txt 与 jy_mix.txt 存在 {len(overlap)} 条重复")
+    else:
+        ok(f"jy_tech（{len(tech_rows)} 条）与 jy_mix（{len(mix_rows):,} 条）无重叠")
+
+    # 4. Compiled table binaries & staleness.
+    ice_bin = root / "build/rime_ice_local.table.bin"
+    eng_bin = root / "build/melt_eng_local.table.bin"
+    if not ice_bin.is_file() or ice_bin.stat().st_size < 10 * 1024 * 1024:
+        err("build/rime_ice_local.table.bin 缺失或体积异常（< 10 MiB）")
+    elif not eng_bin.is_file():
+        err("build/melt_eng_local.table.bin 缺失")
+    else:
+        bin_mtime = ice_bin.stat().st_mtime
+        newer = [
+            n
+            for n in CHANGES
+            if (root / n).is_file() and (root / n).stat().st_mtime > bin_mtime + 1
+        ]
+        if newer:
+            warn("以下文件晚于当前编译产物，请在菜单栏点「鼠须管 → 重新部署」：" + ", ".join(newer))
+        else:
+            ok(f"编译产物新鲜（rime_ice_local {ice_bin.stat().st_size / 1048576:.1f} MiB）")
+
+    # 5. Local private dicts.
+    private_found = []
+    for rel in (
+        "cn_dicts/user_local.dict.yaml",
+        "cn_dicts/jy_private.dict.yaml",
+        "custom_phrase.txt",
+        "en_dicts/cn_en_local.txt",
+    ):
+        p = root / rel
+        if p.is_file():
+            private_found.append(f"{Path(rel).name}({row_count(p):,})")
+    ok("本机私人词库：" + ("、".join(private_found) if private_found else "未配置"))
+
+    # 6. Persisted script & latest backup.
+    cur = state / "current"
+    backup_name = Path(cur.read_text().strip()).name if cur.is_file() else "无"
+    if (state / "mac.py").is_file():
+        ok(f"持久化脚本已就绪（最近备份：{backup_name}）")
+    else:
+        warn(f"尚未持久化 mac.py（最近备份：{backup_name}）")
+
+    print(f"结论：{len(errors)} 个错误，{len(warnings)} 个提醒")
+    return not errors
+
+
 def main():
     os.umask(0o077)
     operation = sys.argv[1] if len(sys.argv) > 1 else "help"
-    if operation not in ("install", "check", "update", "status", "rollback"):
+    if operation not in ("install", "check", "update", "status", "doctor", "rollback"):
         sys.exit(
-            "mac.py install [folder] | check [folder] | update | status | rollback"
+            "mac.py install [folder] | check [folder] | update | status | doctor | rollback"
         )
     if operation == "status":
         status()
         return
+    if operation == "doctor":
+        sys.exit(0 if doctor() else 1)
     STATE.mkdir(parents=True, exist_ok=True)
     with (STATE / "lock").open("w") as lock, tempfile.TemporaryDirectory() as z:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)

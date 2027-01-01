@@ -17,6 +17,7 @@
 - **修正读音 / 保护常用聊天词权重**：在 `data/protected.tsv` 按 `词条<Tab>带空格拼音<Tab>最低权重` 维护。
 - **补充通用跨端词或中英混输词**：在 `data/bridge.tsv`、`data/mixed.tsv` 或 `data/themes.txt` 添加确有普遍价值的公开词条。
 - **反馈撞码 / 错音 / 退化**：使用 Issue 模板「词条 / 编码 / 回归反馈」提交复现按键与预期候选。
+- **报告安装 / 更新 / 跨端问题**：使用 Issue 模板「安装 / 更新 / 跨端问题反馈」；Mac 用户建议先运行 `/usr/bin/python3 -B "$HOME/Library/Application Support/JianyanManual/mac.py" doctor` 并附上输出（已隐藏本机用户名路径）。
 
 ## 本地校验与提交流程
 
