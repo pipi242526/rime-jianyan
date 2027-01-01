@@ -638,7 +638,7 @@ jy_chat:
   enable_sentence: false
   enable_encoder: false
   encode_commit_history: false
-  initial_quality: 2
+  initial_quality: 5
   comment_format: ["xform/^.+$//"]
 """)
     stats = {m: len(rs) for m, rs in mods.items()}
