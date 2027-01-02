@@ -3,7 +3,7 @@
 # Jianyan • GPL-3.0. See SOURCES.md and licenses/ for credits and changes.
 ---
 name: jy_en
-version: "1.479a4f504f59"
+version: "1.e0e3d98d94a1"
 sort: by_weight
 use_preset_vocabulary: false
 ...
@@ -22,9 +22,9 @@ USB 3.2	usb32	75
 Claude 4.5	claude45	75
 Gemini 2.5	gemini25	75
 Gemini 3	gemini3	75
-Qwen 3	qwen3	75
-DeepSeek R1	deepseekr1	75
-DeepSeek V3	deepseekv3	75
+Qwen3	qwen3	90
+DeepSeek-R1	deepseekr1	94
+DeepSeek-V3	deepseekv3	93
 Wi-Fi 7	wifi7	75
 USB 4	usb4	75
 GitHub	github	120
@@ -41,7 +41,7 @@ Docker	docker	120
 Kubernetes	kubernetes	120
 Cloudflare	cloudflare	120
 Homebrew	homebrew	120
-VSCode	vscode	120
+VS Code	vscode	120
 Cursor	cursor	120
 Linux	linux	120
 Python	python	120
@@ -117,7 +117,6 @@ Trae	trae	86
 Black Forest Labs	blackforestlabs	83
 Luma AI	lumaai	82
 Pika	pika	80
-DeepSeek-R1	deepseekr1	94
 Moonshot	moonshot	90
 Zhipu	zhipu	92
 MiniMax	minimax	94
@@ -168,7 +167,6 @@ Codestral	codestral	78
 Kimi K3	kimik3	88
 Mistral Large	mistrallarge	82
 Qwen	qwen	95
-Qwen3	qwen3	90
 Qwen2.5	qwen25	84
 QwQ	qwq	82
 Doubao	doubao	90
@@ -178,7 +176,6 @@ GLM	glm	93
 GLM-4	glm4	88
 ChatGLM	chatglm	84
 AutoGLM	autoglm	82
-DeepSeek-V3	deepseekv3	93
 ERNIE	ernie	82
 Hailuo	hailuo	86
 Kling	kling	90
@@ -294,7 +291,7 @@ KB	qianzijie	50
 MB	zhaozijie	50
 amd64	amd64	50
 arm64	arm64	50
-fcitx5	fcitx5	50
+Fcitx5	fcitx5	50
 ISO 8601	iso8601	50
 iTerm2	iterm2	50
 lock95	lock95	50
@@ -307,7 +304,7 @@ RFC 3339	rfc3339	50
 V2Ray	v2ray	50
 v2rayA	v2raya	50
 v2rayN	v2rayn	50
-v8 engine	v8engine	50
+V8 engine	v8engine	50
 V8 JavaScript engine	v8javascriptengine	50
 V8 JS engine	v8jsengine	50
 Windows 10	windows10	50
@@ -390,7 +387,6 @@ Model YL	modelyl	50
 SkyReels	skyreels	50
 Type-99A	type99a	50
 Type-99B	type99b	50
-fail2ban	fail2ban	50
 iPad mini	ipadmini	50
 iPhone 11	iphone11	50
 iPhone 12	iphone12	50
@@ -815,7 +811,6 @@ Sourcetree	sourcetree	48
 Spiritfarer	spiritfarer	48
 Twitter	twitter	48
 V2EX	v2ex	48
-VS Code	vscode	48
 Vitest	vitest	48
 VuePress	vuepress	48
 VitePress	vitepress	48
@@ -1092,7 +1087,7 @@ MacUpdate Desktop	macupdatedesktop	48
 Mailbox	mailbox	48
 MAMP PRO	mamppro	48
 Manico	manico	48
-Matlab	matlab	48
+MATLAB	matlab	48
 MarkMyWords	markmywords	48
 MarsEdit	marsedit	48
 Mathtype	mathtype	48
@@ -1800,7 +1795,6 @@ OpenWrt	openwrt	48
 Amazon Web Services	amazonwebservices	48
 Tailwind CSS	tailwindcss	48
 Fcitx	fcitx	48
-Fcitx5	fcitx5	48
 openSUSE	opensuse	48
 FOMO	fomo	48
 Fear of Missing Out	fomo	48
@@ -1920,7 +1914,6 @@ heil	heil	48
 AmyTelecom	amytelecom	48
 Patreon	patreon	48
 Anaconda	anaconda	48
-LLaMA	llama	48
 Large Language Model Meta AI	llama	48
 AIGC	aigc	48
 AI Generated Content	aigc	48
@@ -2068,7 +2061,6 @@ Element Plus	elementplus	48
 Flameshot	flameshot	48
 Flatpak	flatpak	48
 Salesforce	salesforce	48
-V8 engine	v8engine	48
 Wasm	wasm	48
 WebAssembly	webassembly	48
 Feign	feign	48
@@ -2096,7 +2088,6 @@ ThinkPad	thinkpad	48
 WebLogic	weblogic	48
 Yahoo	yahoo	48
 Zope	zope	48
-GameBoy	gameboy	48
 GameCube	gamecube	48
 GameFAQs	gamefaqs	48
 MSVC	msvc	48
@@ -2397,7 +2388,6 @@ Logtalk	logtalk	35
 LookML	lookml	35
 LoomScript	loomscript	35
 M4Sugar	m4sugar	35
-MATLAB	matlab	35
 MAXScript	maxscript	35
 METAFONT	metafont	35
 Macaulay2	macaulay2	35

@@ -44,12 +44,12 @@ Gemini 2.5	geminierdianwu
 Gemini 2.5	geminitwopointfive
 Gemini 3	geminisan
 Gemini 3	geminithree
-Qwen 3	qwensan
-Qwen 3	qwenthree
-DeepSeek R1	deepseekryi
-DeepSeek R1	deepseekrone
-DeepSeek V3	deepseekvsan
-DeepSeek V3	deepseekvthree
+Qwen3	qwensan
+Qwen3	qwenthree
+DeepSeek-R1	deepseekryi
+DeepSeek-R1	deepseekrone
+DeepSeek-V3	deepseekvsan
+DeepSeek-V3	deepseekvthree
 Wi-Fi 7	wifiqi
 Wi-Fi 7	wifiseven
 USB 4	usbsi
@@ -106,8 +106,18 @@ ChatGPT账号	chatgptzhanghao
 ChatGPT会员	chatgpthuiyuan
 Codex插件	codexchajian
 OpenAI接口	openaijiekou
-DeepSeek-R1	deepseekryi
-DeepSeek-R1	deepseekrone
+API超时	apichaoshi
+API限流	apixianliu
+Token过期	tokenguoqi
+Token消耗	tokenxiaohao
+Git分支	gitfenzhi
+Git提交	gittijiao
+PR合并	prhebing
+PR审查	prshencha
+MCP工具	mcpgongju
+MCP配置	mcppeizhi
+MCP服务	mcpfuwu
+AI工作流	aigongzuoliu
 GPT-4o	gptsio
 GPT-4o	gptfouro
 GPT-4.1	gptsiyi
@@ -134,8 +144,6 @@ FLUX.1	fluxyi
 FLUX.1	fluxone
 Kimi K3	kimiksan
 Kimi K3	kimikthree
-Qwen3	qwensan
-Qwen3	qwenthree
 Qwen2.5	qwenerwu
 Qwen2.5	qwenerdianwu
 Qwen2.5	qwentwopointfive
@@ -143,8 +151,6 @@ Kimi K2	kimiker
 Kimi K2	kimiktwo
 GLM-4	glmsi
 GLM-4	glmfour
-DeepSeek-V3	deepseekvsan
-DeepSeek-V3	deepseekvthree
 GPT-6	gptliu
 GPT-6	gptsix
 GPT-6 Astra	gptliuastra
@@ -1160,7 +1166,6 @@ AI插件	aichajian
 AI助理	aizhuli
 AI算力	aisuanli
 AI服务器	aifuwuqi
-AI工作流	aigongzuoliu
 AI能力	ainengli
 AI提效	aitixiao
 DNS请求	dnsqingqiu
@@ -1478,6 +1483,92 @@ IPv6路由	ipvliuluyou
 IPv6端口	ipvliuduankou
 IPv6网络	ipvliuwangluo
 IPv6代理	ipvliudaili
+MCP服务器	mcpfuwuqi
+MCP工具调用	mcpgongjudiaoyong
+MCP连接	mcplianjie
+MCP插件	mcpchajian
+MCP授权	mcpshouquan
+MCP协议	mcpxieyi
+MCP工具列表	mcpgongjuliebiao
+MCP会话	mcphuihua
+Token上限	tokenshangxian
+Token限制	tokenxianzhi
+Token预算	tokenyusuan
+Token用量	tokenyongliang
+Token刷新	tokenshuaxin
+Token计费	tokenjifei
+Token无效	tokenwuxiao
+Token不足	tokenbuzu
+Token数量	tokenshuliang
+API配额	apipeie
+API调用失败	apidiaoyongshibai
+API返回值	apifanhuizhi
+API鉴权	apijianquan
+API调用次数	apidiaoyongcishu
+API文档地址	apiwendangdizhi
+API网关	apiwangguan
+API请求失败	apiqingqiushibai
+API响应时间	apixiangyingshijian
+Git合并	githebing
+Git推送	gittuisong
+Git冲突	gitchongtu
+Git仓库	gitcangku
+Git日志	gitrizhi
+Git标签	gitbiaoqian
+Git回退	githuitui
+Git版本控制	gitbanbenkongzhi
+Git暂存区	gitzancunqu
+Git拉取	gitlaqu
+Git远程仓库	gityuanchengcangku
+Git合并冲突	githebingchongtu
+PR评审	prpingshen
+PR描述	prmiaoshu
+PR标题	prbiaoti
+PR链接	prlianjie
+PR评论	prpinglun
+PR状态	przhuangtai
+PR检查	prjiancha
+Docker镜像	dockerjingxiang
+Docker端口映射	dockerduankouyingshe
+Docker数据卷	dockershujujuan
+Docker网络	dockerwangluo
+Docker镜像仓库	dockerjingxiangcangku
+SSH公钥	sshgongyao
+SSH私钥	sshsiyao
+SSH密钥	sshmiyao
+SSH端口	sshduankou
+SSH登录	sshdenglu
+SSH连接超时	sshlianjiechaoshi
+SSH隧道	sshsuidao
+DNS缓存	dnshuancun
+DNS记录	dnsjilu
+DNS服务器	dnsfuwuqi
+DNS解析失败	dnsjiexishibai
+SSL证书过期	sslzhengshuguoqi
+SSL证书更新	sslzhengshugengxin
+SSL握手失败	sslwoshoushibai
+AI自动化	aizidonghua
+AI推理模型	aituilimoxing
+AI编程助手	aibianchengzhushou
+AI绘图工具	aihuitugongju
+AI生成内容	aishengchengneirong
+AI代码审查	aidaimashencha
+AI会议纪要	aihuiyijiyao
+AI翻译工具	aifanyigongju
+AI智能助手	aizhinengzhushou
+LLM推理	llmtuili
+LLM评测	llmpingce
+LLM部署	llmbushu
+LLM接口	llmjiekou
+LLM应用	llmyingyong
+iCloud云盘	icloudyunpan
+iCloud文件夹	icloudwenjianjia
+iCloud存储空间	icloudcunchukongjian
+iCloud同步失败	icloudtongbushibai
+Mac重启	macchongqi
+Mac备份	macbeifen
+Mac休眠	macxiumian
+Mac更新	macgengxin
 山特UPS	shanteups
 伊顿UPS	yidunups
 科华UPS	kehuaups
@@ -1719,7 +1810,6 @@ GPS定位	gpsdingwei
 GPU加速	gpujiasu
 GPU性能	gpuxingneng
 GRE考试	grekaoshi
-Git提交	gittijiao
 HDMI线	hdmixian
 Home键	homejian
 IDE环境	idehuanjing
@@ -1758,8 +1848,6 @@ SEM图像	semtuxiang
 SMT贴片	smttiepian
 SQL语句	sqlyuju
 SSD硬盘	ssdyingpan
-SSH公钥	sshgongyao
-SSH私钥	sshsiyao
 SUV车身	suvcheshen
 SUV车型	suvchexing
 SVN仓库	svncangku
@@ -1849,8 +1937,7 @@ USB充电器	usbchongdianqi
 VR虚拟现实	vrxunixianshi
 vlog剪辑	vlogjianji
 vlog制作	vlogzhizuo
-WiFi密码	wifimima
-WiFi信号	wifixinhao
+Wi-Fi信号	wifixinhao
 大众Polo	dazhongpolo
 弹弹play	dandanplay
 叠buff呢	diebuffne
@@ -1861,7 +1948,7 @@ iPad平板	ipadpingban
 RIME方案	rimefangan
 水溶C100	shuirongcyibai
 蔚来ET5T	weilaietwut
-WiFi伴侣	wifibanlv
+Wi-Fi伴侣	wifibanlv
 尊界S800	zunjiesbalingling
 ANSYS软件	ansysruanjian
 Baidu地图	baiduditu
@@ -1871,7 +1958,6 @@ CTO技术总监	ctojishuzongjian
 Email邮箱	emailyouxiang
 Emby公益服	embygongyifu
 FIFA世界杯	fifashijiebei
-Git版本控制	gitbanbenkongzhi
 GoPro相机	goproxiangji
 HTTPS安全	httpsanquan
 IELTS口语	ieltskouyu
@@ -1898,9 +1984,7 @@ RIME输入法	rimeshurufa
 仰望U7 EV	yangwanguqiev
 CEO首席执行官	ceoshouxizhixingguan
 COMSOL模型	comsolmoxing
-Docker镜像	dockerjingxiang
 Galaxy系列	galaxyxilie
-Github仓库	githubcangku
 Google搜索	googlesousuo
 NoSQL数据库	nosqlshujuku
 Python语言	pythonyuyan
@@ -2051,3 +2135,21 @@ ChatGPT账号	chatgptzhangh
 ChatGPT会员	chatgpthuiyu
 Codex插件	codexchaji
 OpenAI接口	openaijiek
+API超时	apichaos
+API限流	apixianl
+Token过期	tokenguo
+Token消耗	tokenxiaoh
+Git分支	gitfenzh
+Git分支	gitfenz
+Git提交	gittijia
+Git提交	gittiji
+PR合并	prhebin
+PR合并	prhebi
+PR审查	prshench
+PR审查	prshenc
+MCP工具	mcpgongj
+MCP工具	mcpgong
+MCP配置	mcppeizh
+MCP配置	mcppeiz
+MCP服务	mcpfuw
+AI工作流	aigongzuol

@@ -1,38 +1,68 @@
 {
   "mac": {
     "compile": {
-      "seconds": 22.85,
-      "peak_mib": 1194.31
+      "seconds": 18.35,
+      "peak_mib": 918.19
     },
     "typing": {
-      "seconds": 6.48,
-      "peak_mib": 45.78
+      "seconds": 7.07,
+      "peak_mib": 45.91
     },
     "unique_inputs": 463,
-    "compiled_bytes": 79006376
+    "compiled_bytes": 79006204
   },
   "full": {
     "compile": {
-      "seconds": 18.15,
-      "peak_mib": 1179.66
+      "seconds": 14.36,
+      "peak_mib": 919.64
     },
     "typing": {
-      "seconds": 5.53,
-      "peak_mib": 45.12
+      "seconds": 5.42,
+      "peak_mib": 45.08
     },
     "unique_inputs": 463,
-    "compiled_bytes": 70335756
+    "compiled_bytes": 70955216
   },
   "t9": {
     "compile": {
-      "seconds": 18.15,
-      "peak_mib": 1179.66
+      "seconds": 14.36,
+      "peak_mib": 919.64
     },
     "typing": {
-      "seconds": 7.47,
-      "peak_mib": 78.97
+      "seconds": 6.71,
+      "peak_mib": 79.23
     },
     "unique_inputs": 463,
-    "compiled_bytes": 70335756
+    "compiled_bytes": 70955216
+  },
+  "spoken": {
+    "previous": {
+      "t9": {
+        "p50_ms": 0.353,
+        "p95_ms": 30.466,
+        "peak_mib": 78.89,
+        "total_ms": 1583.927
+      },
+      "rime_ice": {
+        "p50_ms": 0.368,
+        "p95_ms": 0.808,
+        "peak_mib": 31.14,
+        "total_ms": 194.487
+      }
+    },
+    "current": {
+      "t9": {
+        "p50_ms": 0.389,
+        "p95_ms": 33.85,
+        "peak_mib": 78.25,
+        "total_ms": 1678.105
+      },
+      "rime_ice": {
+        "p50_ms": 0.372,
+        "p95_ms": 0.957,
+        "peak_mib": 31.14,
+        "total_ms": 212.586
+      }
+    }
   }
 }
