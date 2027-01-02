@@ -103,7 +103,9 @@ def samples(t9):
 def evaluate(t9, stats):
     cases = samples(t9)
     codes = json.loads((B / "chat.json").read_text())
-    assert len(codes) == len(list(lines(H / "jy_chat.dict.yaml")))
+    alts = json.loads((B / "alternates.json").read_text())
+    assert all(k in codes and codes[k][0] != w for k, w in alts.items())
+    assert len(codes) + len(alts) == len(list(lines(H / "jy_chat.dict.yaml")))
     assert all(len(k) >= 5 and set(k) <= set("23456789") for k in codes)
     answers = {}
 

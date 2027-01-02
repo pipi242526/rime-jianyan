@@ -284,8 +284,8 @@ def lexicon(layout):
 
 
 def build():
-    if (B / "report.json").exists():
-        (B / "report.json").unlink()
+    for stale in ("report.json", "spoken.json", "ranks.json", "latency.json"):
+        (B / stale).unlink(missing_ok=True)
     if O.exists():
         shutil.rmtree(O)
     base(H)
@@ -396,6 +396,10 @@ def build():
     ):
         if len(w) > 4 and " " not in w:
             en(w, w, 35)
+    from enhance import normalize_brands
+
+    mixed = normalize_brands(mixed)
+    english = normalize_brands(english)
     orig = {(r[0], r[1]) for r in lines(H / "en_dicts/cn_en.txt")}
     assert all(re.fullmatch("[a-z]+", k) for w, k in mixed)
     mixrows = [(w, k) for w, k in mixed if (w, k) not in orig]

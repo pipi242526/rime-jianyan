@@ -197,6 +197,19 @@ def safeguards(phone, desktop, t9, current):
             [k for x in g.values() for w, k in x],
             True,
         )
+        if name in ("mac", "full"):
+            for key in (
+                "qwensan",
+                "deepseekryi",
+                "deepseekvsan",
+                "wifimima",
+                "githubcangku",
+            ):
+                normalized = [
+                    re.sub(r"[- ]", "", w.lower())
+                    for w in query(d, "rime_ice", [key], True)[key]
+                ]
+                assert len(normalized) == len(set(normalized)), (name, key, normalized)
         result[name] = stats(g, r)
         for group, cases in g.items():
             limit = 1 if group in ("exact", "protected") else 8
@@ -363,9 +376,7 @@ def run(reuse=False):
         result["wanxiang_reference"] = {"skipped": "upstream_model_drift"}
     else:
         result["wanxiang"] = grammar_test(t9, result["phone"])
-        result["wanxiang_reference"] = grammar_test(
-            t9, result["phone"], reference=True
-        )
+        result["wanxiang_reference"] = grammar_test(t9, result["phone"], reference=True)
     result["checks"] = safeguards(phone, desktop, t9, b)
     from chat_test import evaluate
 

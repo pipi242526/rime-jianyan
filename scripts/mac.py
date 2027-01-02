@@ -112,7 +112,11 @@ def personal(d, files):
             if "\t" in row and not row.startswith("#"):
                 yield row.split("\t")
 
-    words = {w for w, *_ in rows("cn_dicts/user_local.dict.yaml")}
+    words = {
+        w
+        for name in ("user_local", "jy_private")
+        for w, *_ in rows("cn_dicts/" + name + ".dict.yaml")
+    }
     codes = {
         k.lower().strip()
         for name in ("custom_phrase.txt", "en_dicts/cn_en_local.txt")
@@ -364,7 +368,11 @@ def stage(d):
     (d / "build").mkdir(exist_ok=True)
 
 
-def download(tmp):
+def download(tmp, version=None):
+    version = version or fetch_version()
+    if not re.fullmatch(r"v[0-9]+(?:\.[0-9]+)+", version):
+        raise ValueError("无法确定远程版本，已保留本地安装")
+
     def get(url, dst):
         subprocess.run(
             [
@@ -387,7 +395,7 @@ def download(tmp):
             check=True,
         )
 
-    url = "https://raw.githubusercontent.com/" + REPO + "/stable/mac/"
+    url = "https://raw.githubusercontent.com/" + REPO + "/" + version + "/mac/"
     get(url + "checksums.json", tmp / "checksums")
     checks = json.loads((tmp / "checksums").read_text())
     if set(checks) != set(FILES):
@@ -449,6 +457,30 @@ def snapshot(d):
     return {n: digest(d / n) for n in CHANGES}
 
 
+BINS = ["build/" + n + "_local.table.bin" for n in ("rime_ice", "melt_eng")]
+PRIVATE = (
+    "cn_dicts/jy_private.dict.yaml",
+    "cn_dicts/user_local.dict.yaml",
+    "custom_phrase.txt",
+    "en_dicts/cn_en_local.txt",
+)
+
+
+def installed(state):
+    path = state / "installed.json"
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
+def record(root, state, version):
+    data = {
+        "version": version,
+        "files": snapshot(root),
+        "compiled": {n: digest(root / n) for n in BINS},
+        "private": {n: digest(root / n) for n in PRIVATE},
+    }
+    put(state / "installed.json", json.dumps(data, indent=2))
+
+
 def backup(root, save):
     put(save / "before.json", json.dumps(snapshot(root)))
     for n in CHANGES:
@@ -458,10 +490,12 @@ def backup(root, save):
 
 def restore(root, save):
     before = json.loads((save / "before.json").read_text())
+    if set(before) != set(CHANGES) or any(
+        before[n] != digest(save / n) for n in CHANGES
+    ):
+        raise RuntimeError("Damaged backup")
     for n in CHANGES:
         if before[n] is not None:
-            if digest(save / n) != before[n]:
-                raise RuntimeError("Damaged backup")
             put(root / n, (save / n).read_bytes())
         elif (root / n).exists():
             (root / n).unlink()
@@ -471,9 +505,10 @@ def reload():
     subprocess.run([APP / "MacOS/Squirrel", "--reload"], check=True, timeout=120)
 
 
-def commit(d):
+def commit(d, version):
     save = STATE / "backups" / datetime.datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     backup(ROOT, save)
+    put(save / "installed.json", json.dumps(installed(STATE)))
     try:
         for n in CHANGES:
             if digest(ROOT / n) != digest(d / n):
@@ -495,9 +530,11 @@ def commit(d):
             time.sleep(1)
         else:
             raise RuntimeError("Reload timeout")
+        record(ROOT, STATE, version)
         put(STATE / "current", str(save))
     except Exception:
         restore(ROOT, save)
+        put(STATE / "installed.json", (save / "installed.json").read_bytes())
         reload()
         raise
 
@@ -551,6 +588,8 @@ def row_count(path):
 
 
 def status():
+    print("本机版本：" + (installed(STATE).get("version") or "未记录"))
+    print("远程稳定版：" + (fetch_version() or "暂不可达"))
     cur = STATE / "current"
     backup_name = Path(cur.read_text().strip()).name if cur.is_file() else "无"
     print(f"中文扩展 jy_cn：{row_count(ROOT / 'cn_dicts/jy_cn.dict.yaml'):,} 条")
@@ -581,7 +620,9 @@ def doctor(root=ROOT, state=STATE):
     def tables_of(path):
         if not path.is_file():
             return None
-        return re.findall(r"(?m)^\s*-\s*([a-zA-Z0-9_/]+)", path.read_text(encoding="utf-8-sig"))
+        return re.findall(
+            r"(?m)^\s*-\s*([a-zA-Z0-9_/]+)", path.read_text(encoding="utf-8-sig")
+        )
 
     # 1. Flat wrapper dicts (librime does not recursively expand nested import_tables).
     ice_wrap = tables_of(root / "rime_ice_local.dict.yaml")
@@ -595,7 +636,11 @@ def doctor(root=ROOT, state=STATE):
     eng_wrap = tables_of(root / "melt_eng_local.dict.yaml")
     if eng_wrap is None:
         err("缺少 melt_eng_local.dict.yaml 外壳词典")
-    elif "melt_eng" in eng_wrap or "en_dicts/en" not in eng_wrap or "en_dicts/jy_en" not in eng_wrap:
+    elif (
+        "melt_eng" in eng_wrap
+        or "en_dicts/en" not in eng_wrap
+        or "en_dicts/jy_en" not in eng_wrap
+    ):
         err("melt_eng_local.dict.yaml 存在嵌套引用或缺少 en_dicts/en / en_dicts/jy_en")
     else:
         ok(f"melt_eng_local.dict.yaml 外壳正常（挂载 {len(eng_wrap)} 张表）")
@@ -610,7 +655,10 @@ def doctor(root=ROOT, state=STATE):
 
     inst_path = root / "installation.yaml"
     if inst_path.is_file():
-        m = re.search(r'(?m)^sync_dir:\s*"?([^"\n]+)"?\s*$', inst_path.read_text(encoding="utf-8-sig"))
+        m = re.search(
+            r'(?m)^sync_dir:\s*"?([^"\n]+)"?\s*$',
+            inst_path.read_text(encoding="utf-8-sig"),
+        )
         if m:
             exists = Path(m.group(1)).expanduser().is_dir()
             ok(f"sync_dir 已配置（目录{'存在' if exists else '暂不可达'}）")
@@ -621,7 +669,11 @@ def doctor(root=ROOT, state=STATE):
     if compiled(root):
         order = translator_order(root)
         mix_i = order.index("table_translator@jy_mix")
-        gc_i = order.index("lua_translator@*force_gc") if "lua_translator@*force_gc" in order else -1
+        gc_i = (
+            order.index("lua_translator@*force_gc")
+            if "lua_translator@*force_gc" in order
+            else -1
+        )
         if gc_i != -1 and mix_i < gc_i:
             ok("jy_mix 槽位正常（位于 force_gc 之前）")
         else:
@@ -641,7 +693,9 @@ def doctor(root=ROOT, state=STATE):
     tech_rows = row_set(root / "en_dicts/jy_tech.txt")
     mix_rows = row_set(root / "en_dicts/jy_mix.txt")
     overlap = tech_rows & mix_rows
-    if overlap:
+    if not tech_rows or not mix_rows:
+        err("jy_tech 或 jy_mix 文件缺失或无数据")
+    elif overlap:
         err(f"jy_tech.txt 与 jy_mix.txt 存在 {len(overlap)} 条重复")
     else:
         ok(f"jy_tech（{len(tech_rows)} 条）与 jy_mix（{len(mix_rows):,} 条）无重叠")
@@ -654,25 +708,41 @@ def doctor(root=ROOT, state=STATE):
     elif not eng_bin.is_file():
         err("build/melt_eng_local.table.bin 缺失")
     else:
-        bin_mtime = ice_bin.stat().st_mtime
-        newer = [
-            n
-            for n in CHANGES
-            if (root / n).is_file() and (root / n).stat().st_mtime > bin_mtime + 1
-        ]
-        if newer:
-            warn("以下文件晚于当前编译产物，请在菜单栏点「鼠须管 → 重新部署」：" + ", ".join(newer))
+        stamp = installed(state)
+        if stamp:
+            for n, sha in stamp["files"].items():
+                if digest(root / n) != sha:
+                    warn("安装后内容有变化，请核对 " + n)
+            for n, sha in stamp["compiled"].items():
+                if digest(root / n) != sha:
+                    warn("编译内容已改变，请核对 " + n)
+            for n, sha in stamp.get("private", {}).items():
+                if sha and not (root / n).is_file():
+                    err("此前存在的个人文件已缺失 " + n)
         else:
-            ok(f"编译产物新鲜（rime_ice_local {ice_bin.stat().st_size / 1048576:.1f} MiB）")
-
+            warn("暂无安装记录，无法核对历史摘要")
+        ok(
+            f"中文表 {ice_bin.stat().st_size / 1048576:.1f} MiB，英文表 {eng_bin.stat().st_size / 1048576:.1f} MiB"
+        )
+    for n in CHANGES[:3]:
+        if not (root / n).is_file() or not row_count(root / n):
+            err("必需词表缺失或为空 " + n)
+    for name in ("jy_private", "user_local"):
+        key = "cn_dicts/" + name
+        exists = (root / (key + ".dict.yaml")).is_file()
+        if exists != (key in (ice_wrap or [])):
+            err("私人词表和挂载状态不符 " + key)
+        if exists and (ice_wrap or []).count(key) != 1:
+            err("私人词表需要且仅需挂载一次 " + key)
+    if (
+        ice_wrap
+        and "rime_ice" in ice_wrap
+        and not (root / "rime_ice.dict.yaml").is_file()
+    ):
+        err("缺少基础词典")
     # 5. Local private dicts.
     private_found = []
-    for rel in (
-        "cn_dicts/user_local.dict.yaml",
-        "cn_dicts/jy_private.dict.yaml",
-        "custom_phrase.txt",
-        "en_dicts/cn_en_local.txt",
-    ):
+    for rel in PRIVATE:
         p = root / rel
         if p.is_file():
             private_found.append(f"{Path(rel).name}({row_count(p):,})")
@@ -706,10 +776,18 @@ def main():
     with (STATE / "lock").open("w") as lock, tempfile.TemporaryDirectory() as z:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if operation == "rollback":
+            if not (STATE / "current").is_file():
+                sys.exit("没有可回退的安装记录。")
             save = Path((STATE / "current").read_text())
             if snapshot(ROOT) != json.loads((save / "after.json").read_text()):
                 sys.exit("Local files changed, review backup first")
             restore(ROOT, save)
+            prior = save / "installed.json"
+            put(
+                STATE / "installed.json",
+                prior.read_bytes() if prior.exists() else b"{}",
+            )
+            (STATE / "current").unlink()
             reload()
             print("已恢复上次安装前的文件，鼠须管正在重新部署。")
             return
@@ -717,24 +795,51 @@ def main():
         folder = (
             Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().parent
         )
-        ver = fetch_version() if operation == "update" else ""
-        files = download(tmp) if operation == "update" else verified_package(folder)
+        if operation == "check" and folder == STATE and len(sys.argv) == 2:
+            profile = tmp / "profile"
+            stage(profile)
+            checkstage(profile)
+            if not doctor(ROOT, STATE):
+                sys.exit(1)
+            print("本机词表可隔离编译。")
+            return
+        vf = folder / "VERSION"
+        ver = (
+            fetch_version()
+            if operation == "update"
+            else (vf.read_text().strip() if vf.is_file() else "")
+        )
+        if operation == "update" and not ver:
+            raise ValueError("远程版本暂不可用")
+        if ver and not re.fullmatch(r"v[0-9]+(?:\.[0-9]+)+", ver):
+            raise ValueError("Invalid version")
+        files = (
+            download(tmp, ver) if operation == "update" else verified_package(folder)
+        )
         old = snapshot(ROOT)
         d = tmp / "profile"
         stage(d)
         integrate(d, files)
-        if snapshot(d) == old and operation != "check":
-            persist_self()
-            print(f"词库已是最新版（{ver}）。" if ver else "词库已是最新版。")
-            return
         print("正在隔离编译并验证…", flush=True)
         checkstage(d)
         if operation == "check":
             print("隔离验证通过。")
             return
-        if snapshot(ROOT) != old:
+        if snapshot(ROOT) != old or any(
+            digest(ROOT / n) != digest(d / n) for n in PRIVATE
+        ):
             raise RuntimeError("本机文件已变动，请重新运行。")
-        commit(d)
+        if (
+            snapshot(d) == old
+            and compiled(ROOT)
+            and all(digest(d / n) == digest(ROOT / n) for n in BINS)
+            and translator_order(d) == translator_order(ROOT)
+        ):
+            record(ROOT, STATE, ver)
+            persist_self()
+            print(f"本机词表与部署已核验 {ver}")
+            return
+        commit(d, ver)
         persist_self()
         backup_name = Path((STATE / "current").read_text().strip()).name
         if ver:

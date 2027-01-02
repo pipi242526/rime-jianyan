@@ -71,6 +71,11 @@ footer{margin-top:28px;font-size:12.5px;color:var(--muted)}
   #results article>:last-child{grid-column:1/-1;text-align:left}
   input[type=search]{flex-basis:100%}
 }
+#best{border-left:3px solid var(--ink);padding:6px 12px;margin:12px 0;font-size:14px}
+#best button{margin-left:8px;font-size:12px;height:30px}
+table{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:7px 3px;text-align:right}
+td:first-child,th:first-child{text-align:left}
 </style>
 <main>
 <header>
@@ -97,7 +102,8 @@ footer{margin-top:28px;font-size:12.5px;color:var(--muted)}
     <select id="filter" aria-label="筛选词库"><option value="">全部扩展</option></select>
     <button class="ui" id="reset" type="button">重置</button>
   </div>
-  <div class="demo">示例<button type="button">749697</button><button type="button">我不知道</button><button type="button">GitHub仓库</button><button type="button">你在干嘛呀</button><button type="button">claudesidianwu</button></div>
+  <div class="demo">示例<button type="button">749697</button><button type="button">我不知道</button><button type="button">GitHub仓库</button><button type="button">你在干嘛呀</button><button type="button">我还没到家</button><button type="button">MCP工具</button></div>
+  <div id="best" hidden></div>
   <div id="total" aria-live="polite"></div>
   <div id="results"></div>
   <div class="pager"><button class="ui" id="prev" type="button">上一页</button><span id="page"></span><button class="ui" id="next" type="button">下一页</button></div>
@@ -114,6 +120,9 @@ footer{margin-top:28px;font-size:12.5px;color:var(--muted)}
   <summary>实测数据与构建来源</summary>
   <p>__QA__</p>
   <p>__PERF__</p>
+  <h3>紫毫口语 · 新旧版同环境对照</h3>
+  <table><thead><tr><th>测试项</th><th>上版</th><th>本版</th></tr></thead><tbody>__METRICS__</tbody></table>
+  <p>候选名次按无个人记录的口语标准版测得。延迟和内存为 22 句逐键测试的三轮中位数。</p>
   <p>以上结果来自 macOS 隔离环境的真实 Rime 引擎回归，设备上的个人学词与模型选择会影响实际顺序。</p>
   <nav class="links">
     <a href="https://github.com/pipi242526/rime-jianyan/blob/stable/tests.json">tests.json</a>
@@ -152,7 +161,12 @@ for(let f of files){
  }
 }
 const other=__OTHER__;
-for(let [word,key,title,id,py] of other) rows.push({word,key,title,id,py,pin:key,init:'',kind:title});
+for(let [word,key,title,id,py,rank,collision] of other) rows.push({word,key,title,id,py,pin:key,init:'',kind:title,rank,collision});
+function recommended(list,q){
+ const word=q.trim().toLowerCase();
+ return list.filter(r=>r.word.toLowerCase()===word && r.rank>0)
+   .sort((a,b)=>a.rank-b.rank||a.key.length-b.key.length)[0]
+}
 function find(q,filter){
  q=q.toLowerCase().replace(/\s/g,'');
  let exact=[],prefix=[],part=[];
@@ -164,6 +178,7 @@ function find(q,filter){
   else if(options.some(v=>v.startsWith(q)))prefix.push(r);
   else if(options.some(v=>v.includes(q)))part.push(r);
  }
+ exact.sort((a,b)=>(a.rank||9)-(b.rank||9)||a.key.length-b.key.length);
  return exact.concat(prefix,part)
 }
 const $=id=>document.getElementById(id);
@@ -185,13 +200,25 @@ $('all').onclick=$('none').onclick=e=>{for(let f of files)$(f.id).checked=e.targ
 $('save').onclick=()=>{let list=picked();if(!list.length)return;let url=URL.createObjectURL(archive(list)),a=add(document.body,'a','');a.href=url;a.download='简言中文扩展-自选'+list.length+'项.zip';a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)};
 let page=0,selected=rows;
 function render(){
+ const best=$('best');best.replaceChildren();best.hidden=true;
+ const pick=recommended(selected,$('q').value);
+ if(pick){
+   best.hidden=false;
+   const full=selected.find(r=>r.word===pick.word&&r.id!=='chat'&&!r.short&&/^[2-9]+$/.test(r.key));
+   const delta=full?full.key.length-pick.key.length:0;
+   const info='九键推荐 '+pick.key+' · '+pick.py+' · 第 '+pick.rank+' 候选'+(delta>0?' · 比完整拼音少 '+delta+' 键':'');
+   add(best,'span',info);
+   const copy=add(best,'button','复制公开试例');copy.className='ui';copy.type='button';
+   copy.onclick=async()=>{try{await navigator.clipboard.writeText([document.querySelector('.ver').textContent,pick.word,info].join(' · '));copy.textContent='已复制'}catch(_){copy.textContent='请手动复制'}};
+ }
  let start=page*40,part=selected.slice(start,start+40),max=Math.ceil(selected.length/40);
  $('total').textContent=selected.length?selected.length.toLocaleString()+' 条结果（第 '+(start+1)+'–'+(start+part.length)+' 条）':'扩展包中没有匹配条目。';
  $('results').replaceChildren();
  for(let r of part){
   let a=add($('results'),'article',''),w=add(a,'div','');add(w,'b',r.word);add(w,'small',r.py);
   let key=add(a,'div','');add(key,'code',r.key);add(key,'small',r.kind||(r.short?'快捷码':'完整拼音'));
-  add(a,'small',r.id==='en'?'AIME · 万象 · 雾凇 · Linguist':r.id==='mixed'?'简言 · 万象 · AIME · 雾凇':r.id==='trigger'?'简言中文优先':r.title);
+  if(r.rank)add(a,'small','口语标准版 · 第 '+r.rank+' 候选'+(r.collision?' · 同码双候选':''));
+  else add(a,'small',r.id==='en'?'AIME · 万象 · 雾凇 · Linguist':r.id==='mixed'?'简言 · 万象 · AIME · 雾凇':r.id==='trigger'?'简言中文优先':r.title);
  }
  $('prev').disabled=page===0;$('next').disabled=page+1>=max;$('page').textContent=max?(page+1)+' / '+max:'0 / 0'
 }

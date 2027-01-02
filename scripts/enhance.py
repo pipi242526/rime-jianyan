@@ -66,3 +66,52 @@ def letters(lines, existing):
         (next(iter(words)), k) for k, words in choices.items() if len(words) == 1
     ]
     return exact, prefixes
+
+
+def normalize_brands(entries):
+    """Collapse typography only for the same input code and known product."""
+    canonical = {
+        "deepseekr1": "DeepSeek-R1",
+        "deepseekv3": "DeepSeek-V3",
+        "qwen3": "Qwen3",
+        "vscode": "VS Code",
+        "llama": "Llama",
+        "fcitx5": "Fcitx5",
+        "v8engine": "V8 engine",
+        "fail2ban": "Fail2ban",
+        "gameboy": "Game Boy",
+        "matlab": "MATLAB",
+    }
+    brands = (
+        "GitHub",
+        "GitLab",
+        "ChatGPT",
+        "OpenAI",
+        "DeepSeek",
+        "Wi-Fi",
+        "MCP",
+        "Token",
+        "Docker",
+        "iPhone",
+        "iCloud",
+        "macOS",
+        "iOS",
+    )
+
+    def standard(word):
+        compact = re.sub(r"[ -]", "", word).casefold()
+        if compact in canonical:
+            return canonical[compact]
+        for brand in brands:
+            key = brand.replace("-", "")
+            m = re.match(r"^" + r"[ -]*".join(key) + r"(?=[一-鿿])", word, re.I)
+            if m:
+                return brand + word[m.end() :]
+        return word
+
+    result = {}
+    for (word, key), weight in entries.items():
+        pair = standard(word), key
+        if pair not in result or (weight is not None and weight > result[pair]):
+            result[pair] = weight
+    return result

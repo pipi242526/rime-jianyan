@@ -54,3 +54,15 @@ ChatGPT账号	chatgptzhanghao
 ChatGPT会员	chatgpthuiyuan
 Codex插件	codexchajian
 OpenAI接口	openaijiekou
+API超时	apichaoshi	接口超时
+API限流	apixianliu	接口限流
+Token过期	tokenguoqi	令牌过期
+Token消耗	tokenxiaohao	令牌消耗
+Git分支	gitfenzhi	代码分支
+Git提交	gittijiao	代码提交
+PR合并	prhebing	合并请求
+PR审查	prshencha
+MCP工具	mcpgongju
+MCP配置	mcppeizhi
+MCP服务	mcpfuwu
+AI工作流	aigongzuoliu	智能工作流

@@ -25,7 +25,7 @@ repos = dict(
 )
 MODEL = "wanxiang-lts-zh-hans.gram"
 HARE_MODEL = "wanxiang-hare.gram"
-TEST_ONLY_MODELS = {MODEL, HARE_MODEL}
+
 pins = {
     # Observed HTTPS payload (not the differing digest in Hare's README).
     # Test-only data. Never auto-accept a changed payload.
@@ -130,10 +130,7 @@ def fetch(refs):
         info = C / (key + ".url")
         if not (
             target.exists()
-            and (
-                expected
-                or (info.exists() and info.read_text() == url)
-            )
+            and (expected or (info.exists() and info.read_text() == url))
         ):
             with tempfile.NamedTemporaryFile(dir=C, delete=False) as tmp:
                 subprocess.run(
@@ -162,7 +159,7 @@ def fetch(refs):
             with open(tmp.name, "rb") as stream:
                 new_sha = hashlib.file_digest(stream, "sha256").hexdigest()
             if expected and new_sha != expected:
-                allow_drift = key in TEST_ONLY_MODELS and (
+                allow_drift = key == MODEL and (
                     os.getenv("GITHUB_EVENT_NAME") == "schedule"
                     or os.getenv("ALLOW_MODEL_DRIFT") == "true"
                 )
@@ -186,7 +183,7 @@ def fetch(refs):
         with target.open("rb") as stream:
             sha = hashlib.file_digest(stream, "sha256").hexdigest()
         if expected and sha != expected:
-            allow_drift = key in TEST_ONLY_MODELS and (
+            allow_drift = key == MODEL and (
                 os.getenv("GITHUB_EVENT_NAME") == "schedule"
                 or os.getenv("ALLOW_MODEL_DRIFT") == "true"
             )

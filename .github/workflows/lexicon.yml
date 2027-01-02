@@ -7,7 +7,7 @@ on:
         type: boolean
         default: false
       allow_model_drift:
-        description: '仅跳过摘要发生变化的测试用语法模型（不放宽正式词库校验）'
+        description: '允许仅跳过摘要变化的可选万象对照（紫毫口语必须通过）'
         type: boolean
         default: false
   schedule:
@@ -58,25 +58,16 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
           python-version: '3.12'
-      - name: Resolve public sources
+      - name: Install Python dependencies
+        run: python3 -m pip install -r requirements.txt
+      - name: Compile and run real Rime engines
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python3 scripts/sources.py
-      - name: Compile and run real Rime engines
+          ALLOW_MODEL_DRIFT: ${{ inputs.allow_model_drift }}
+          ALLOW_LARGE_DELTA: ${{ inputs.allow_large_delta }}
         run: |
-          if git show-ref --verify --quiet refs/remotes/origin/stable; then
-            mkdir -p .cache/previous
-            git archive origin/stable hare mac | tar -xf - -C .cache/previous
-            git show origin/stable:state.json > .cache/prior.json
-            git show origin/stable:vocabulary.tsv > .cache/previous.tsv
-          fi
           export VERSION="v$(date -u +%Y.%m.%d).$GITHUB_RUN_NUMBER.$GITHUB_RUN_ATTEMPT"
-          python3 -m pip install -r requirements.txt
-          ALLOW_MODEL_DRIFT="${{ inputs.allow_model_drift }}" python3 scripts/sources.py fetch
-          python3 scripts/build.py
-          python3 -u scripts/test.py
-          python3 -u scripts/spoken_test.py
-          ALLOW_LARGE_DELTA="${{ inputs.allow_large_delta }}" python3 scripts/package.py
+          bash scripts/verify.sh
           cat out/CHANGELOG.md >> "$GITHUB_STEP_SUMMARY"
           tar -czf packages.tgz out build/release
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

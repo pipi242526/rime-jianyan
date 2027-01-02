@@ -1,3 +1,5 @@
+import experience
+
 """Hare Chat controls. Use only public samples, isolated databases and aggregate results."""
 
 import itertools
@@ -95,11 +97,7 @@ def run():
         set(json.loads(skipped_path.read_text())) if skipped_path.exists() else set()
     )
     if HARE_MODEL in skipped:
-        write(
-            B / "spoken.json",
-            json.dumps({"skipped": "upstream_model_drift"}, indent=1),
-        )
-        return
+        raise RuntimeError("紫毫口语未通过来源核验，保留原稳定版")
     engine, compiler = modern(B / "spoken-engine")
     t9, _, mix = batches()
     tests = phrases()
@@ -110,6 +108,7 @@ def run():
     ]
     part = samples(t9)
     result = {}
+    latency = {}
     previous = {}
     tiny = [
         "".join(k) for n in range(1, 5) for k in itertools.product("23456789", repeat=n)
@@ -187,6 +186,19 @@ def run():
                     ("朋友", "pwngyou"),
                     ("问题", "wwnti"),
                 ]
+            methods = {}
+            if nine:
+                methods = {
+                    "initial": part["initial_only"],
+                    "scenes": part["scenes_initial"],
+                    "head": list(experience.hybrid(tests["scenes"], 0, py, num)),
+                    "tail": list(experience.hybrid(tests["scenes"], -1, py, num)),
+                }
+                for method, cases in methods.items():
+                    g["method_" + method] = cases
+                g["full_control"] = [
+                    (w, num(py(w))) for cases in methods.values() for w, _ in cases
+                ]
             keys = [k for group in g.values() for w, k in group]
             if nine and label != "compat":
                 keys += tiny
@@ -197,6 +209,29 @@ def run():
             assert "loading gram db:" in logs and "wanxiang-hare" in logs
             assert ("librime 1.16." if label == "compat" else "librime 1.17.") in logs
             summary = stats(g, answers)
+            if label != "compat":
+                bench = [encode(w) for w in tests["scenes"][::8] + tests["daily"][::12]]
+                latency.setdefault(label, {})[schema] = experience.benchmark(
+                    d, binary, schema, bench
+                )
+            if nine:
+                summary["effort"] = {
+                    mode: experience.evaluate(cases, answers, py, num)
+                    for mode, cases in methods.items()
+                }
+                if label == "current":
+                    for mode in ("initial", "scenes", "head", "tail"):
+                        if "previous" in result:
+                            prev = result["previous"]["t9"]["effort"][mode]
+                            assert (
+                                summary["effort"][mode]["top"][1] >= prev["top"][1] - 1
+                            )
+                    for cases in methods.values():
+                        step = query(
+                            d, schema, [k for w, k in cases], True, engine=binary
+                        )
+                        assert all(step[k][:3] == answers[k][:3] for w, k in cases)
+                    summary["verified"] = experience.ranks(d, binary)
             if label == "previous":
                 previous[schema] = answers
             if label == "current" and schema in previous:
@@ -239,7 +274,13 @@ def run():
                     and summary["common"][2] >= 458
                 )
             else:
-                for m in ("priority", "numbers", "typos"):
+                # New priority entries can be absent in the archived build. Its
+                # successful items remain protected by the per-key losses above.
+                for m in (
+                    ("numbers", "typos")
+                    if label == "previous"
+                    else ("priority", "numbers", "typos")
+                ):
                     assert summary[m][2] == len(g[m]), m
             if label == "current":
                 assert summary["unseen"][1] >= (115 if nine else 147)
@@ -253,6 +294,7 @@ def run():
                     assert summary["segments"][1] >= prior["segments"][1] - 1
                 assert summary["segments"][1] >= 70
             result[label][schema] = summary
+    write(B / "latency.json", json.dumps(latency, indent=1))
     write(B / "spoken.json", json.dumps(result, ensure_ascii=False, indent=1))
 
 

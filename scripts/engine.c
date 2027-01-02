@@ -2,6 +2,7 @@
 #include "rime_api.h"
 #include <stdio.h>
 #include <string.h>
+#include <time.h>
 int main(int argc, char **argv) {
   if (argc < 2) return 1;
   RimeApi *api=rime_get_api();
@@ -15,10 +16,26 @@ int main(int argc, char **argv) {
   char id[160];
   if(!api->get_current_schema(s,id,sizeof(id)) || strcmp(argv[1],id))return 3;
   fprintf(stderr,"librime %s %s\n",api->get_version(),id);
+  int bench=argc>2 && !strcmp(argv[2],"bench");
   int pair = argc > 2 && !strcmp(argv[2],"pair");
   char keys[240];
   while(scanf("%235s",keys)==1) {
     api->clear_composition(s);
+    if(bench){
+      for(char *p=keys; *p; ++p){
+        struct timespec start, end;
+        clock_gettime(CLOCK_MONOTONIC,&start);
+        api->process_key(s,*p,0);
+        RimeCandidateListIterator list;
+        if(api->candidate_list_begin(s,&list)){
+          for(int j=0;j<8 && api->candidate_list_next(&list);++j){}
+          api->candidate_list_end(&list);
+        }
+        clock_gettime(CLOCK_MONOTONIC,&end);
+        printf("%.6f\n",(end.tv_sec-start.tv_sec)*1000.0+(end.tv_nsec-start.tv_nsec)/1000000.0);
+      }
+      continue;
+    }
     if(argc>2){for(char *p=keys;*p;p++)api->process_key(s,*p,0);}
     else if(!api->set_input(s,keys))return 4;
     if(pair || (argc>2 && !strcmp(argv[2],"teach"))) {

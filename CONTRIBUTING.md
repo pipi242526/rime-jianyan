@@ -28,12 +28,12 @@
 2. 完整构建与真实引擎回归（需 macOS、Python 3.12、Node.js、`gh`、Xcode CLT）：
    ```bash
    python3 -m pip install -r requirements.txt
-   python3 scripts/sources.py
-   python3 scripts/sources.py fetch
-   python3 scripts/build.py
-   python3 -u scripts/test.py
-   python3 -u scripts/spoken_test.py
-   python3 scripts/package.py
+   bash scripts/verify.sh
    ```
 3. 禁止在未人工核验来源与 SHA-256 的情况下自动更新 `scripts/sources.py` 中的 `pins`。
 4. 提交内容与派生发布均须遵守 [GPL-3.0](LICENSE) 并保留 [SOURCES.md](SOURCES.md) 及 `licenses/` 中的上游署名。
+
+
+## 验收约定
+
+本地先用 `git fetch origin stable` 获取对照版本，确保 gh 已经可以读取公开来源。使用项目专用的构建目录，核验流程会重建 out。只在临时数据目录中运行引擎，不导出个人词。修改混输时要覆盖英文表与混输表两条输入路径。提交新接入的简拼规则时请附公开测试例、同码正常词对照与受影响的旧首选数量。回归集保留在 tests，构建脚本不从回归句子生成词条。
